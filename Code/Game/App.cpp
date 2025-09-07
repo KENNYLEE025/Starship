@@ -6,7 +6,7 @@
 
 App::App()
 {
-	g_engine = new Engine();
+	//g_engine = new Engine();
 	//m_game = new Game();
 
 }

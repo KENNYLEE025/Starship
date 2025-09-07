@@ -430,7 +430,7 @@ void DrawVertexArray(int numVertexes, Vertex const* vertexArray)
 		glTexCoord2f(vert.m_uvTexCoords.x, vert.m_uvTexCoords.y);					// UV texture coordinates as 2 floats
 		
 		//ASK FOR CLARIFICATION ABOUT THIS (2D or 3D)
-		glVertex3f(vert.m_pos.x, vert.m_pos.y, vert.m_pos.z);						// 3D vertex position as 3 floats
+		glVertex3f(vert.m_position.x, vert.m_position.y, vert.m_position.z);						// 3D vertex position as 3 floats
 	}
 	glEnd();	//GL_TRIANGLES
 }

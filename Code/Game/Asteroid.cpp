@@ -1,6 +1,12 @@
 // USE 03: 13:33
 #include "Game/Asteroid.hpp"
 
+//Asteroid::~Asteroid()
+//{
+//}
+
+
+
 /* TODO: UNCOMMENT AFTER REFACTORING
 void Asteroid::Render() const 
 {

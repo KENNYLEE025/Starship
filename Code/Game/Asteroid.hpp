@@ -8,12 +8,12 @@ constexpr int NUM_ASTEROID_SIDES = 16;
 constexpr int NUM_ASTEROID_TRIS = NUM_ASTEROID_SIDES;
 constexpr int NUM_ASTEROID_VERTS = NUM_ASTEROID_TRIS * 3;
 
-class Android : public Entity
+class Asteroid : public Entity
 {
 public:
 	//TODO: UNCOMMENT AFTER REFACTORING
 	//Asteroid(Game* owner, Vec2 const& startPos);
-	//~Asteroid();
+	~Asteroid();
 
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
