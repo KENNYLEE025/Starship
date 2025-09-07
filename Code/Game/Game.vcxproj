@@ -185,6 +185,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\GameCommon.cpp" />
     <ClCompile Include="App.cpp" />
     <ClCompile Include="Asteroid.cpp" />
     <ClCompile Include="Bullet.cpp" />
@@ -194,6 +195,7 @@
     <ClCompile Include="PlayerShip.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\GameCommon.hpp" />
     <ClInclude Include="App.hpp" />
     <ClInclude Include="Asteroid.hpp" />
     <ClInclude Include="Bullet.hpp" />
