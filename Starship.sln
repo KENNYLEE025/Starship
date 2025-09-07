@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36414.22
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MathUnitTests", "Code\Game\Game.vcxproj", "{8ADCD978-2F3F-4FBD-80D3-DC7FC5102535}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Starship", "Code\Game\Game.vcxproj", "{8ADCD978-2F3F-4FBD-80D3-DC7FC5102535}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Engine", "..\Engine\Code\Engine\Engine.vcxproj", "{652F1DF8-454A-4F94-9539-8ABF3B3436F8}"
 EndProject

@@ -1,6 +1,24 @@
 // USE 03: 13:33
 #include "Game/Asteroid.hpp"
+
 /* TODO: UNCOMMENT AFTER REFACTORING
+void Asteroid::Render() const 
+{
+	if (m_isDead)
+		return;
+	Vertex tempWorldVerts[NUM_ASTEROID_VERTS];
+	for (int vertIndex = 0; vertIndex < NUM_ASTEROID_VERTS; vertIndex++)
+	{
+		tempWorldVerts = m_localVerts[vertIndex];
+	}
+
+	TransformVertexArrayXY3D(NUM_ASTEROID_VERTS, &tempWorldVerts[0], 1.f, m_orientationDegrees, m_position);
+	g_theRenderer->DrawVertexArray(NUM_ASTEROID_VERTS, tempWorldVerts);
+}
+*/
+
+/* TODO: UNCOMMENT AFTER REFACTORING
+
 void Asteroid::InitializeLocalVerts()
 {
 	//Pre-compute random radii along each triangle-seam (at each outer vertex)

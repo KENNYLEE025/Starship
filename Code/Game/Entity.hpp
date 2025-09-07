@@ -2,7 +2,7 @@ class Entity
 {
 public:
 	//Entity(Game* owner, Vec2 const& startPos);
-
+	//virtual ~Entity();
 
 	virtual void Update(float DeltaSeconds) = 0;
 	virtual void Render() const = 0;
