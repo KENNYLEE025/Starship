@@ -30,7 +30,7 @@ void Bullet::Render() const
 {
 	//DONE: UNCOMMENT AFTER REFACTORING
 	/*
-		Vertex_PCU tempWorldVerts[NUM_BULLET_VERTS];
+		Vertex tempWorldVerts[NUM_BULLET_VERTS];
 		for (int vertIndex = 0; vertIndex < NUM_BULLET_VERTS; vertIndex++)
 		{
 			tempWorldVerts[vertIndex] = m_localVerts[vertIndex];
@@ -42,10 +42,6 @@ void Bullet::Render() const
 
 void Bullet::InitializeLocalVerts()
 {
-	//DONE: UNCOMMENT AFTER REFACTORING
-	/*
-	
-	// Nose cone of bullet
 	// Vertex 0: Head of bullet
 	// Vertex 1, 2: Wings of bullet
 	m_localVerts[0].m_position = Vec3(0.5f, 0.0f, 0.0f);
@@ -62,5 +58,5 @@ void Bullet::InitializeLocalVerts()
 	m_localVerts[3].m_color = Rgba8(255, 0, 0, 255);
 	m_localVerts[4].m_color = Rgba8(255, 0, 0, 255);
 	m_localVerts[5].m_color = Rgba8(255, 0, 0, 0);
-	*/
+	
 }

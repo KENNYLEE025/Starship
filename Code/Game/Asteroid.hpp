@@ -2,8 +2,7 @@
 
 #pragma once
 #include "Game/Entity.hpp"
-// TODO: VERTEX_PCU.hpp OR VERTEX.hpp
-//#include "Engine/Core/Vertex_PCU.hpp"
+#include "Engine/Core/Vertex.hpp"
 
 constexpr int NUM_ASTEROID_SIDES = 16;
 constexpr int NUM_ASTEROID_TRIS = NUM_ASTEROID_SIDES;
@@ -24,6 +23,5 @@ private:
 
 private:
 	
-	// TODO: VERTEX_PCU.hpp OR VERTEX.hpp
-	//Vertex_PCU m_localVerts[NUM_ASTEROID_VERTS];
+	Vertex m_localVerts[NUM_ASTEROID_VERTS];
 };

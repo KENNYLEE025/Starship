@@ -16,7 +16,7 @@ void DrawDebugRing(Vec2 const& center, float radius, float thickness, Rgba8 cons
 	constexpr int NUM_TRIS = 2 * NUM_SIDES;							// Each side is a trapezoid, made of 2 triangles
 	constexpr int NUM_VERTS = 3 * NUM_TRIS;							// 3 vertices per triangle
 	constexpr float DEGREES_PER_SIDE = 360.f / float(NUM_SIDES);	// 30 degrees per side if NUM_SIDES is 12
-	//DONE: Vertex_PCU verts[NUM_VERTS];								
+	//DONE: Vertex verts[NUM_VERTS];								
 	for (int sideNum = 0; sideNum < NUM_SIDES; sideNum++)
 	{
 		// Computer the angle-related terms

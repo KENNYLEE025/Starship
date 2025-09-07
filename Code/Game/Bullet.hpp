@@ -1,7 +1,7 @@
 #pragma once
 //#include "Game/GameCommon.hpp"
 #include "Game/Entity.hpp"
-//include "Engine/Core/Vertex_PCU.hpp"
+#include "Engine/Core/Vertex.hpp"
 
 constexpr int NUM_BULLET_TRIS = 2;
 constexpr int NUM_BULLET_VERTS = NUM_BULLET_TRIS * 3;
@@ -20,6 +20,6 @@ private:
 	void InitializeLocalVerts();
 
 private:
-	//Vertex_PCU m_localVerts[NUM_BULLET_VERTS];
+	Vertex m_localVerts[NUM_BULLET_VERTS];
 
 };
