@@ -2,19 +2,20 @@
 
 Game::Game(App* owner)
 {
-	//CHECK TO ENSURE THAT PARAMETERS ARE 
+	//TODO: CHECK TO ENSURE THAT PARAMETERS ARE CORRECT
 	//m_game = new Game();
 }
 
 Game::~Game()
 {
+	//TODO: CHECK IF THIS IS CORRECT
 	//delete m_game;
 	//m_game = nullptr;
 }
 
 void Game::Startup()
 {
-	// DONE - UNCOMMENT AFTER REFACTORING
+	// TODO - UNCOMMENT AFTER REFACTORING
 	/*
 	Vec2 worldCenter(WORLD_CENTER_X * 0.5f, WORLD_CENTER_Y * 0.5f);
 	m_playerShip = new Playership(this, worldCenter);
@@ -26,7 +27,7 @@ void Game::Startup()
 */
 }
 
-// DONE - UNCOMMENT AFTER REFACTORING
+// TODO - UNCOMMENT AFTER REFACTORING
 //void Game::Update(float deltaSeconds)
 //{
 //
@@ -39,7 +40,7 @@ void Game::Startup()
 
 void Game::Render() const
 {
-	// DONE - UNCOMMENT AFTER REFACTORING
+	// TODO - UNCOMMENT AFTER REFACTORING
 	/*RenderEntities();
 	if (g_debugDraw)
 	{
@@ -49,9 +50,17 @@ void Game::Render() const
 	*/
 }
 
+void Game::Shutdown()
+{
+	//TODO - UNCOMMENT AFTER REFACTORING
+	/*
+	delete m_playerShip;
+	*/
+}
+
 void Game::RenderEntities() const
 {
-	// DONE - UNCOMMENT AFTER REFACTORING
+	// TODO - UNCOMMENT AFTER REFACTORING
 	/*
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 	{

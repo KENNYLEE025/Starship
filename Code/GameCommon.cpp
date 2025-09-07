@@ -1,9 +1,9 @@
-#include "GameCommon.hpp"
-#include "Engine/Math/Vec2.hpp"
-#include "Engine/Math/Vec3.hpp"
-#include "Engine/Core/Rgba8.hpp"
-#include "Engine/Math/MathUtils.hpp"
+// USE VIDEO 02: @4:42
 
+#include "GameCommon.hpp"
+
+//TODO: UNCOMMENT AFTER FUNCTIONALITY IS VERIFIED
+/*
 void DrawDebugRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color)
 {
 	// Draw a ring centered at 'center', with radius 'radius' and thickness 'thickness'
@@ -43,8 +43,7 @@ void DrawDebugRing(Vec2 const& center, float radius, float thickness, Rgba8 cons
 		int vertIndexE = (6 * sideNum) + 4;
 		int vertIndexF = (6 * sideNum) + 5;
 		
-		//DONE: UNCOMMENT AFTER FUNCTIONALITY IS VERIFIED
-	/*	verts[vertIndexA].m_position = innerEndPos;
+		verts[vertIndexA].m_position = innerEndPos;
 		verts[vertIndexB].m_position = innerStartPos;
 		verts[vertIndexC].m_position = outerStartPos;
 		verts[vertIndexA].m_color = color;
@@ -59,7 +58,8 @@ void DrawDebugRing(Vec2 const& center, float radius, float thickness, Rgba8 cons
 		verts[vertIndexF].m_color = color;
 
 		g_theRenderer->DrawVertexArray(NUM_VERTS, verts);
-		*/
+		
 
 	}
 }
+*/

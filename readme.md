@@ -16,3 +16,9 @@
 
 5f-xi - Ensure that DrawVertexArray is only called from Renderer.cpp and works as intended
 
+Other miscellaneous notes:
+Vertex_PCU may be analogous to Vertex as class
+There may be aliases that are used for some classes portrayed in the video
+
+ADDITIONAL NOTES
+Optimize #include's to ensure that we are only including what we need
