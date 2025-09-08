@@ -62,6 +62,8 @@ void Game::RenderEntities() const
 {
 	// TODO - UNCOMMENT AFTER REFACTORING
 	/*
+	
+	//Draw bullets
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 	{
 		Bullet const* bullet = m_bullets[bulletIndex];
