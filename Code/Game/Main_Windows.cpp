@@ -4,21 +4,10 @@
 #include <cassert>
 #include <crtdbg.h>
 
-#include <Game/PlayerShip.hpp>
-
-
-PlayerShip* g_ship1 = nullptr;
-PlayerShip* g_ship2 = nullptr;
-PlayerShip* g_ship3 = nullptr;
-
-
-//-----------------------------------------------------------------------------------------------
-// #SD1ToDo: Eventually, we'll remove most OpenGL references out of Main_Win32.cpp
-// Both of the following lines will eventually move to the top of Engine/Renderer/Renderer.cpp
-//
-#include <gl/gl.h>					// Include basic OpenGL constants and function declarations
+				
+// Include basic OpenGL constants and function declarations
 #include <Engine/Core/Vertex.hpp>	// Include our own Vertex struct definition
-#pragma comment( lib, "opengl32" )	// Link in the OpenGL32.lib static library
+#include "App.hpp"
 
 
 //-----------------------------------------------------------------------------------------------
@@ -42,8 +31,8 @@ bool g_isQuitting = false;							// ...becomes App::m_isQuitting instead
 bool g_isSlowMo = false;								// ...becomes App::m_isSloMo instead
 HWND g_hWnd = nullptr;								// ...becomes void* Window::m_windowHandle
 HDC g_displayDeviceContext = nullptr;				// ...becomes void* Window::m_displayContext
-HGLRC g_openGLRenderingContext = nullptr;			// ...becomes void* Renderer::m_apiRenderingContext
-char const* APP_NAME = "Windows OpenGL Test App";	// ...becomes ??? (Change this per project!)
+//HGLRC g_openGLRenderingContext = nullptr;			// ...becomes void* Renderer::m_apiRenderingContext
+char const* APP_NAME = "SD1-A2: Starship Prototype";	// ...becomes ??? (Change this per project!)
 
 
 //-----------------------------------------------------------------------------------------------
@@ -70,7 +59,7 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 
 			if (asKey == 'Q')
 			{
-				g_isQuitting = true;
+				g_app->SetIsQuitting();
 				return 0; // "Consumes" this message (tells Windows "okay, we handled it")
 			}
 
@@ -210,38 +199,6 @@ void CreateOSWindow( void* applicationInstanceHandle, float clientAspect )
 }
 
 
-//------------------------------------------------------------------------------------------------
-// Given an existing OS Window, create a Rendering Context (RC) for OpenGL or DirectX to draw to it.
-// #SD1ToDo: Move this to become Renderer::CreateRenderingContext() in Engine/Renderer/Renderer.cpp
-// #SD1ToDo: By the end of SD1-A1, this function will be called from the function Renderer::Startup
-//
-void CreateRenderingContext()
-{
-	// Creates an OpenGL rendering context (RC) and binds it to the current window's device context (DC)
-	PIXELFORMATDESCRIPTOR pixelFormatDescriptor;
-	memset( &pixelFormatDescriptor, 0, sizeof( pixelFormatDescriptor ) );
-	pixelFormatDescriptor.nSize = sizeof( pixelFormatDescriptor );
-	pixelFormatDescriptor.nVersion = 1;
-	pixelFormatDescriptor.dwFlags = PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL | PFD_DOUBLEBUFFER;
-	pixelFormatDescriptor.iPixelType = PFD_TYPE_RGBA;
-	pixelFormatDescriptor.cColorBits = 24;
-	pixelFormatDescriptor.cDepthBits = 24;
-	pixelFormatDescriptor.cAccumBits = 0;
-	pixelFormatDescriptor.cStencilBits = 8;
-
-	// These two OpenGL-like functions (wglCreateContext and wglMakeCurrent) will remain here for now.
-	int pixelFormatCode = ChoosePixelFormat( g_displayDeviceContext, &pixelFormatDescriptor );
-	SetPixelFormat( g_displayDeviceContext, pixelFormatCode, &pixelFormatDescriptor );
-	g_openGLRenderingContext = wglCreateContext( g_displayDeviceContext );
-	wglMakeCurrent( g_displayDeviceContext, g_openGLRenderingContext );
-
-	// #SD1ToDo: move all OpenGL functions (including those below) to Renderer.cpp (only!)
-	glEnable( GL_BLEND );
-	glBlendFunc( GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA );
-}
-
-
-
 //-----------------------------------------------------------------------------------------------
 // Processes all Windows messages (WM_xxx) for this app that have queued up since last frame.
 // For each message in the queue, our WindowsMessageHandlingProcedure (or "WinProc") function
@@ -266,217 +223,30 @@ void RunMessagePump()
 }
 
 
-//-----------------------------------------------------------------------------------------------
-// #SD1ToDo: Move this function to Game/App.cpp and rename it to the App::App() constructor function
-//
-void App_Startup( void* applicationInstanceHandle, char const* commandLineString )
-{
-	g_ship1 = new PlayerShip(Vec2(0, 30), Vec2(12, 0));
-	g_ship2 = new PlayerShip(Vec2(0, 50), Vec2(20, 0));
-	g_ship3 = new PlayerShip(Vec2(0, 70), Vec2(15, 0));
 
-	UNUSED( commandLineString );
-	CreateOSWindow( applicationInstanceHandle, CLIENT_ASPECT );	// #SD1ToDo: this will eventually move to Window.cpp
-	CreateRenderingContext();									// #SD1ToDo: this will move to Renderer.cpp, called by Renderer::Startup
-}
-
-
-//-----------------------------------------------------------------------------------------------
-// #SD1ToDo: Move this function to Game/App.cpp and rename it to the App::~App() destructor function
-//
-void App_Shutdown()
-{
-	if (g_ship1 != nullptr)
-	{
-		delete g_ship1;
-		g_ship1 = nullptr;
-	}
-	if (g_ship2 != nullptr)
-	{
-		delete g_ship2;
-		g_ship2 = nullptr;
-	}
-	if (g_ship3 != nullptr)
-	{
-		delete g_ship3;
-		g_ship3 = nullptr;
-	}
-}
-
-
-//-----------------------------------------------------------------------------------------------
-// #SD1ToDo: This will become  App::Update( float deltaSeconds )
-void App_Update()
-{
-	float deltaSeconds = 0.016f;
-
-	if (g_isPaused)
-		deltaSeconds = 0.f; // Don't update anything if we're paused
-	if (g_isSlowMo)
-		deltaSeconds *= 0.1f; // Slow motion!
-
-	
-	// Update the game world by the given time step (in seconds). Change 0.016f to deltaSeconds later
-	g_ship1->Update(deltaSeconds);
-	g_ship2->Update(deltaSeconds);
-	g_ship3->Update(deltaSeconds);
-
-
-	if (g_ship1->m_position.x >= 200.f || g_ship2->m_position.x >= 200.f || g_ship3->m_position.x >= 200.f)
-		g_isQuitting = true; // End the program when a ship goes off right side of screen
-	
-
-	
-	if (g_pauseAfterNextUpdate)
-	{
-		g_isPaused = true;
-		g_pauseAfterNextUpdate = false;
-	}
-	
-}
-
-
-//-----------------------------------------------------------------------------------------------
-// #SD1ToDo: This will become  App::Render() const
-//
-// Some simple OpenGL example drawing code.
-// This is the graphical equivalent of printing "Hello, world."
-// #SD1ToDo: Move this function to Game/App.cpp and rename it to  App::Render() const
-// #SD1ToDo: Move *ALL* OpenGL code to Renderer.cpp (only).
-//
-// Ultimately this function (App::Render) will only call methods on Renderer (like Renderer::DrawVertexArray)
-//	to draw things, never calling OpenGL (nor DirectX) functions directly.
-//
-void App_Render()
-{
-	// Establish a 2D (orthographic) drawing coordinate system: (0,0) bottom-left to (10,10) top-right
-	// #SD1ToDo: This will be replaced by a call to g_renderer->BeginView( m_worldView ); or similar
-	glLoadIdentity();
-
-	// Note: This orthographic projection sets up a 2D coordinate system where:
-	glOrtho( 0.f, 200.f, 0.f, 100.f, 0.f, 1.f ); // arguments are: xLeft, xRight, yBottom, yTop, zNear, zFar
-
-	// Clear all screen (backbuffer) pixels to medium-blue
-	// #SD1ToDo: This will become g_renderer->ClearColor( Rgba8( 0, 0, 127, 255 ) );
-	glClearColor( 100/255.f, 50/255.f, 0.f, 1.f ); // Note; glClearColor takes colors as floats in [0,1], not bytes in [0,255]
-	glClear( GL_COLOR_BUFFER_BIT ); // ALWAYS clear the screen at the top of each frame's Render()!
-
-	// Draw some triangles (provide 3 vertexes each)
-	// #SD1ToDo: Move all OpenGL code into Renderer.cpp (only); call g_renderer->DrawVertexArray() instead
-	glBegin( GL_TRIANGLES );
-	{
-		// G_SHIP1
-		//VERTEX 1 - CENTER
-		glColor4ub(255, 255, 255, 255);
-		glTexCoord2f(0.f, 0.f);
-		glVertex2f(g_ship1->m_position.x + 4, g_ship1->m_position.y);		// Maybe refactor to prevent magic numbers
-
-		//VERTEX 2 - LEFT WING
-		glColor4ub(0, 127, 255, 255);
-		glTexCoord2f(0.f, 0.f);
-		glVertex2f(g_ship1->m_position.x - 2, g_ship1->m_position.y - 2);
-		
-		//VERTEX 3 - RIGHT WING
-		glColor4ub(0, 0, 0, 255);
-		glTexCoord2f(0.f, 0.f);
-		glVertex2f(g_ship1->m_position.x - 2, g_ship1->m_position.y + 2);
-		
-
-
-		//VERTEX 1 - CENTER
-		glColor4ub(255, 255, 255, 255);
-		glTexCoord2f(0.f, 0.f);
-		glVertex2f(g_ship2->m_position.x + 4, g_ship2->m_position.y);		// Maybe refactor to prevent magic numbers
-
-		//VERTEX 2 - LEFT WING
-		glColor4ub(0, 127, 255, 255);
-		glTexCoord2f(0.f, 0.f);
-		glVertex2f(g_ship2->m_position.x - 2, g_ship2->m_position.y - 2);
-
-		//VERTEX 3 - RIGHT WING
-		glColor4ub(0, 0, 0, 255);
-		glTexCoord2f(0.f, 0.f);
-		glVertex2f(g_ship2->m_position.x - 2, g_ship2->m_position.y + 2);
-		
-
-		//VERTEX 1 - CENTER
-		glColor4ub(255, 255, 255, 255);
-		glTexCoord2f(0.f, 0.f);
-		glVertex2f(g_ship3->m_position.x + 4, g_ship3->m_position.y);		// Maybe refactor to prevent magic numbers
-
-		//VERTEX 2 - LEFT WING
-		glColor4ub(0, 127, 255, 255);
-		glTexCoord2f(0.f, 0.f);
-		glVertex2f(g_ship3->m_position.x - 2, g_ship3->m_position.y - 2);
-
-		//VERTEX 3 - RIGHT WING
-		glColor4ub(0, 0, 0, 255);
-		glTexCoord2f(0.f, 0.f);
-		glVertex2f(g_ship3->m_position.x - 2, g_ship3->m_position.y + 2);
-		
-	}
-	glEnd();
-	//DrawVertexArray(3, shipVerts);
-}
-
-
-void DrawVertexArray(int numVertexes, Vertex const* vertexArray)
-{
-	glBegin(GL_TRIANGLES);
-	for (int i = 0; i < numVertexes; i++)
-	{
-		Vertex const& vert = vertexArray[i];
-		glColor4ub(vert.m_color.r, vert.m_color.g, vert.m_color.b, vert.m_color.a);	// RGBA color as 4 unsigned bytes
-		glTexCoord2f(vert.m_uvTexCoords.x, vert.m_uvTexCoords.y);					// UV texture coordinates as 2 floats
-		
-		//ASK FOR CLARIFICATION ABOUT THIS (2D or 3D)
-		glVertex3f(vert.m_position.x, vert.m_position.y, vert.m_position.z);						// 3D vertex position as 3 floats
-	}
-	glEnd();	//GL_TRIANGLES
-}
-
-//-----------------------------------------------------------------------------------------------
-// #SD1ToDo: This will become  App::Run()
-void App_Run()
-{
-
-	// Program main loop; keep running frames until it's time to quit
-	while( !g_isQuitting )			// #SD1ToDo: ...becomes:  !g_theApp->IsQuitting()
-	{
-		// #SD1ToDo: This call will move to Window::BeginFrame() once we have a Window engine system
-		// Process OS messages (keyboard/mouse button clicked, application lost/gained focus, etc.)
-		RunMessagePump(); // calls our own WindowsMessageHandlingProcedure() function for us!
-
-		// One "frame" of the game.  Generally: Input, Update, Render.  We call this 60+ times per second.
-		// g_engine->BeginFrame(); // Allow engine subsystems to do pre-frame stuff
-		App_Update();		// #SD1ToDo: ...becomes just Update();		once this function becomes App::Run()
-		App_Render();		// #SD1ToDo: ...becomes just Render();		once this function becomes App::Run()
-		// g_engine->EndFrame(); // Allow engine subsystems to do post-frame stuff
-
-		Sleep( 16 ); // Temporary code to "slow down" our app to ~60Hz until we have proper frame timing in
-
-		// #SD1ToDo: This call will move to Renderer::EndFrame() once we complete our Window refactor
-		// "Present" the backbuffer by swapping the front (visible) and back (working) screen buffers
-		SwapBuffers( g_displayDeviceContext ); // Note: call this only once at the very end of each frame
-	}
-	App_Shutdown();
-}
 
 
 //-----------------------------------------------------------------------------------------------
 int WINAPI WinMain( HINSTANCE applicationInstanceHandle, HINSTANCE, LPSTR commandLineString, int )
 {
+	UNUSED(applicationInstanceHandle);
 	UNUSED( commandLineString );
 
-	App_Startup( applicationInstanceHandle, commandLineString ); // This will get replaced with:
-	// #SD1ToDo: g_theApp = new App();
+	CreateOSWindow(applicationInstanceHandle, CLIENT_ASPECT);
+	g_app = new App();
 
-	App_Run(); // This will get replaced with:
-	// #SD1ToDo: g_theApp->Run();
+	//g_app->Run();
+	while (!g_app->IsQuitting())
+	{
+		RunMessagePump();
+		g_app->RunFrame();
+		Sleep(16);
+		SwapBuffers(g_displayDeviceContext);
+	}
 
-	App_Shutdown(); // This will get replaced with:
-	// #SD1ToDo:	delete g_theApp;
-	// #SD1ToDo:	g_theApp = nullptr;
+	
+	delete g_app;
+	g_app = nullptr;
 
 	return 0;
 }

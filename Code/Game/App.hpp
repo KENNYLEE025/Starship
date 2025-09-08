@@ -1,19 +1,21 @@
 #pragma once
 #include "Engine/Core/Engine.hpp"
+#include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Renderer/Camera.hpp"
-
-class PlayerShip;
+class Game;
 class App;
+class Camera;
 
-extern App* g_theApp;
+extern App* g_app;
 
 class App
 {
+public:
 	App();
 	~App();
 
 	void RunFrame();
-	void Upate(float deltaSeconds);
+	void Update(float deltaSeconds);
 	void Render() const;
 
 	void SetIsQuitting();
@@ -21,10 +23,13 @@ class App
 	void OnKeyDown(unsigned char keyCode);
 	void OnKeyUp(unsigned char keyCode);
 
+private:
+	bool keyCurrentlyDown[256];
+	bool keyDownLastFrame[256];
+
 public:
-	PlayerShip* m_ship1 = nullptr;
-	PlayerShip* m_ship2 = nullptr;
-	PlayerShip* m_ship3 = nullptr;
+	Game* m_game = nullptr;
+	Camera* m_gameCamera;
 
 	bool m_isQuitting = false;
 	bool m_isPaused = false;

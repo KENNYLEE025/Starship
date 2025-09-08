@@ -1,16 +1,16 @@
 #include "Game.hpp"
-
-Game::Game(App* owner)
+#include "PlayerShip.hpp"
+#include "GameCommon.hpp"
+Game::Game()
 {
-	//TODO: CHECK TO ENSURE THAT PARAMETERS ARE CORRECT
-	//m_game = new Game();
+	Vec2 worldCenter(GameCommon::WORLD_CENTER_X * 0.5f, GameCommon::WORLD_CENTER_Y * 0.5f);
+	m_playerShip = new PlayerShip(this, worldCenter);
 }
 
 Game::~Game()
 {
-	//TODO: CHECK IF THIS IS CORRECT
-	//delete m_game;
-	//m_game = nullptr;
+	// delete m_playerShip;
+	// m_playerShip = nullptr;
 }
 
 void Game::Startup()
@@ -88,4 +88,9 @@ void Game::RenderEntities() const
 		
 	}
 	*/
+}
+
+void Game::Update(float deltaSeconds)
+{
+
 }

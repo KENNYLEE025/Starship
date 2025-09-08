@@ -1,17 +1,20 @@
 #pragma once
 #include "Engine/Math/Vec2.hpp"
-
-class PlayerShip
+#include "Game/Entity.hpp"
+class PlayerShip : public Entity
 {
 
 public:
 	Vec2	m_position;
 	Vec2	m_velocity;
+	bool	m_isDead = false;
 
 public:
-	PlayerShip(Vec2 const& startingPosition, Vec2 const& startingVelocity);
-	~PlayerShip() = default;
+	PlayerShip(Game* owner, Vec2 const& startPos);
+	~PlayerShip();
 
-	void Update(float deltaSeconds);
-	void Render();
+	virtual void Update(float deltaSeconds);
+	virtual void Render() const;
+
+	void InitializeLocalVerts();
 };
