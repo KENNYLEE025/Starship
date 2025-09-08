@@ -21,7 +21,8 @@ public:
 	void Render() const;
 	void Shutdown();
 
-	
+public:
+	Game* m_game = nullptr;
 	//Asteroid* SpawnRandomAsteroid();
 	//Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
 	

@@ -1,46 +1,15 @@
 #include "Game/App.hpp"
-#include "Game/Game.hpp"
-
-//App* g_app = nullptr;
-//Game* m_game = nullptr;
 
 App::App()
 {
-	//g_engine = new Engine();
-	//m_game = new Game();
-
+	Engine* g_engine = new Engine();
+	// TODO: Game* m_game = new Game(this);
 }
-
 
 App::~App()
 {
-	//delete m_game;
-	//delete g_app;
-	//m_game = nullptr;
-	//g_app = nullptr;
+	//TODO: delete game and set game to nullptr
+	delete g_engine;
+	g_engine = nullptr;
 }
 
-bool App::isKeyDown(unsigned char keyCode)
-{
-	return m_keyCurrentlyDown[keyCode];
-}
-
-bool App::WasKeyJustPressed(unsigned char keyCode)
-{
-	return (m_keyCurrentlyDown[keyCode] && !m_keyDownLastFrame[keyCode]);
-}
-
-void App::Update(float deltaSeconds)
-{
-
-}
-
-void App::Render()
-{
-
-}
-
-void App::Run()
-{
-
-}
