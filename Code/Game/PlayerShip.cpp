@@ -23,26 +23,47 @@ void PlayerShip::Update(float deltaSeconds)
 
 void PlayerShip::Render() const
 {
-	Vertex shipVerts[3];
+	if (m_isDead)
+		return;
 
-	shipVerts[0].m_position = Vec3(m_position.x + 4, m_position.y, 0.f);		// Maybe refactor to prevent magic numbers
-	shipVerts[1].m_position = Vec3(m_position.x - 2, m_position.y - 2, 0.f);
-	shipVerts[2].m_position = Vec3(m_position.x - 2, m_position.y + 2, 0.f);
+	Vertex tempShipWorldVerts[NUM_SHIP_VERTS];
+	for (int vertIndex = 0; vertIndex < NUM_SHIP_VERTS; vertIndex++)
+	{
+		tempShipWorldVerts[vertIndex] = m_localVerts[vertIndex];
+	}
 
-	shipVerts[0].m_color = Rgba8(255, 255, 255, 255);
-	shipVerts[1].m_color = Rgba8(0, 127, 255, 255);
-	shipVerts[2].m_color = Rgba8(0, 0, 0, 255);
-
-	shipVerts[0].m_uvTexCoords = Vec2(0.f, 0.f);
-	shipVerts[1].m_uvTexCoords = Vec2(0.f, 0.f);
-	shipVerts[2].m_uvTexCoords = Vec2(0.f, 0.f);
-
-	g_engine->m_renderer->DrawVertexArray(3, shipVerts);
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, tempShipWorldVerts);
 }
 
 void PlayerShip::InitializeLocalVerts()
 {
-	//m_localVerts[0].m_position = Vec3(1.f, 0.f, 0.f);
-	//m_localVerts[1].m_position = Vec3(0.f, 1.f, 0.f);
-}
+	// Nose of Ship: D
+	m_localVerts[0].m_position = Vec3(1.f, 0.f, 0.f);
+	m_localVerts[1].m_position = Vec3(0.f, 1.f, 0.f);
+	m_localVerts[2].m_position = Vec3(0.f, -1.f, 0.f);
 
+	// Left Wing of Ship: A
+	m_localVerts[3].m_position = Vec3(2.0f, 1.0f, 0.0f);
+	m_localVerts[4].m_position = Vec3(0.0f, 2.0f, 0.0f);
+	m_localVerts[5].m_position = Vec3(-2.0f, 1.0f, 0.0f);
+
+	// Right Wing of Ship: E
+	m_localVerts[6].m_position = Vec3(-2.0f, -1.0f, 0.0f);
+	m_localVerts[7].m_position = Vec3(-2.0f, -1.0f, 0.0f);
+	m_localVerts[8].m_position = Vec3(0.0f, -2.0f, 0.0f);
+
+	// Body (quad-tri 1 of 2): C
+	m_localVerts[9].m_position = Vec3(0.0f, 1.0f, 0.0f);
+	m_localVerts[10].m_position = Vec3(-2.0f, -1.f, 0.f);
+	m_localVerts[11].m_position = Vec3(0.0f, -1.f, 0.0f);
+
+	// Body (quad-tri 2 of 2): B
+	m_localVerts[12].m_position = Vec3(0.0f, 1.0f, 0.0f);
+	m_localVerts[13].m_position = Vec3(-2.0f, 1.0f, 0.0f);
+	m_localVerts[14].m_position = Vec3(-2.0f, -1.f, 0.f);
+
+	for (int vertIndex = 0; vertIndex < NUM_SHIP_VERTS; vertIndex++)
+	{
+		m_localVerts[vertIndex].m_color = Rgba8(102, 153, 204, 255);
+	}
+}

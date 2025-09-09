@@ -1,4 +1,6 @@
 #include "Game/Bullet.hpp"
+#include <Engine/Core/Engine.hpp>
+#include <Engine/Core/VertexUtils.hpp>
 
 //TODO: UNCOMMENT AFTER FUNCTIONALITY WORKS
 //Bullet::Bullet(Game* owner, Vec2 const& startPos)
@@ -17,27 +19,26 @@ Bullet::~Bullet()
 
 void Bullet::Update(float deltaSeconds)
 {
-	//DONE: UNCOMMENT AFTER REFACTORING
-	/*
+	
 	m_position += m_velocity * deltaSeconds;
 	if (IsOffscreen())
 	{
 		m_isDead = true;
+		m_isGarbage = true;
 	}
-	*/
+	
 }
 void Bullet::Render() const
 {
-	//DONE: UNCOMMENT AFTER REFACTORING
-	/*
+	
 		Vertex tempWorldVerts[NUM_BULLET_VERTS];
 		for (int vertIndex = 0; vertIndex < NUM_BULLET_VERTS; vertIndex++)
 		{
 			tempWorldVerts[vertIndex] = m_localVerts[vertIndex];
 		}
-		TransformVertexArrayXY3D(NUM_BULLET_VERTS, tempWorldVerts, 1.f, m_orientationDegrees, m_position);
-		g_theRenderer->DrawVertexArray(NUM_BULLET_VERTS, tempWorldVerts);
-	*/
+		(NUM_BULLET_VERTS, tempWorldVerts, 1.f, m_orientationDegrees, m_position);
+		//g_engine->m_renderer->DrawVertexArray(NUM_BULLET_VERTS, tempWorldVerts);
+	
 }
 
 void Bullet::InitializeLocalVerts()

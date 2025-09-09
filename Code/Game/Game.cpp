@@ -5,26 +5,21 @@ Game::Game()
 {
 	Vec2 worldCenter(GameCommon::WORLD_CENTER_X * 0.5f, GameCommon::WORLD_CENTER_Y * 0.5f);
 	m_playerShip = new PlayerShip(this, worldCenter);
+
+	/*
+	
+	for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
+	{
+		SpawnRandomAsteroid();
+	}
+
+	*/
 }
 
 Game::~Game()
 {
 	// delete m_playerShip;
 	// m_playerShip = nullptr;
-}
-
-void Game::Startup()
-{
-	// TODO - UNCOMMENT AFTER REFACTORING
-	/*
-	Vec2 worldCenter(WORLD_CENTER_X * 0.5f, WORLD_CENTER_Y * 0.5f);
-	m_playerShip = new Playership(this, worldCenter);
-
-	for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
-	{
-		SpawnRandomAsteroid();
-	}
-*/
 }
 
 // TODO - UNCOMMENT AFTER REFACTORING
@@ -40,8 +35,10 @@ void Game::Startup()
 
 void Game::Render() const
 {
+	RenderEntities();
+	
 	// TODO - UNCOMMENT AFTER REFACTORING
-	/*RenderEntities();
+	/*
 	if (g_debugDraw)
 	{
 		DebugRenderEntities();
@@ -83,14 +80,12 @@ void Game::RenderEntities() const
 		
 	}
 
-	if (m_playerShip)
-	{
-		
-	}
+	
 	*/
+	m_playerShip->Render();
 }
 
 void Game::Update(float deltaSeconds)
 {
-
+	
 }

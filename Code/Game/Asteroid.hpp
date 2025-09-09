@@ -11,8 +11,7 @@ constexpr int NUM_ASTEROID_VERTS = NUM_ASTEROID_TRIS * 3;
 class Asteroid : public Entity
 {
 public:
-	//TODO: UNCOMMENT AFTER REFACTORING
-	//Asteroid(Game* owner, Vec2 const& startPos);
+	Asteroid(Game* owner, Vec2 const& startPos);
 	~Asteroid();
 
 	virtual void Update(float deltaSeconds) override;

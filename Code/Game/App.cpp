@@ -4,9 +4,10 @@ App* g_app = nullptr;
 
 App::App()
 {
-	Engine* g_engine = new Engine();
-	Game* m_game = new Game();
-	Camera* m_gameCamera = new Camera();
+
+	g_engine = new Engine();
+	m_game = new Game();
+	m_gameCamera = new Camera();
 }
 
 App::~App()
@@ -46,10 +47,10 @@ bool App::IsQuitting() const
 
 void App::Update(float deltaSeconds)
 {
-	
+	m_game->Update(deltaSeconds);
 }
 
 void App::Render() const
 {
-	
+	m_game->Render();
 }

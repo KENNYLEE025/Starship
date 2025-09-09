@@ -10,7 +10,7 @@ class Bullet : public Entity
 {
 public:
 
-	//Bullet(Game* owner, Vec2 const& startPos);
+	Bullet(Game* owner, Vec2 const& startPos);
 	~Bullet();
 
 	virtual void Update(float deltaSeconds) override;
