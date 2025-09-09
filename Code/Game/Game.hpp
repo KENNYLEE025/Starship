@@ -1,5 +1,5 @@
 #pragma once
-
+#include "Engine/Math/Vec2.hpp"
 // NOTE: COMMENTED CODE IS GIVEN BY PROFESSOR
 // DO NOT DELETE AS IT WILL BE USED AFTER CODE REFACTORING
 
@@ -22,7 +22,7 @@ public:
 public:
 	Game* m_game = nullptr;
 	//Asteroid* SpawnRandomAsteroid();
-	//Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
+	Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
 	PlayerShip* m_playerShip = nullptr;
 
 
@@ -35,5 +35,6 @@ private:
 	void RenderEntities() const;
 	bool DoEntitiesOverlap(Entity const& a, Entity const& b);
 
+	
 	
 };

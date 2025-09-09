@@ -17,19 +17,36 @@ Bullet::~Bullet()
 {
 }
 
+/*
+Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
+{
+	for (int bulletIndex = 0; bulletIndex < (int)m_bullets.size(); bulletIndex++)
+	{
+		Bullet&* bullet = m_bullets[bulletIndex];
+		if (!bullet)
+		{
+			bullet = new Bullet(this, pos);
+			bullet->m_orientationDegrees = forwardDegrees;
+			bullet->m_velocity.x = BULLET_SPEED * CosDegrees(forwardDegrees);
+			bullet->m_velocity.y = BULLET_SPEED * SinDegrees(forwardDegrees);
+			return bullet;
+		}
+	}
+	ERROR_AND_DIE("Cannot spawn a new bullet; all slots are full!");
+}
 
+*/
 
 void Bullet::Update(float deltaSeconds)
 {
 	
 	m_position += m_velocity * deltaSeconds;
+
 	if (IsOffscreen())
 	{
 		m_isDead = true;
 		m_isGarbage = true;
 	}
-	// TODO: If bullet hits asteroid, 
-	// set m_isDead = true; m_isGarbage = true;
 	
 }
 void Bullet::Render() const

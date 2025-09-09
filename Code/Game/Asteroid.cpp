@@ -1,27 +1,43 @@
-// USE 03: 13:33
 #include "Game/Asteroid.hpp"
-
-//Asteroid::~Asteroid()
-//{
-//}
-
+#include "Engine/Renderer/Renderer.hpp"
+#include "Engine/Core/Engine.hpp"
+#include "GameCommon.hpp"
 
 
-/* TODO: UNCOMMENT AFTER REFACTORING
-void Asteroid::Render() const 
+Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
+	: Entity(owner, startPos)
 {
-	if (m_isDead)
-		return;
-	Vertex tempWorldVerts[NUM_ASTEROID_VERTS];
+	m_physicsRadius = ASTEROID_PHYSICS_RADIUS;
+	m_cosmeticRadius = ASTEROID_COSMETIC_RADIUS;
+	m_position = startPos;
+	//InitializeLocalVerts();
+}
+
+Asteroid::~Asteroid()
+{
+}
+
+void Asteroid::Update(float deltaSeconds)
+{
+	m_position += m_velocity * deltaSeconds;
+	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
+	if (IsOffscreen())
+	{
+		m_isDead = true;
+		m_isGarbage = true;
+	}
+}
+
+
+void Asteroid::Render() const
+{
+	Vertex tempAsteroidWorldVerts[NUM_ASTEROID_VERTS];
 	for (int vertIndex = 0; vertIndex < NUM_ASTEROID_VERTS; vertIndex++)
 	{
-		tempWorldVerts = m_localVerts[vertIndex];
+		tempAsteroidWorldVerts[vertIndex] = m_localVerts[vertIndex];
 	}
-
-	TransformVertexArrayXY3D(NUM_ASTEROID_VERTS, &tempWorldVerts[0], 1.f, m_orientationDegrees, m_position);
-	g_theRenderer->DrawVertexArray(NUM_ASTEROID_VERTS, tempWorldVerts);
+	g_engine->m_renderer->DrawVertexArray(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts);
 }
-*/
 
 /* TODO: UNCOMMENT AFTER REFACTORING
 

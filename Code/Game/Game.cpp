@@ -81,3 +81,34 @@ void Game::Update(float deltaSeconds)
 {
 	
 }
+
+void Game::CheckAsteroidsVsShips()
+{
+
+}
+
+void Game::CheckAsteroidVsShip(Asteroid& asteroid, PlayerShip& ship)
+{
+	
+}
+
+void Game::UpdateEntities(float deltaSeconds)
+{
+	//??? m_playerShip->Update(deltaSeconds);
+}
+
+void Game::CheckBulletsVsAsteroids()
+{
+
+}
+
+void Game::CheckBulletVsAsteroid(Bullet& bullet, Asteroid& asteroid)
+{
+
+}
+
+bool Game::DoEntitiesOverlap(Entity const& a, Entity const& b)
+{
+	//TODO: UPDATE FUNCTION
+	return false;
+}

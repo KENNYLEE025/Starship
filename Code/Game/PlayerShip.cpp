@@ -1,7 +1,7 @@
 #include "Game/Playership.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Renderer/Renderer.hpp"
-#include <Engine/Core/VertexUtils.cpp>
+#include "Engine/Core/VertexUtils.cpp"
 
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
@@ -15,10 +15,12 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 
 PlayerShip::~PlayerShip()
 {
+
 }
 
 void PlayerShip::Update(float deltaSeconds)
 {
+	
 	m_position += m_velocity * deltaSeconds;
 }
 

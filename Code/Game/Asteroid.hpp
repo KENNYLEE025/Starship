@@ -18,7 +18,7 @@ public:
 	virtual void Render() const override;
 
 private:
-	void InitializeLocalVerts();
+	//void InitializeLocalVerts();
 
 private:
 	Vertex m_localVerts[NUM_ASTEROID_VERTS];
