@@ -36,5 +36,6 @@ private:
 	void CheckAsteroidVsShip(Asteroid& asteroid, PlayerShip& ship);
 	void RenderEntities() const;
 	bool DoEntitiesOverlap(Entity const& a, Entity const& b);
+
 	
 };

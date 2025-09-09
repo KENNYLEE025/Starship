@@ -8,10 +8,12 @@ public:
 
 	virtual void Update(float DeltaSeconds) = 0;
 	virtual void Render() const = 0;
+	virtual void Die() { m_isDead = true; };
 	virtual void DebugRenderer() const;
 
 	bool IsOffscreen() const;
 	Vec2 GetForwardNormal() const;
+	bool isAlive() const;
 
 public:
 	

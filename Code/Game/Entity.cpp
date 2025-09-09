@@ -42,3 +42,8 @@ Vec2 Entity::GetForwardNormal() const
 {
 	return Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees));
 }
+
+bool Entity::isAlive() const
+{
+	return m_isDead;
+}

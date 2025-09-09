@@ -3,8 +3,8 @@
 #include "GameCommon.hpp"
 Game::Game()
 {
-	Vec2 worldCenter(GameCommon::WORLD_CENTER_X * 0.5f, GameCommon::WORLD_CENTER_Y * 0.5f);
-	m_playerShip = new PlayerShip(this, worldCenter);
+	Vec2 worldCenter(GameCommon::WORLD_CENTER_X , GameCommon::WORLD_CENTER_Y);
+	m_playerShip = new PlayerShip(this,worldCenter);
 
 	/*
 	

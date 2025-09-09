@@ -1,14 +1,15 @@
 #include "Game/Playership.hpp"
-#include "Engine/Core/Vertex.hpp"
-#include "Engine/Core/Engine.cpp"
-#include "GameCommon.hpp"
+#include "Engine/Core/Engine.hpp"
+#include "Engine/Renderer/Renderer.hpp"
+#include <Engine/Core/VertexUtils.cpp>
 
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
 {
 	m_physicsRadius = GameCommon::PLAYER_SHIP_PHYSICS_RADIUS;
 	m_cosmeticRadius = GameCommon::PLAYER_SHIP_COSMETIC_RADIUS;
-	
+	m_position = startPos;
+
 	InitializeLocalVerts();
 }
 
@@ -31,7 +32,8 @@ void PlayerShip::Render() const
 	{
 		tempShipWorldVerts[vertIndex] = m_localVerts[vertIndex];
 	}
-
+	
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, tempShipWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, tempShipWorldVerts);
 }
 
@@ -48,7 +50,7 @@ void PlayerShip::InitializeLocalVerts()
 	m_localVerts[5].m_position = Vec3(-2.0f, 1.0f, 0.0f);
 
 	// Right Wing of Ship: E
-	m_localVerts[6].m_position = Vec3(-2.0f, -1.0f, 0.0f);
+	m_localVerts[6].m_position = Vec3(2.0f, -1.0f, 0.0f);
 	m_localVerts[7].m_position = Vec3(-2.0f, -1.0f, 0.0f);
 	m_localVerts[8].m_position = Vec3(0.0f, -2.0f, 0.0f);
 
@@ -65,5 +67,45 @@ void PlayerShip::InitializeLocalVerts()
 	for (int vertIndex = 0; vertIndex < NUM_SHIP_VERTS; vertIndex++)
 	{
 		m_localVerts[vertIndex].m_color = Rgba8(102, 153, 204, 255);
+	}
+
+	
+}
+
+void PlayerShip::UpdateFromKeyboard(float deltaSeconds)
+{
+	//Turning
+	if (m_isTurningLeft)
+	{
+		m_orientationDegrees += GameCommon::PLAYER_SHIP_TURN_SPEED * deltaSeconds;
+	}
+	if (m_isTurningRight)
+	{
+		m_orientationDegrees -= GameCommon::PLAYER_SHIP_TURN_SPEED * deltaSeconds;
+	}
+	
+}
+
+void PlayerShip::BounceOffWalls()
+{
+	if (m_position.x > GameCommon::WORLD_SIZE_X - m_physicsRadius)
+	{
+		m_position.x = GameCommon::WORLD_SIZE_X - m_physicsRadius;
+		m_velocity.x = -m_velocity.x;
+	}
+	if (m_position.x < m_physicsRadius)
+	{
+		m_position.x = m_physicsRadius;
+		m_velocity.x = -m_velocity.x;
+	}
+	if (m_position.y > GameCommon::WORLD_SIZE_Y - m_physicsRadius)
+	{
+		m_position.y = GameCommon::WORLD_SIZE_Y - m_physicsRadius;
+		m_velocity.y = -m_velocity.y;
+	}
+	if (m_position.y < m_physicsRadius)
+	{
+		m_position.y = m_physicsRadius;
+		m_velocity.y = -m_velocity.y;
 	}
 }

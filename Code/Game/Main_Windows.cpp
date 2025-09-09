@@ -48,7 +48,7 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		// App close requested via "X" button, or right-click "Close Window" on task bar, or "Close" from system menu, or Alt-F4
 		case WM_CLOSE:
 		{
-			g_isQuitting = true;
+			g_app->SetIsQuitting();
 			return 0; // "Consumes" this message (tells Windows "okay, we handled it")
 		}
 

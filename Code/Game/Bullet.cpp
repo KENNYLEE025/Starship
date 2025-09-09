@@ -1,15 +1,17 @@
 #include "Game/Bullet.hpp"
-#include <Engine/Core/Engine.hpp>
-#include <Engine/Core/VertexUtils.hpp>
+#include "Engine/Core/Engine.hpp"
+#include "Engine/Renderer/Renderer.hpp"
 
 //TODO: UNCOMMENT AFTER FUNCTIONALITY WORKS
-//Bullet::Bullet(Game* owner, Vec2 const& startPos)
-//	: Entity(owner, startPos)
-//{
-//	m_physicsRadius = BULLET_PHYSICS_RADIUS;
-//	m_physicsRadius = BULLET_COSMETIC_RADIUS;
-//	InitializeLocalVerts();
-//}
+Bullet::Bullet(Game* owner, Vec2 const& startPos)
+	: Entity(owner, startPos)
+{
+	m_physicsRadius = GameCommon::BULLET_PHYSICS_RADIUS;
+	m_cosmeticRadius = GameCommon::BULLET_COSMETIC_RADIUS;
+	//m_position = startPos; // start pos is at the ships nose
+	//m_velocity = Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees)) * GameCommon::BULLET_SPEED;
+	InitializeLocalVerts();
+}
 
 Bullet::~Bullet()
 {
@@ -26,19 +28,20 @@ void Bullet::Update(float deltaSeconds)
 		m_isDead = true;
 		m_isGarbage = true;
 	}
+	// TODO: If bullet hits asteroid, 
+	// set m_isDead = true; m_isGarbage = true;
 	
 }
 void Bullet::Render() const
 {
 	
-		Vertex tempWorldVerts[NUM_BULLET_VERTS];
-		for (int vertIndex = 0; vertIndex < NUM_BULLET_VERTS; vertIndex++)
-		{
-			tempWorldVerts[vertIndex] = m_localVerts[vertIndex];
-		}
-		(NUM_BULLET_VERTS, tempWorldVerts, 1.f, m_orientationDegrees, m_position);
-		//g_engine->m_renderer->DrawVertexArray(NUM_BULLET_VERTS, tempWorldVerts);
-	
+	Vertex tempWorldVerts[NUM_BULLET_VERTS];
+	for (int vertIndex = 0; vertIndex < NUM_BULLET_VERTS; vertIndex++)
+	{
+		tempWorldVerts[vertIndex] = m_localVerts[vertIndex];
+	}
+	g_engine->m_renderer->DrawVertexArray(NUM_BULLET_VERTS, tempWorldVerts);
+
 }
 
 void Bullet::InitializeLocalVerts()
