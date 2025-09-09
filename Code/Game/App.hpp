@@ -24,12 +24,12 @@ public:
 	void OnKeyUp(unsigned char keyCode);
 
 private:
-	bool keyCurrentlyDown[256];
-	bool keyDownLastFrame[256];
+	bool keyCurrentlyDown[256] = {};
+	bool keyDownLastFrame[256] = {};
 
 public:
 	Game* m_game = nullptr;
-	Camera* m_gameCamera;
+	Camera* m_gameCamera = nullptr;
 
 	bool m_isQuitting = false;
 	bool m_isPaused = false;

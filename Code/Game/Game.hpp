@@ -16,10 +16,8 @@ public:
 	Game();
 	~Game();
 
-	void Startup();
 	void Update(float deltaSeconds);
 	void Render() const;
-	void Shutdown();
 
 public:
 	Game* m_game = nullptr;

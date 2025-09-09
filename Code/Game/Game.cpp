@@ -3,7 +3,7 @@
 #include "GameCommon.hpp"
 Game::Game()
 {
-	Vec2 worldCenter(GameCommon::WORLD_CENTER_X , GameCommon::WORLD_CENTER_Y);
+	Vec2 worldCenter(WORLD_CENTER_X , WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this,worldCenter);
 
 	/*
@@ -18,8 +18,8 @@ Game::Game()
 
 Game::~Game()
 {
-	// delete m_playerShip;
-	// m_playerShip = nullptr;
+	delete m_playerShip;
+	m_playerShip = nullptr;
 }
 
 // TODO - UNCOMMENT AFTER REFACTORING
@@ -44,14 +44,6 @@ void Game::Render() const
 		DebugRenderEntities();
 	}
 	DebugDrawRing( Vec2 (50.f, 20,f), 10.f, 2.f, Rgba8(255,100,0));
-	*/
-}
-
-void Game::Shutdown()
-{
-	//TODO - UNCOMMENT AFTER REFACTORING
-	/*
-	delete m_playerShip;
 	*/
 }
 

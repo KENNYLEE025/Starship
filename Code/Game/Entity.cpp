@@ -27,9 +27,9 @@ void Entity::DebugRenderer() const
 
 bool Entity::IsOffscreen() const
 {
-	if (m_position.x > GameCommon::WORLD_SIZE_X + m_cosmeticRadius)
+	if (m_position.x > WORLD_SIZE_X + m_cosmeticRadius)
 		return true;
-	if (m_position.y > GameCommon::WORLD_SIZE_Y + m_cosmeticRadius)
+	if (m_position.y > WORLD_SIZE_Y + m_cosmeticRadius)
 		return true;
 	if (m_position.x < -m_cosmeticRadius)
 		return true;

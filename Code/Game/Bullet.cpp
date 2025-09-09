@@ -6,10 +6,10 @@
 Bullet::Bullet(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
 {
-	m_physicsRadius = GameCommon::BULLET_PHYSICS_RADIUS;
-	m_cosmeticRadius = GameCommon::BULLET_COSMETIC_RADIUS;
+	m_physicsRadius = BULLET_PHYSICS_RADIUS;
+	m_cosmeticRadius = BULLET_COSMETIC_RADIUS;
 	//m_position = startPos; // start pos is at the ships nose
-	//m_velocity = Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees)) * GameCommon::BULLET_SPEED;
+	//m_velocity = Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees)) * BULLET_SPEED;
 	InitializeLocalVerts();
 }
 

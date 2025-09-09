@@ -6,8 +6,8 @@
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
 {
-	m_physicsRadius = GameCommon::PLAYER_SHIP_PHYSICS_RADIUS;
-	m_cosmeticRadius = GameCommon::PLAYER_SHIP_COSMETIC_RADIUS;
+	m_physicsRadius = PLAYER_SHIP_PHYSICS_RADIUS;
+	m_cosmeticRadius = PLAYER_SHIP_COSMETIC_RADIUS;
 	m_position = startPos;
 
 	InitializeLocalVerts();
@@ -77,20 +77,20 @@ void PlayerShip::UpdateFromKeyboard(float deltaSeconds)
 	//Turning
 	if (m_isTurningLeft)
 	{
-		m_orientationDegrees += GameCommon::PLAYER_SHIP_TURN_SPEED * deltaSeconds;
+		m_orientationDegrees += PLAYER_SHIP_TURN_SPEED * deltaSeconds;
 	}
 	if (m_isTurningRight)
 	{
-		m_orientationDegrees -= GameCommon::PLAYER_SHIP_TURN_SPEED * deltaSeconds;
+		m_orientationDegrees -= PLAYER_SHIP_TURN_SPEED * deltaSeconds;
 	}
 	
 }
 
 void PlayerShip::BounceOffWalls()
 {
-	if (m_position.x > GameCommon::WORLD_SIZE_X - m_physicsRadius)
+	if (m_position.x > WORLD_SIZE_X - m_physicsRadius)
 	{
-		m_position.x = GameCommon::WORLD_SIZE_X - m_physicsRadius;
+		m_position.x = WORLD_SIZE_X - m_physicsRadius;
 		m_velocity.x = -m_velocity.x;
 	}
 	if (m_position.x < m_physicsRadius)
@@ -98,9 +98,9 @@ void PlayerShip::BounceOffWalls()
 		m_position.x = m_physicsRadius;
 		m_velocity.x = -m_velocity.x;
 	}
-	if (m_position.y > GameCommon::WORLD_SIZE_Y - m_physicsRadius)
+	if (m_position.y > WORLD_SIZE_Y - m_physicsRadius)
 	{
-		m_position.y = GameCommon::WORLD_SIZE_Y - m_physicsRadius;
+		m_position.y = WORLD_SIZE_Y - m_physicsRadius;
 		m_velocity.y = -m_velocity.y;
 	}
 	if (m_position.y < m_physicsRadius)
