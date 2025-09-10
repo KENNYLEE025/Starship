@@ -1,19 +1,18 @@
 #include "Game.hpp"
 #include "PlayerShip.hpp"
 #include "GameCommon.hpp"
+#include "Engine/Math/MathUtils.hpp"
+
 Game::Game()
 {
 	Vec2 worldCenter(WORLD_CENTER_X , WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this,worldCenter);
 
-	/*
-	
-	for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
+	/*for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
 	{
 		SpawnRandomAsteroid();
-	}
-
-	*/
+	}*/
+	
 }
 
 Game::~Game()
@@ -21,6 +20,24 @@ Game::~Game()
 	delete m_playerShip;
 	m_playerShip = nullptr;
 }
+
+//Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
+//{
+//	for (int bulletIndex = 0; bulletIndex < (int)m_bullets.size(); bulletIndex++)
+//	{
+//		Bullet&* bullet = m_bullets[bulletIndex];
+//		if (!bullet)
+//		{
+//			bullet = new Bullet(this, pos);
+//			bullet->m_orientationDegrees = forwardDegrees;
+//			bullet->m_velocity.x = BULLET_SPEED * CosDegrees(forwardDegrees);
+//			bullet->m_velocity.y = BULLET_SPEED * SinDegrees(forwardDegrees);
+//			return bullet;
+//		}
+//	}
+//	ERROR_AND_RECOVERABLE("Cannot spawn a new bullet; all slots are full!");
+//}
+
 
 // TODO - UNCOMMENT AFTER REFACTORING
 //void Game::Update(float deltaSeconds)
@@ -77,9 +94,12 @@ void Game::RenderEntities() const
 	m_playerShip->Render();
 }
 
+//Asteroid* Game::SpawnRandomAsteroid()
+//{ }
+
 void Game::Update(float deltaSeconds)
 {
-	
+	m_playerShip->Update(deltaSeconds);
 }
 
 void Game::CheckAsteroidsVsShips()
@@ -92,10 +112,6 @@ void Game::CheckAsteroidVsShip(Asteroid& asteroid, PlayerShip& ship)
 	
 }
 
-void Game::UpdateEntities(float deltaSeconds)
-{
-	//??? m_playerShip->Update(deltaSeconds);
-}
 
 void Game::CheckBulletsVsAsteroids()
 {

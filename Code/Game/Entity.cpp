@@ -3,6 +3,7 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "GameCommon.hpp"
 
+
 //TODO: ASK ABOUT THIS
 //#include "Engine/Math/Vec2.hpp"
 
@@ -17,13 +18,6 @@ Entity::~Entity()
 
 }
 
-void Entity::DebugRenderer() const
-{
-	//float lineThickness = 0.2f
-	//DrawRing(m_position, m_physicsRadius, Rgba8(0, 0, 255));
-	//DrawRing(m_position, m_cosmeticRadius, Rgba8(255, 0, 255));
-	//DrawLine(m_position, m_position + m_velocity, lineThickness, Rgba8(255, 255, 0)
-}
 
 bool Entity::IsOffscreen() const
 {
@@ -41,6 +35,14 @@ bool Entity::IsOffscreen() const
 Vec2 Entity::GetForwardNormal() const
 {
 	return Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees));
+
+}
+
+void Entity::DebugRenderer(Vec2 m_position) const
+{
+	DebugDrawRing(m_position, m_physicsRadius, 0.2f, Rgba8(0, 0, 255, 255));
+	DebugDrawRing(m_position, m_cosmeticRadius, 0.2f, Rgba8(255, 0, 255, 255));
+	//DrawDebugLine(m_position, m_position + m_velocity, 0.2f, Rgba8(255, 255, 0, 255));
 }
 
 bool Entity::isAlive() const

@@ -1,5 +1,6 @@
 #pragma once
 #include "Engine/Math/Vec2.hpp"
+#include "GameCommon.hpp"
 // NOTE: COMMENTED CODE IS GIVEN BY PROFESSOR
 // DO NOT DELETE AS IT WILL BE USED AFTER CODE REFACTORING
 
@@ -16,18 +17,20 @@ public:
 	Game();
 	~Game();
 
+	Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
+	Asteroid* SpawnRandomAsteroid();
+
 	void Update(float deltaSeconds);
 	void Render() const;
 
 public:
 	Game* m_game = nullptr;
-	//Asteroid* SpawnRandomAsteroid();
-	Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
+	
+	Bullet* m_bullets[MAX_BULLETS] = {};
 	PlayerShip* m_playerShip = nullptr;
 
 
 private:
-	void UpdateEntities(float deltaSeconds);
 	void CheckBulletsVsAsteroids();
 	void CheckBulletVsAsteroid(Bullet& bullet, Asteroid& asteroid);
 	void CheckAsteroidsVsShips();

@@ -1,10 +1,12 @@
 // USE VIDEO 02: @4:42
 
 #include "GameCommon.hpp"
+#include "Game/App.hpp"
+#include "Engine/Math/MathUtils.hpp"
 
 //TODO: UNCOMMENT AFTER FUNCTIONALITY IS VERIFIED
-/*
-void DrawDebugRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color)
+
+void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color)
 {
 	// Draw a ring centered at 'center', with radius 'radius' and thickness 'thickness'
 	float halfThickness = thickness * 0.5f;
@@ -16,7 +18,7 @@ void DrawDebugRing(Vec2 const& center, float radius, float thickness, Rgba8 cons
 	constexpr int NUM_TRIS = 2 * NUM_SIDES;							// Each side is a trapezoid, made of 2 triangles
 	constexpr int NUM_VERTS = 3 * NUM_TRIS;							// 3 vertices per triangle
 	constexpr float DEGREES_PER_SIDE = 360.f / float(NUM_SIDES);	// 30 degrees per side if NUM_SIDES is 12
-	//DONE: Vertex verts[NUM_VERTS];								
+	Vertex verts[NUM_VERTS];								
 	for (int sideNum = 0; sideNum < NUM_SIDES; sideNum++)
 	{
 		// Computer the angle-related terms
@@ -57,9 +59,11 @@ void DrawDebugRing(Vec2 const& center, float radius, float thickness, Rgba8 cons
 		verts[vertIndexE].m_color = color;
 		verts[vertIndexF].m_color = color;
 
-		g_theRenderer->DrawVertexArray(NUM_VERTS, verts);
-		
-
+		g_engine->m_renderer->DrawVertexArray(NUM_VERTS, verts);
 	}
 }
-*/
+
+void DebugDrawLine(Vec2 const& start, Vec2 const& end, float thickness, Rgba8 const& color)
+{
+	
+}

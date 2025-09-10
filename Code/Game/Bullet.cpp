@@ -8,8 +8,6 @@ Bullet::Bullet(Game* owner, Vec2 const& startPos)
 {
 	m_physicsRadius = BULLET_PHYSICS_RADIUS;
 	m_cosmeticRadius = BULLET_COSMETIC_RADIUS;
-	//m_position = startPos; // start pos is at the ships nose
-	//m_velocity = Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees)) * BULLET_SPEED;
 	InitializeLocalVerts();
 }
 
@@ -17,29 +15,8 @@ Bullet::~Bullet()
 {
 }
 
-/*
-Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
-{
-	for (int bulletIndex = 0; bulletIndex < (int)m_bullets.size(); bulletIndex++)
-	{
-		Bullet&* bullet = m_bullets[bulletIndex];
-		if (!bullet)
-		{
-			bullet = new Bullet(this, pos);
-			bullet->m_orientationDegrees = forwardDegrees;
-			bullet->m_velocity.x = BULLET_SPEED * CosDegrees(forwardDegrees);
-			bullet->m_velocity.y = BULLET_SPEED * SinDegrees(forwardDegrees);
-			return bullet;
-		}
-	}
-	ERROR_AND_DIE("Cannot spawn a new bullet; all slots are full!");
-}
-
-*/
-
 void Bullet::Update(float deltaSeconds)
 {
-	
 	m_position += m_velocity * deltaSeconds;
 
 	if (IsOffscreen())
@@ -47,11 +24,10 @@ void Bullet::Update(float deltaSeconds)
 		m_isDead = true;
 		m_isGarbage = true;
 	}
-	
 }
+
 void Bullet::Render() const
 {
-	
 	Vertex tempWorldVerts[NUM_BULLET_VERTS];
 	for (int vertIndex = 0; vertIndex < NUM_BULLET_VERTS; vertIndex++)
 	{

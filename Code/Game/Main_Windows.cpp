@@ -25,13 +25,8 @@ constexpr float CLIENT_ASPECT = 2.0f; // We are requesting a 2:1 aspect (square)
 //-----------------------------------------------------------------------------------------------
 // #SD1ToDo: We will move each of these items to its proper place, once that place is established later on
 //	
-bool g_isPaused = false;							// ...becomes App::m_isPaused instead
-bool g_pauseAfterNextUpdate = false;				// ...becomes App::m_pauseAfterNextUpdate instead
-bool g_isQuitting = false;							// ...becomes App::m_isQuitting instead
-bool g_isSlowMo = false;								// ...becomes App::m_isSloMo instead
 HWND g_hWnd = nullptr;								// ...becomes void* Window::m_windowHandle
 HDC g_displayDeviceContext = nullptr;				// ...becomes void* Window::m_displayContext
-//HGLRC g_openGLRenderingContext = nullptr;			// ...becomes void* Renderer::m_apiRenderingContext
 char const* APP_NAME = "SD1-A2: Starship Prototype";	// ...becomes ??? (Change this per project!)
 
 
@@ -56,41 +51,7 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		case WM_KEYDOWN:
 		{
 			unsigned char asKey = (unsigned char)wParam;
-
-			if (asKey == 'Q')
-			{
-				g_app->SetIsQuitting();
-				return 0; // "Consumes" this message (tells Windows "okay, we handled it")
-			}
-
-			//Pressing the ‘P’ key pauses the game; pressing ‘P’ again to un-pauses.  
-			// For now, pausing the game merely sets the deltaSeconds used in App_Update() to zero.
-			else if (asKey == 'P')
-			{
-				if (g_isPaused)
-				{
-					g_isPaused = false;
-				}
-				else
-				{
-					g_isPaused = true;
-				}
-
-			}
-			//Pressing the ‘O’ key runs a single unpaused Update (simulation step) and then pauses.
-			else if (asKey == 'O')
-			{
-				g_isPaused = false;
-				g_pauseAfterNextUpdate = true;
-			}
-
-			//Holding the ‘T’ key slows simulation time to 1/10th the normal rate
-			//Time should be restored to its normal rate when ‘T’ is released (but not before).
-			else if (asKey == 'T')
-			{
-				g_isSlowMo = true;
-			}
-			break;
+			g_app->OnKeyDown(asKey);
 
 		}
 
@@ -98,13 +59,7 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		case WM_KEYUP:
 		{
 			unsigned char asKey = (unsigned char) wParam;
-
-			// #SD1ToDo: Tell the App (or InputSystem later) about this key-released event...
-			if (asKey == 'T')
-			{
-				g_isSlowMo = false;
-			}
-			break;
+			g_app->OnKeyUp(asKey);
 		}
 	}
 

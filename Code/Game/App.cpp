@@ -1,5 +1,6 @@
 #include "Game/App.hpp"
 #include "Game/Game.hpp"
+
 App* g_app = nullptr;
 
 App::App()
@@ -57,4 +58,39 @@ void App::Render() const
 	g_engine->m_renderer->BeginCamera(*m_gameCamera);
 	m_game->Render();
 	g_engine->m_renderer->EndCamera(*m_gameCamera);
+}
+
+void App::OnKeyDown(unsigned char keyCode)
+{
+	if (keyCode == 'Q')
+	{
+		m_isQuitting = true;
+	}
+	else if (keyCode == 'P')
+	{
+		m_isPaused = !m_isPaused;
+	}
+	else if (keyCode == 'O')
+	{
+		m_isPaused = false;
+		m_isSlowMo = !m_isSlowMo;
+	}
+	else if (keyCode == 'T')
+	{
+		m_isSlowMo = true;
+	}
+	else if (keyCode == 'I')
+	{
+		// Debug: Spawn an asteroid at random position
+
+	}
+
+}
+
+void App::OnKeyUp(unsigned char keyCode)
+{
+	if (keyCode == 'T')
+	{
+		m_isSlowMo = false;
+	}
 }

@@ -20,7 +20,8 @@ PlayerShip::~PlayerShip()
 
 void PlayerShip::Update(float deltaSeconds)
 {
-	
+	UpdateFromKeyboard(deltaSeconds);
+	BounceOffWalls();
 	m_position += m_velocity * deltaSeconds;
 }
 
@@ -35,6 +36,11 @@ void PlayerShip::Render() const
 		tempShipWorldVerts[vertIndex] = m_localVerts[vertIndex];
 	}
 	
+	if (m_isDebugging)
+	{
+		DebugRenderer(m_position);
+	}
+
 	TransformVertexArrayXY3D(NUM_SHIP_VERTS, tempShipWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, tempShipWorldVerts);
 }
@@ -76,16 +82,38 @@ void PlayerShip::InitializeLocalVerts()
 
 void PlayerShip::UpdateFromKeyboard(float deltaSeconds)
 {
+	
 	//Turning
 	if (m_isTurningLeft)
 	{
-		m_orientationDegrees += PLAYER_SHIP_TURN_SPEED * deltaSeconds;
+		TurnLeft(deltaSeconds);
 	}
 	if (m_isTurningRight)
 	{
 		m_orientationDegrees -= PLAYER_SHIP_TURN_SPEED * deltaSeconds;
 	}
+	if (m_isThrusting)
+	{
+		Thrust(deltaSeconds);
 	
+	}
+	
+}
+
+void PlayerShip::Thrust(float deltaSeconds)
+{
+	Vec2 forwardNormal = GetForwardNormal();
+	m_velocity += forwardNormal * PLAYER_SHIP_ACCELERATION * deltaSeconds;
+}
+
+void PlayerShip::TurnLeft(float deltaSeconds)
+{
+	m_orientationDegrees += PLAYER_SHIP_TURN_SPEED * deltaSeconds;
+}
+
+void PlayerShip::TurnRight(float deltaSeconds)
+{
+	m_orientationDegrees -= PLAYER_SHIP_TURN_SPEED * deltaSeconds;
 }
 
 void PlayerShip::BounceOffWalls()
@@ -110,4 +138,12 @@ void PlayerShip::BounceOffWalls()
 		m_position.y = m_physicsRadius;
 		m_velocity.y = -m_velocity.y;
 	}
+}
+
+void PlayerShip::Respawn()
+{
+	m_isDead = false;
+	m_position = Vec2(WORLD_CENTER_X, WORLD_CENTER_Y);
+	m_velocity = Vec2(0.f, 0.f);
+	m_orientationDegrees = 0.f;
 }
