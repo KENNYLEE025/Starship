@@ -2,6 +2,7 @@
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Core/VertexUtils.cpp"
+#include "Game/App.hpp"
 
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
@@ -20,9 +21,41 @@ PlayerShip::~PlayerShip()
 
 void PlayerShip::Update(float deltaSeconds)
 {
+	m_position += m_velocity * deltaSeconds;
+
+	if (g_app->wasKeyJustPressed(' '))
+	{
+		//FireBullet();
+	}
+	// Turn Right
+	if (g_app->isKeyDown('S'))
+	{
+		m_isTurningLeft = true;
+	}
+	if (g_app->isKeyUp('S'))
+	{
+		m_isTurningLeft = false;
+	}
+
+	if (g_app->isKeyDown('F'))
+	{
+		m_isTurningRight = true;
+	}
+	if (g_app->isKeyUp('F'))
+	{
+		m_isTurningRight = false;
+	}
+
+	if (g_app->isKeyDown('E'))
+	{
+		m_isThrusting = true;
+	}
+	if (g_app->isKeyUp('E'))
+	{
+		m_isThrusting = false;
+	}
 	UpdateFromKeyboard(deltaSeconds);
 	BounceOffWalls();
-	m_position += m_velocity * deltaSeconds;
 }
 
 void PlayerShip::Render() const
@@ -90,14 +123,12 @@ void PlayerShip::UpdateFromKeyboard(float deltaSeconds)
 	}
 	if (m_isTurningRight)
 	{
-		m_orientationDegrees -= PLAYER_SHIP_TURN_SPEED * deltaSeconds;
+		TurnRight(deltaSeconds);
 	}
 	if (m_isThrusting)
 	{
 		Thrust(deltaSeconds);
-	
 	}
-	
 }
 
 void PlayerShip::Thrust(float deltaSeconds)

@@ -2,6 +2,7 @@
 #include "Game/Game.hpp"
 
 App* g_app = nullptr;
+RandomNumberGenerator* g_rng = new RandomNumberGenerator;
 
 App::App()
 {
@@ -62,35 +63,42 @@ void App::Render() const
 
 void App::OnKeyDown(unsigned char keyCode)
 {
-	if (keyCode == 'Q')
-	{
-		m_isQuitting = true;
-	}
-	else if (keyCode == 'P')
-	{
-		m_isPaused = !m_isPaused;
-	}
-	else if (keyCode == 'O')
-	{
-		m_isPaused = false;
-		m_isSlowMo = !m_isSlowMo;
-	}
-	else if (keyCode == 'T')
-	{
-		m_isSlowMo = true;
-	}
-	else if (keyCode == 'I')
-	{
-		// Debug: Spawn an asteroid at random position
-
-	}
-
+	keyCurrentlyDown[keyCode] = true;
 }
 
 void App::OnKeyUp(unsigned char keyCode)
 {
-	if (keyCode == 'T')
-	{
-		m_isSlowMo = false;
-	}
+	keyCurrentlyDown[keyCode] = false;
+	
+// 	if (keyCode == 'T')
+// 	{
+// 		m_isSlowMo = false;
+// 	}
 }
+
+bool App::wasKeyJustPressed(unsigned char keyCode)
+{
+	return keyCurrentlyDown[keyCode] && !keyDownLastFrame[keyCode];
+}
+
+bool App::wasKeyJustReleased(unsigned char keyCode)
+{
+	return !keyCurrentlyDown[keyCode] && keyDownLastFrame[keyCode];
+}
+
+bool App::isKeyDown(unsigned char keyCode)
+{
+	return keyCurrentlyDown[keyCode];
+}
+
+bool App::isKeyUp(unsigned char keyCode)
+{
+	return !keyCurrentlyDown[keyCode];
+}
+
+void App::EndKeyInput(unsigned char keyCode)
+{
+	keyDownLastFrame[keyCode] = keyCurrentlyDown[keyCode];
+	keyCurrentlyDown[keyCode] = false;
+}
+

@@ -3,6 +3,7 @@
 #pragma once
 #include "Game/Entity.hpp"
 #include "Engine/Core/Vertex.hpp"
+#include "GameCommon.hpp"
 
 constexpr int NUM_ASTEROID_SIDES = 16;
 constexpr int NUM_ASTEROID_TRIS = NUM_ASTEROID_SIDES;
@@ -18,8 +19,11 @@ public:
 	virtual void Render() const override;
 
 private:
-	//void InitializeLocalVerts();
+	void InitializeLocalVerts();
 
 private:
 	Vertex m_localVerts[NUM_ASTEROID_VERTS];
+	int m_health = 3;
+	int m_physicsRadius = ASTEROID_PHYSICS_RADIUS;
+	int m_cosmeticRadius = ASTEROID_COSMETIC_RADIUS;
 };

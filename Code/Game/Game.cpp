@@ -2,16 +2,18 @@
 #include "PlayerShip.hpp"
 #include "GameCommon.hpp"
 #include "Engine/Math/MathUtils.hpp"
+#include "Engine/Math/RandomNumberGenerator.hpp"
+#include "App.hpp"
 
 Game::Game()
 {
 	Vec2 worldCenter(WORLD_CENTER_X , WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this,worldCenter);
 
-	/*for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
+	for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
 	{
-		SpawnRandomAsteroid();
-	}*/
+		//SpawnRandomAsteroid();
+	}
 	
 }
 
@@ -95,7 +97,24 @@ void Game::RenderEntities() const
 }
 
 //Asteroid* Game::SpawnRandomAsteroid()
-//{ }
+//{
+//	/*for (int asteroidIndex = 0; asteroidIndex < NUM_ASTEROIDS; asteroidIndex++)
+//	{
+//		
+//		Asteroid* asteroid = m_asteroids[asteroidIndex];
+//		if (!asteroid)
+//		{
+//			float x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
+//			float y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
+//			Vec2 pos(x, y);
+//			asteroid = new Asteroid(this, pos);
+//			float angle = g_rng->RollRandomFloatInRange(0.f, 360.f);
+//			asteroid->m_velocity.x = ASTEROID_SPEED * CosDegrees(angle);
+//			asteroid->m_velocity.y = ASTEROID_SPEED * SinDegrees(angle);
+//			return asteroid;
+//		}
+//	}*/
+//}
 
 void Game::Update(float deltaSeconds)
 {

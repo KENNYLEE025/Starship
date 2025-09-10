@@ -23,6 +23,7 @@ public:
 
 private:
 	Vertex m_localVerts[NUM_SHIP_VERTS];
+
 	bool m_isTurningLeft = false;
 	bool m_isTurningRight = true;
 	bool m_isThrusting = false;

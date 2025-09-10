@@ -50,7 +50,14 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		// Raw physical keyboard "key-was-just-depressed" event (case-insensitive, not translated)
 		case WM_KEYDOWN:
 		{
+			
 			unsigned char asKey = (unsigned char)wParam;
+			
+			if (asKey == 81)
+			{
+				g_app->SetIsQuitting();
+				return 0;
+			}
 			g_app->OnKeyDown(asKey);
 
 		}
@@ -197,6 +204,7 @@ int WINAPI WinMain( HINSTANCE applicationInstanceHandle, HINSTANCE, LPSTR comman
 		g_app->RunFrame();
 		Sleep(16);
 		SwapBuffers(g_displayDeviceContext);
+
 	}
 
 	
