@@ -3,7 +3,7 @@
 #pragma once
 
 constexpr int NUM_STARTING_ASTEROIDS = 6;
-constexpr int NUM_ASTEROIDS = 12;
+constexpr int MAX_ASTEROIDS = 12;
 constexpr int MAX_BULLETS = 20;
 constexpr float WORLD_SIZE_X = 200.f;
 constexpr float WORLD_SIZE_Y = 100.f;

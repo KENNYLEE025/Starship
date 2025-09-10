@@ -69,11 +69,6 @@ void App::OnKeyDown(unsigned char keyCode)
 void App::OnKeyUp(unsigned char keyCode)
 {
 	keyCurrentlyDown[keyCode] = false;
-	
-// 	if (keyCode == 'T')
-// 	{
-// 		m_isSlowMo = false;
-// 	}
 }
 
 bool App::wasKeyJustPressed(unsigned char keyCode)

@@ -18,7 +18,7 @@ public:
 	~Game();
 
 	Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
-	//Asteroid* SpawnRandomAsteroid();
+	Asteroid* SpawnRandomAsteroid();
 
 	void Update(float deltaSeconds);
 	void Render() const;
@@ -26,7 +26,7 @@ public:
 public:
 	Game* m_game = nullptr;
 	
-	Asteroid* m_asteroids[NUM_ASTEROIDS] = {};
+	Asteroid* m_asteroids[MAX_ASTEROIDS] = {};
 	Bullet* m_bullets[MAX_BULLETS] = {};
 	PlayerShip* m_playerShip = nullptr;
 

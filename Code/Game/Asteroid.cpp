@@ -1,11 +1,10 @@
 #include "Game/Asteroid.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Core/Engine.hpp"
-#include "GameCommon.hpp"
 #include "App.hpp"
 #include "Engine/Math/MathUtils.hpp"
-#include "Engine/Core/VertexUtils.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
+#include "GameCommon.hpp"
 
 Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
@@ -13,6 +12,8 @@ Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	m_physicsRadius = ASTEROID_PHYSICS_RADIUS;
 	m_cosmeticRadius = ASTEROID_COSMETIC_RADIUS;
 	m_position = startPos;
+
+
 	InitializeLocalVerts();
 }
 
@@ -38,6 +39,17 @@ void Asteroid::Render() const
 	for (int vertIndex = 0; vertIndex < NUM_ASTEROID_VERTS; vertIndex++)
 	{
 		tempAsteroidWorldVerts[vertIndex] = m_localVerts[vertIndex];
+
+		Vec3 localPos = m_localVerts[vertIndex].m_position;
+		float radians = ConvertDegreesToRadians(m_orientationDegrees);
+		float cosTheta = CosDegrees(radians);
+		float sinTheta = SinDegrees(radians);
+		float x = localPos.x * cosTheta - localPos.y * sinTheta;
+		float y = localPos.x * sinTheta + localPos.y * cosTheta;
+
+		// Translate to world position
+		tempAsteroidWorldVerts[vertIndex].m_position.x = x + m_position.x;
+		tempAsteroidWorldVerts[vertIndex].m_position.y = y + m_position.y;
 	}
 	g_engine->m_renderer->DrawVertexArray(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts);
 }
