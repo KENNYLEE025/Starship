@@ -227,8 +227,3 @@ void Game::BulletShipCollision(Bullet& bullet, Asteroid& asteroid)
 		}
 	}
 }
-
-void Game::UpdateInput()
-{
-	//m_playerShip->UpdateFromKeyboard();
-}

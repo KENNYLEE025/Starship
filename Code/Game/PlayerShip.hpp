@@ -10,17 +10,14 @@ class PlayerShip : public Entity
 {
 
 public:
-	Vec2	m_position;
-	Vec2	m_velocity;
-	bool	m_isDead = false;
-
-public:
 	PlayerShip(Game* owner, Vec2 const& startPos);
 	~PlayerShip();
 
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
 	virtual void Die() override { m_isDead = true; };
+	
+	void UpdateFromKeyboard();
 
 private:
 	Vertex m_localVerts[NUM_SHIP_VERTS];
@@ -31,7 +28,7 @@ private:
 
 private:
 	void InitializeLocalVerts();
-	void UpdateFromKeyboard();
+	
 	void TurnLeft(float deltaSeconds);
 	void TurnRight(float deltaSeconds);
 	void Thrust(float deltaSeconds);
