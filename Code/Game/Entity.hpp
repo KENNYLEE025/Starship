@@ -11,7 +11,7 @@ public:
 	virtual void Update(float DeltaSeconds) = 0;
 	virtual void Render() const = 0;
 	virtual void Die() = 0;
-	virtual void DebugRenderer(Vec2 m_position) const;
+	virtual void DebugRender() const;
 
 	bool IsOffscreen() const;
 	Vec2 GetForwardNormal() const;

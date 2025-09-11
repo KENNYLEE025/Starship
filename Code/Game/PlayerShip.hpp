@@ -26,15 +26,17 @@ private:
 	Vertex m_localVerts[NUM_SHIP_VERTS];
 
 	bool m_isTurningLeft = false;
-	bool m_isTurningRight = true;
-	bool m_isThrusting = false;
+	bool m_isTurningRight = false;
+	bool m_isThrusting = true;
 
 private:
 	void InitializeLocalVerts();
-	void UpdateFromKeyboard(float deltaSeconds);
+	void UpdateFromKeyboard();
 	void TurnLeft(float deltaSeconds);
 	void TurnRight(float deltaSeconds);
 	void Thrust(float deltaSeconds);
 	void BounceOffWalls();
 	void Respawn();
+
+	void ThrustAndTurn(float deltaSeconds);
 };

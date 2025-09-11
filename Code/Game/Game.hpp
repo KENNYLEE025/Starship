@@ -40,4 +40,6 @@ private:
 	void BulletShipCollision(Bullet& bullet, Asteroid& asteroid);
 	
 	void RenderEntities() const;
+
+	void UpdateInput();
 };

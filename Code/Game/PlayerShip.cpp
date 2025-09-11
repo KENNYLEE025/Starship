@@ -22,39 +22,12 @@ PlayerShip::~PlayerShip()
 void PlayerShip::Update(float deltaSeconds)
 {
 	m_position += m_velocity * deltaSeconds;
-
-	if (g_app->wasKeyJustPressed(' '))
-	{
-		//FireBullet();
-	}
+	// KeyCheck()
+	
 	// Turn Right
-	if (g_app->isKeyDown('S'))
-	{
-		m_isTurningLeft = true;
-	}
-	if (g_app->isKeyUp('S'))
-	{
-		m_isTurningLeft = false;
-	}
-
-	if (g_app->isKeyDown('F'))
-	{
-		m_isTurningRight = true;
-	}
-	if (g_app->isKeyUp('F'))
-	{
-		m_isTurningRight = false;
-	}
-
-	if (g_app->isKeyDown('E'))
-	{
-		m_isThrusting = true;
-	}
-	if (g_app->isKeyUp('E'))
-	{
-		m_isThrusting = false;
-	}
-	UpdateFromKeyboard(deltaSeconds);
+	
+	UpdateFromKeyboard();	
+	ThrustAndTurn(deltaSeconds);
 	BounceOffWalls();
 }
 
@@ -62,6 +35,7 @@ void PlayerShip::Render() const
 {
 	if (m_isDead)
 		return;
+
 
 	Vertex tempShipWorldVerts[NUM_SHIP_VERTS];
 	for (int vertIndex = 0; vertIndex < NUM_SHIP_VERTS; vertIndex++)
@@ -73,6 +47,7 @@ void PlayerShip::Render() const
 	TransformVertexArrayXY3D(NUM_SHIP_VERTS, tempShipWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, tempShipWorldVerts);
 }
+
 
 void PlayerShip::InitializeLocalVerts()
 {
@@ -109,22 +84,11 @@ void PlayerShip::InitializeLocalVerts()
 	
 }
 
-void PlayerShip::UpdateFromKeyboard(float deltaSeconds)
+void PlayerShip::UpdateFromKeyboard()
 {
-	
-	//Turning
-	if (m_isTurningLeft)
-	{
-		TurnLeft(deltaSeconds);
-	}
-	if (m_isTurningRight)
-	{
-		TurnRight(deltaSeconds);
-	}
-	if (m_isThrusting)
-	{
-		Thrust(deltaSeconds);
-	}
+	m_isTurningRight = g_app->isKeyDown('F');
+	m_isTurningLeft = g_app->isKeyDown('S');
+	//m_isThrusting = g_app->isKeyDown('E');
 }
 
 void PlayerShip::Thrust(float deltaSeconds)
@@ -174,3 +138,22 @@ void PlayerShip::Respawn()
 	m_velocity = Vec2(0.f, 0.f);
 	m_orientationDegrees = 0.f;
 }
+
+void PlayerShip:: ThrustAndTurn(float deltaSeconds)
+{
+	if (m_isTurningLeft)
+	{
+		TurnLeft(deltaSeconds);
+	}
+	if (m_isTurningRight)
+	{
+		TurnRight(deltaSeconds);
+	}
+	if (m_isThrusting)
+	{
+		Thrust(deltaSeconds);
+	}
+}
+
+
+

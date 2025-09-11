@@ -59,6 +59,7 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 				return 0;
 			}
 			g_app->OnKeyDown(asKey);
+			break;
 
 		}
 
@@ -67,6 +68,7 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		{
 			unsigned char asKey = (unsigned char) wParam;
 			g_app->OnKeyUp(asKey);
+			break;
 		}
 	}
 
@@ -205,6 +207,7 @@ int WINAPI WinMain( HINSTANCE applicationInstanceHandle, HINSTANCE, LPSTR comman
 		Sleep(16);
 		SwapBuffers(g_displayDeviceContext);
 
+		g_app->BeginInputFrame();
 	}
 
 	

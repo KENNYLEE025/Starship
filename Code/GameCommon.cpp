@@ -67,8 +67,32 @@ void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 cons
 
 void DebugDrawLine(Vec2 const& start, Vec2 const& end, float thickness, Rgba8 const& color)
 {
-	/*
+	constexpr int NUM_TRIS = 2;
+	constexpr int NUM_VERTS = 3 * NUM_TRIS;						
 	
-	float dist =
-	*/
+	Vec2 displacement = start - end;
+	displacement.Normalize();
+	Vec2 extendedVector = displacement * (thickness * 0.5f);
+	Vec2 rotatedVector = extendedVector.GetRotated90Degrees();
+	Vec2 EL = end + extendedVector + rotatedVector;
+	Vec2 ER = end + extendedVector - rotatedVector;
+	Vec2 SL = start - extendedVector + rotatedVector;
+	Vec2 SR = start - extendedVector - rotatedVector;
+	
+	Vertex verts[NUM_VERTS];
+	verts[0].m_position = Vec3(SL.x, SL.y, 0.f);
+	verts[1].m_position = Vec3(SR.x, SR.y, 0.f);
+	verts[2].m_position = Vec3(ER.x, ER.y, 0.f);
+
+	verts[3].m_position = Vec3(SL.x, SL.y, 0.f);
+	verts[4].m_position = Vec3(ER.x, ER.y, 0.f);
+	verts[5].m_position = Vec3(EL.x, EL.y, 0.f);
+
+	for (int vertIndex = 0; vertIndex < NUM_VERTS; vertIndex++)
+	{
+		verts[vertIndex].m_color = color;
+	}
+	
+	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, verts);
+
 }

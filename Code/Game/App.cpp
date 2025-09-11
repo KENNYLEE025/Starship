@@ -1,5 +1,7 @@
 #include "Game/App.hpp"
-#include "Game/Game.hpp"
+#include "Game.hpp"
+
+
 
 App* g_app = nullptr;
 RandomNumberGenerator* g_rng = new RandomNumberGenerator;
@@ -37,7 +39,11 @@ void App::RunFrame()
 		deltaSeconds = 0.f; // Don't update anything if we're paused
 	if (m_isSlowMo)
 		deltaSeconds *= 0.1f; // Slow motion!
-
+	if (m_pauseAfterNextUpdate)
+	{
+		m_isPaused = true;
+		m_pauseAfterNextUpdate = false;
+	}
 	Update(deltaSeconds);
 	Render();
 }
@@ -47,8 +53,19 @@ bool App::IsQuitting() const
 	return m_isQuitting;
 }
 
+void App::BeginInputFrame()
+{
+	for (int i = 0; i < 256; i++)
+	{
+		keyDownLastFrame[i] = keyCurrentlyDown[i];
+		//keyCurrentlyDown[i] = false;
+	}
+	
+}
+
 void App::Update(float deltaSeconds)
 {
+	UpdateInput();
 	m_game->Update(deltaSeconds);
 }
 
@@ -58,6 +75,9 @@ void App::Render() const
 	g_engine->m_renderer->ClearScreen(clearColor);
 	
 	g_engine->m_renderer->BeginCamera(*m_gameCamera);
+
+	
+
 	m_game->Render();
 	g_engine->m_renderer->EndCamera(*m_gameCamera);
 }
@@ -92,9 +112,18 @@ bool App::isKeyUp(unsigned char keyCode)
 	return !keyCurrentlyDown[keyCode];
 }
 
-void App::EndKeyInput(unsigned char keyCode)
+void App::UpdateInput()
 {
-	keyDownLastFrame[keyCode] = keyCurrentlyDown[keyCode];
-	keyCurrentlyDown[keyCode] = false;
+	if (wasKeyJustPressed('P'))
+	{
+		m_isPaused = !m_isPaused;
+	}
+	if (wasKeyJustPressed('O'))
+	{ 
+		m_isPaused = false;
+		m_pauseAfterNextUpdate = true;
+	}
+	m_isSlowMo = isKeyDown('T');
+	
+	
 }
-

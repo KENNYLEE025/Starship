@@ -35,11 +35,14 @@ Vec2 Entity::GetForwardNormal() const
 
 }
 
-void Entity::DebugRenderer(Vec2 m_position) const
+void Entity::DebugRender() const
 {
 	DebugDrawRing(m_position, m_physicsRadius, 0.2f, Rgba8(0, 0, 255, 255));
 	DebugDrawRing(m_position, m_cosmeticRadius, 0.2f, Rgba8(255, 0, 255, 255));
-	//DrawDebugLine(m_position, m_position + m_velocity, 0.2f, Rgba8(255, 255, 0, 255));
+	
+	
+	DebugDrawLine(m_position, Vec2(m_position.x, m_position.y + m_cosmeticRadius), 0.2f, Rgba8(0, 255, 0, 255));
+	DebugDrawLine(m_position, Vec2(m_position.x + m_cosmeticRadius, m_position.y), 0.2f, Rgba8(255, 0, 0, 255));
 }
 
 bool Entity::isAlive() const

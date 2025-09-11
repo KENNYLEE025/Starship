@@ -7,6 +7,7 @@
 #include "Asteroid.hpp"
 #include "Engine/Math/Vec2.hpp"
 #include "Bullet.hpp"
+#include "Engine/Core/ErrorWarningAssert.hpp"
 
 Game::Game()
 {
@@ -27,23 +28,25 @@ Game::~Game()
 	m_playerShip = nullptr;
 }
 
-//Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
-//{
-//	for (int bulletIndex = 0; bulletIndex < (int)m_bullets.size(); bulletIndex++)
-//	{
-//		Bullet&* bullet = m_bullets[bulletIndex];
-//		if (!bullet)
-//		{
-//			bullet = new Bullet(this, pos);
-//			bullet->m_orientationDegrees = forwardDegrees;
-//			bullet->m_velocity.x = BULLET_SPEED * CosDegrees(forwardDegrees);
-//			bullet->m_velocity.y = BULLET_SPEED * SinDegrees(forwardDegrees);
-//			return bullet;
-//		}
-//	}
-//	ERROR_AND_RECOVERABLE("Cannot spawn a new bullet; all slots are full!");
-//}
-
+Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
+{
+	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+	{
+		Bullet* bullet = m_bullets[bulletIndex];
+		if (!bullet)
+		{
+			
+			bullet = new Bullet(this, pos);
+			bullet->m_orientationDegrees = forwardDegrees;
+			Vec2 forwardNormal = bullet->GetForwardNormal();
+			bullet->m_velocity = forwardNormal * BULLET_SPEED;
+			m_bullets[bulletIndex] = bullet;
+			return bullet;
+		}
+	}
+	ERROR_RECOVERABLE("Cannot spawn a new bullet; all slots are full!");
+	return nullptr;
+}
 
 void Game::Render() const
 {
@@ -52,13 +55,31 @@ void Game::Render() const
 
 	if (g_debugDraw)
 	{
-		m_playerShip->DebugRenderer(m_playerShip->m_position);
+		m_playerShip->DebugRender();
+		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+		{
+			Asteroid const* asteroid = m_asteroids[asteroidIndex];
+			if (asteroid)
+			{
+				asteroid->DebugRender();
+			}
+		}
+		/*
+		
+		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+		{
+			Bullet const* bullet = m_bullets[bulletIndex];
+			if (bullet)
+			{
+				bullet->DebugRenderer(bullet->m_position);
+			}
+		}
+		*/
 	}
+	
 	//DebugDrawRing(Vec2(50.f, 20, f), 10.f, 2.f, Rgba8(255, 100, 0));*/
 	
 }
-
-
 
 void Game::RenderEntities() const
 {
@@ -105,6 +126,8 @@ Asteroid* Game::SpawnRandomAsteroid()
 			return asteroid;
 		}
 	} 
+	ERROR_RECOVERABLE("Cannot spawn a new asteroid; all slots are full!");
+	return nullptr;
 }
 
 Asteroid* Game::RemoveAsteroidOffScreen()
@@ -131,12 +154,11 @@ Asteroid* Game::RemoveAsteroidOffScreen()
 	return nullptr;
 }
 
-
-
 void Game::Update(float deltaSeconds)
 {
 	CheckAsteroidShipCollision();
 	m_playerShip->Update(deltaSeconds);
+	
 	for (int i = 0; i < MAX_ASTEROIDS; i++)
 	{
 		if (m_asteroids[i])
@@ -204,4 +226,9 @@ void Game::BulletShipCollision(Bullet& bullet, Asteroid& asteroid)
 			asteroid.Die();
 		}
 	}
+}
+
+void Game::UpdateInput()
+{
+	//m_playerShip->UpdateFromKeyboard();
 }

@@ -26,14 +26,17 @@ public:
 	void SetIsQuitting();
 	bool IsQuitting() const;
 
+	void BeginInputFrame();
+
 	void OnKeyDown(unsigned char keyCode);
 	void OnKeyUp(unsigned char keyCode);
-	void EndKeyInput(unsigned char keyCode);
 
 	bool wasKeyJustPressed(unsigned char keyCode);
 	bool wasKeyJustReleased(unsigned char keyCode);
 	bool isKeyDown(unsigned char keyCode);
 	bool isKeyUp(unsigned char keyCode);
+
+	void UpdateInput();
 
 private:
 	bool keyCurrentlyDown[256] = {};
