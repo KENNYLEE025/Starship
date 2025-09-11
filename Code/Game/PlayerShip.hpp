@@ -28,7 +28,6 @@ private:
 	bool m_isTurningLeft = false;
 	bool m_isTurningRight = true;
 	bool m_isThrusting = false;
-	bool m_isDebugging = true;
 
 private:
 	void InitializeLocalVerts();

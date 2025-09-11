@@ -50,11 +50,11 @@ void Game::Render() const
 	RenderEntities();
 
 
-	/*if (g_debugDraw)
+	if (g_debugDraw)
 	{
 		m_playerShip->DebugRenderer(m_playerShip->m_position);
 	}
-	DebugDrawRing(Vec2(50.f, 20, f), 10.f, 2.f, Rgba8(255, 100, 0));*/
+	//DebugDrawRing(Vec2(50.f, 20, f), 10.f, 2.f, Rgba8(255, 100, 0));*/
 	
 }
 
