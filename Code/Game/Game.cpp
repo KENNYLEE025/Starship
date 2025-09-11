@@ -90,10 +90,7 @@ void Game::RenderEntities() const
 		{
 			asteroid->Render();
 		}
-		
 	}
-
-	
 	
 	m_playerShip->Render();
 }
@@ -115,12 +112,44 @@ Asteroid* Game::SpawnRandomAsteroid()
 			asteroid->m_velocity.y = ASTEROID_SPEED * SinDegrees(angle);
 			return asteroid;
 		}
-	}
+	} 
 }
+
+Asteroid* Game::RemoveAsteroidOffScreen()
+{
+	
+	for (int i = 0; i < MAX_ASTEROIDS; i++)
+	{
+		if (m_asteroids[i]->m_health == 0)
+		{
+			delete m_asteroids[i];
+			m_asteroids[i] = nullptr;
+			return nullptr;
+		}
+
+		if (m_asteroids[i] && m_asteroids[i]->IsOffscreen())
+		{
+			delete m_asteroids[i];
+			m_asteroids[i] = nullptr;
+			return nullptr;
+		}
+	}
+	return nullptr;
+}
+
 
 void Game::Update(float deltaSeconds)
 {
 	m_playerShip->Update(deltaSeconds);
+	for (int i = 0; i < MAX_ASTEROIDS; i++)
+	{
+		if (m_asteroids[i])
+		{
+			m_asteroids[i]->Update(deltaSeconds);
+		}		
+	}
+		
+	RemoveAsteroidOffScreen();
 }
 
 void Game::CheckAsteroidsVsShips()

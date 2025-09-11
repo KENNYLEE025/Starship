@@ -3,6 +3,8 @@
 #include "GameCommon.hpp"
 #include "Game/App.hpp"
 #include "Engine/Math/MathUtils.hpp"
+#include "Engine/Core/VertexUtils.hpp"
+
 
 //TODO: UNCOMMENT AFTER FUNCTIONALITY IS VERIFIED
 

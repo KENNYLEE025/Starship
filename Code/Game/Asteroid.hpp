@@ -18,12 +18,14 @@ public:
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
 
+public:
+	int m_health = 3;
 private:
 	void InitializeLocalVerts();
 
 private:
 	Vertex m_localVerts[NUM_ASTEROID_VERTS];
-	int m_health = 3;
+	
 	float m_physicsRadius = ASTEROID_PHYSICS_RADIUS;
 	float m_cosmeticRadius = ASTEROID_COSMETIC_RADIUS;
 };

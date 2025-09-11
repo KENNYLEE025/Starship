@@ -19,6 +19,7 @@ public:
 
 	Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
 	Asteroid* SpawnRandomAsteroid();
+	Asteroid* RemoveAsteroidOffScreen();
 
 	void Update(float deltaSeconds);
 	void Render() const;
