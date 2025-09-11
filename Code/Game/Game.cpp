@@ -5,6 +5,8 @@
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "App.hpp"
 #include "Asteroid.hpp"
+#include "Engine/Math/Vec2.hpp"
+#include "Bullet.hpp"
 
 Game::Game()
 {
@@ -43,30 +45,20 @@ Game::~Game()
 //}
 
 
-// TODO - UNCOMMENT AFTER REFACTORING
-//void Game::Update(float deltaSeconds)
-//{
-//
-//	UpdateEntities(deltaSeconds);
-//	CheckBulletsVsAsteroids();
-//	CheckAsteroidsVsShips();
-//	DeleteGarbageEntities();
-//	
-//}
-
 void Game::Render() const
 {
 	RenderEntities();
-	
-	// TODO - UNCOMMENT AFTER REFACTORING
-	/*
-	if (g_debugDraw)
+
+
+	/*if (g_debugDraw)
 	{
-		DebugRenderEntities();
+		m_playerShip->DebugRenderer(m_playerShip->m_position);
 	}
-	DebugDrawRing( Vec2 (50.f, 20,f), 10.f, 2.f, Rgba8(255,100,0));
-	*/
+	DebugDrawRing(Vec2(50.f, 20, f), 10.f, 2.f, Rgba8(255, 100, 0));*/
+	
 }
+
+
 
 void Game::RenderEntities() const
 {
@@ -120,6 +112,8 @@ Asteroid* Game::RemoveAsteroidOffScreen()
 	
 	for (int i = 0; i < MAX_ASTEROIDS; i++)
 	{
+		if (!m_asteroids[i])
+			continue;
 		if (m_asteroids[i]->m_health == 0)
 		{
 			delete m_asteroids[i];
@@ -141,6 +135,7 @@ Asteroid* Game::RemoveAsteroidOffScreen()
 
 void Game::Update(float deltaSeconds)
 {
+	CheckAsteroidShipCollision();
 	m_playerShip->Update(deltaSeconds);
 	for (int i = 0; i < MAX_ASTEROIDS; i++)
 	{
@@ -149,34 +144,64 @@ void Game::Update(float deltaSeconds)
 			m_asteroids[i]->Update(deltaSeconds);
 		}		
 	}
-		
+	
+	//	DeleteGarbageEntities();
 	RemoveAsteroidOffScreen();
 }
 
-void Game::CheckAsteroidsVsShips()
+void Game::CheckAsteroidShipCollision()
 {
-
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+	{
+		Asteroid* asteroid = m_asteroids[asteroidIndex];
+		if (asteroid && m_playerShip && !m_playerShip->m_isDead)
+		{
+			AsteroidShipCollision(*asteroid, *m_playerShip);
+		}
+	}
 }
 
-void Game::CheckAsteroidVsShip(Asteroid& asteroid, PlayerShip& ship)
+void Game::AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship)
 {
-	
+	if (asteroid.m_physicsRadius + ship.m_physicsRadius >= (asteroid.m_position - ship.m_position).GetLength())
+	{
+		ship.Die();
+		asteroid.m_health -= 1;
+		if (asteroid.m_health <= 0)
+		{
+			asteroid.Die();
+		}
+	}
 }
 
-
-void Game::CheckBulletsVsAsteroids()
+void Game::CheckAsteroidBulletCollision()
 {
-
+	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+	{
+		Bullet* bullet = m_bullets[bulletIndex];
+		if (bullet && !bullet->m_isDead)
+		{
+			for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+			{
+				Asteroid* asteroid = m_asteroids[asteroidIndex];
+				if (asteroid && !asteroid->m_isDead)
+				{
+					BulletShipCollision(*bullet, *asteroid);
+				}
+			}
+		}
+	}
 }
 
-void Game::CheckBulletVsAsteroid(Bullet& bullet, Asteroid& asteroid)
+void Game::BulletShipCollision(Bullet& bullet, Asteroid& asteroid)
 {
-	// If physics radii overlap (do discs overlap)
-
-}
-
-bool Game::DoEntitiesOverlap(Entity const& a, Entity const& b)
-{
-	//TODO: UPDATE FUNCTION
-	return false;
+	if (bullet.m_physicsRadius + asteroid.m_physicsRadius >= (bullet.m_position - asteroid.m_position).GetLength())
+	{
+		bullet.Die();
+		asteroid.m_health -= 1;
+		if (asteroid.m_health <= 0)
+		{
+			asteroid.Die();
+		}
+	}
 }

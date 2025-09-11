@@ -10,6 +10,9 @@ class Camera;
 
 extern App* g_app;
 extern RandomNumberGenerator* g_rng;
+extern bool g_debugDraw;
+
+
 class App
 {
 public:

@@ -15,6 +15,7 @@ public:
 	Asteroid(Game* owner, Vec2 const& startPos);
 	~Asteroid();
 
+	virtual void Die() override { m_isDead = true; m_isGarbage = true; };
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
 
@@ -26,6 +27,4 @@ private:
 private:
 	Vertex m_localVerts[NUM_ASTEROID_VERTS];
 	
-	float m_physicsRadius = ASTEROID_PHYSICS_RADIUS;
-	float m_cosmeticRadius = ASTEROID_COSMETIC_RADIUS;
 };

@@ -4,9 +4,6 @@
 #include "GameCommon.hpp"
 
 
-//TODO: ASK ABOUT THIS
-//#include "Engine/Math/Vec2.hpp"
-
 Entity::Entity(Game* owner, Vec2 const& startPos)
 	: m_game(owner)
 	, m_position(startPos)

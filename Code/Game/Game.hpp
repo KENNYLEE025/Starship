@@ -33,13 +33,11 @@ public:
 
 
 private:
-	void CheckBulletsVsAsteroids();
-	void CheckBulletVsAsteroid(Bullet& bullet, Asteroid& asteroid);
-	void CheckAsteroidsVsShips();
-	void CheckAsteroidVsShip(Asteroid& asteroid, PlayerShip& ship);
-	void RenderEntities() const;
-	bool DoEntitiesOverlap(Entity const& a, Entity const& b);
+	void CheckAsteroidShipCollision();
+	void AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship);
 
+	void CheckAsteroidBulletCollision();
+	void BulletShipCollision(Bullet& bullet, Asteroid& asteroid);
 	
-	
+	void RenderEntities() const;
 };
