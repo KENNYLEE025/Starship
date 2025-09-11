@@ -54,8 +54,6 @@ void Asteroid::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts);
 }
 
-
-
 void Asteroid::InitializeLocalVerts()
 {
  	////Pre-compute random radii along each triangle-seam (at each outer vertex)

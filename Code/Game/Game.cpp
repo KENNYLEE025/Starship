@@ -138,6 +138,7 @@ Asteroid* Game::RemoveAsteroidOffScreen()
 }
 
 
+
 void Game::Update(float deltaSeconds)
 {
 	m_playerShip->Update(deltaSeconds);
@@ -170,6 +171,7 @@ void Game::CheckBulletsVsAsteroids()
 
 void Game::CheckBulletVsAsteroid(Bullet& bullet, Asteroid& asteroid)
 {
+	// If physics radii overlap (do discs overlap)
 
 }
 
