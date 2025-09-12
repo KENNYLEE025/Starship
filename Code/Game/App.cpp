@@ -3,7 +3,7 @@
 
 App* g_app = nullptr;
 RandomNumberGenerator* g_rng = new RandomNumberGenerator;
-bool g_debugDraw = true;
+bool g_debugDraw = false;
 
 App::App()
 {

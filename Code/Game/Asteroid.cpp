@@ -46,8 +46,8 @@ void Asteroid::Render() const
 		// Rotate around origin
 		Vec3 localPos = m_localVerts[vertIndex].m_position;
 		float radians = ConvertDegreesToRadians(m_orientationDegrees);
-		float cosTheta = CosDegrees(radians);
-		float sinTheta = SinDegrees(radians);
+		float cosTheta = CosDegrees(m_orientationDegrees);
+		float sinTheta = SinDegrees(m_orientationDegrees);
 		float x = localPos.x * cosTheta - localPos.y * sinTheta;
 		float y = localPos.x * sinTheta + localPos.y * cosTheta;
 
