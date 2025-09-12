@@ -24,7 +24,6 @@ void PlayerShip::Update(float deltaSeconds)
 	m_position += m_velocity * deltaSeconds;		
 	UpdateFromKeyboard();	
 	ThrustAndTurn(deltaSeconds);
-
 	BounceOffWalls();
 }
 
@@ -86,9 +85,9 @@ void PlayerShip::UpdateFromKeyboard()
 	m_isTurningRight = g_app->isKeyDown('F');
 	m_isTurningLeft = g_app->isKeyDown('S');
 	m_isThrusting = g_app->isKeyDown('E');
-	if (g_app->wasKeyJustPressed(' '))
+	if (g_app->wasKeyJustPressed(' ') && !m_isDead)
 	{
-		FireBullet();
+ 		FireBullet();
 	}
 }
 

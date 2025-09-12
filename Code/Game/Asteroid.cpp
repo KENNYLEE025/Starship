@@ -1,4 +1,3 @@
-#include "Engine/Core/VertexUtils.hpp"
 #include "Game/Asteroid.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Core/Engine.hpp"
@@ -15,7 +14,6 @@ Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	m_cosmeticRadius = ASTEROID_COSMETIC_RADIUS;
 	m_position = startPos;
 	m_angularVelocityDegrees = g_rng->RollRandomFloatInRange(-200.f, 200.f);
-    m_velocity.x;
 
 	InitializeLocalVerts();
 }
@@ -28,6 +26,7 @@ void Asteroid::Update(float deltaSeconds)
 {
 	m_position += m_velocity * deltaSeconds;
 	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
+    
     if (IsOffscreen())
     {
         Die();
@@ -43,20 +42,20 @@ void Asteroid::Render() const
 		// Copy local vertex
 		tempAsteroidWorldVerts[vertIndex] = m_localVerts[vertIndex];
 
-		// Rotate around origin
-		Vec3 localPos = m_localVerts[vertIndex].m_position;
-		float radians = ConvertDegreesToRadians(m_orientationDegrees);
-		float cosTheta = CosDegrees(m_orientationDegrees);
-		float sinTheta = SinDegrees(m_orientationDegrees);
-		float x = localPos.x * cosTheta - localPos.y * sinTheta;
-		float y = localPos.x * sinTheta + localPos.y * cosTheta;
+		//// Rotate around origin
+		//Vec3 localPos = m_localVerts[vertIndex].m_position;
+		//float radians = ConvertDegreesToRadians(m_orientationDegrees);
+		//float cosTheta = CosDegrees(m_orientationDegrees);
+		//float sinTheta = SinDegrees(m_orientationDegrees);
+		//float x = localPos.x * cosTheta - localPos.y * sinTheta;
+		//float y = localPos.x * sinTheta + localPos.y * cosTheta;
 
-		// Translate to world position
-		tempAsteroidWorldVerts[vertIndex].m_position.x = x + m_position.x;
-		tempAsteroidWorldVerts[vertIndex].m_position.y = y + m_position.y;
+		//// Translate to world position
+		//tempAsteroidWorldVerts[vertIndex].m_position.x = x + m_position.x;
+		//tempAsteroidWorldVerts[vertIndex].m_position.y = y + m_position.y;
 	}
 
-	//TransformVertexArrayXY3D(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts, 1.f, m_orientationDegrees, m_position);
+	TransformVertexArrayXY3D(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts);
 }
 

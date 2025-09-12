@@ -9,6 +9,7 @@
 #include "Bullet.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 
+
 Game::Game()
 {
 	Vec2 worldCenter(WORLD_CENTER_X , WORLD_CENTER_Y);
@@ -35,8 +36,8 @@ Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
 		Bullet* bullet = m_bullets[bulletIndex];
 		if (!bullet)
 		{
-			
-			bullet = new Bullet(this, pos);
+			//Spawn bullet at nose of ship
+			bullet = new Bullet(this, Vec2(m_playerShip->m_position.x + 1, m_playerShip->m_position.y));
 			bullet->m_orientationDegrees = forwardDegrees;
 			Vec2 forwardNormal = bullet->GetForwardNormal();
 			bullet->m_velocity = forwardNormal * BULLET_SPEED;
@@ -108,8 +109,6 @@ void Game::Render() const
 
 void Game::RenderEntities() const
 {
-
-	
 	//Draw bullets
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 	{
@@ -269,11 +268,8 @@ void Game::AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship)
 	if (asteroid.m_physicsRadius + ship.m_physicsRadius >= (asteroid.m_position - ship.m_position).GetLength())
 	{
 		ship.Die();
-		asteroid.m_health -= 1;
-		if (asteroid.m_health <= 0)
-		{
-			asteroid.Die();
-		}
+		asteroid.Die();
+
 	}
 }
 
@@ -323,6 +319,25 @@ void Game::UpdateInputFromKeyboard()
 			ERROR_RECOVERABLE("Cannot spawn a new asteroid; all slots are full!");
 		}
 	}
-
-	
+	if (g_app->wasKeyJustPressed('N'))
+	{
+		if (m_playerShip -> m_isDead)
+		{
+			Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
+			m_playerShip->m_isDead = false;
+			m_playerShip->m_position = worldCenter;
+			m_playerShip->m_velocity = Vec2(0.f, 0.f);
+			m_playerShip->m_orientationDegrees = 0.f;
+		}
+	}
+	if (g_app->wasKeyJustPressed(112))
+	{
+		g_debugDraw = !g_debugDraw;
+	}
+	if (g_app->wasKeyJustPressed(119))
+	{
+		delete m_game;
+		m_game = nullptr;
+		m_game = new Game();
+	}
 }

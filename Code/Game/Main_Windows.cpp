@@ -66,14 +66,9 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		// Raw physical keyboard "key-was-just-released" event (case-insensitive, not translated)
 		case WM_KEYUP:
 		{
-			unsigned char asKey = (unsigned char) wParam;
+			unsigned char asKey = (unsigned char)wParam;
 			g_app->OnKeyUp(asKey);
 			break;
-		}
-		//TODO DEBUG GUI
-		case VK_F1:
-		{
-			g_debugDraw = !g_debugDraw;
 		}
 	}
 

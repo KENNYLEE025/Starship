@@ -33,19 +33,9 @@ void Bullet::Render() const
 	for (int vertIndex = 0; vertIndex < NUM_BULLET_VERTS; vertIndex++)
 	{
 		tempWorldVerts[vertIndex] = m_localVerts[vertIndex];
-	
-		Vec3 localPos = m_localVerts[vertIndex].m_position;
-		float radians = ConvertDegreesToRadians(m_orientationDegrees);
-		float cosTheta = CosDegrees(m_orientationDegrees);
-		float sinTheta = SinDegrees(m_orientationDegrees);
-		float x = localPos.x * cosTheta - localPos.y * sinTheta;
-		float y = localPos.x * sinTheta + localPos.y * cosTheta;
-
-		tempWorldVerts[vertIndex].m_position.x = x + m_position.x;
-		tempWorldVerts[vertIndex].m_position.y = y + m_position.y;
 	}
 	
-	//TransformVertexArrayXY3D(NUM_BULLET_VERTS, tempWorldVerts, 1.f, m_orientationDegrees, m_position);
+	TransformVertexArrayXY3D(NUM_BULLET_VERTS, tempWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_BULLET_VERTS, tempWorldVerts);
 
 }
