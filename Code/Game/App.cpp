@@ -56,7 +56,6 @@ void App::BeginInputFrame()
 	for (int i = 0; i < 256; i++)
 	{
 		keyDownLastFrame[i] = keyCurrentlyDown[i];
-		//keyCurrentlyDown[i] = false;
 	}
 	
 }
@@ -73,8 +72,6 @@ void App::Render() const
 	g_engine->m_renderer->ClearScreen(clearColor);
 	
 	g_engine->m_renderer->BeginCamera(*m_gameCamera);
-
-	
 
 	m_game->Render();
 	g_engine->m_renderer->EndCamera(*m_gameCamera);

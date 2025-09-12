@@ -52,9 +52,19 @@ void Game::Render() const
 {
 	RenderEntities();
 
-
 	if (g_debugDraw)
 	{
+		// Render playership to asteroid line(s)
+		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+		{
+			Asteroid const* asteroid = m_asteroids[asteroidIndex];
+			if (asteroid && !m_playerShip->m_isDead)
+			{
+				DebugDrawLine(m_playerShip->m_position, asteroid->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+			}
+		}
+
+		// Render entities
 		if (!m_playerShip->m_isDead)
 		{
 			m_playerShip->DebugRender();
@@ -69,7 +79,6 @@ void Game::Render() const
 			}
 		}
 		
-		
 		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 		{
 			Bullet const* bullet = m_bullets[bulletIndex];
@@ -79,16 +88,27 @@ void Game::Render() const
 			}
 		}
 		
+		// Draw velocity lines for each entity on screen
+		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+		{
+			Asteroid const* asteroid = m_asteroids[asteroidIndex];
+			if (asteroid)
+			{
+				DebugDrawLine(asteroid->m_position, asteroid->m_position + asteroid->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+			}
+		}
+		if (!m_playerShip->m_isDead)
+		{
+			DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+		}
 	}
 	
-	//DebugDrawRing(Vec2(50.f, 20, f), 10.f, 2.f, Rgba8(255, 100, 0));*/
 	
 }
 
 void Game::RenderEntities() const
 {
-	// TODO - UNCOMMENT AFTER REFACTORING
-	/*
+
 	
 	//Draw bullets
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
@@ -99,7 +119,7 @@ void Game::RenderEntities() const
 			bullet->Render();
 		}
 	}
-	*/
+	
 	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
 		Asteroid const* asteroid = m_asteroids[asteroidIndex];
