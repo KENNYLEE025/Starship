@@ -1,5 +1,5 @@
 #include "Game.hpp"
-#include "PlayerShip.hpp"
+#include "Game/PlayerShip.hpp"
 #include "GameCommon.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
@@ -55,7 +55,11 @@ void Game::Render() const
 
 	if (g_debugDraw)
 	{
-		m_playerShip->DebugRender();
+		if (!m_playerShip->m_isDead)
+		{
+			m_playerShip->DebugRender();
+		}
+			
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
 			Asteroid const* asteroid = m_asteroids[asteroidIndex];
@@ -64,17 +68,17 @@ void Game::Render() const
 				asteroid->DebugRender();
 			}
 		}
-		/*
+		
 		
 		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 		{
 			Bullet const* bullet = m_bullets[bulletIndex];
 			if (bullet)
 			{
-				bullet->DebugRenderer(bullet->m_position);
+				bullet->DebugRender();
 			}
 		}
-		*/
+		
 	}
 	
 	//DebugDrawRing(Vec2(50.f, 20, f), 10.f, 2.f, Rgba8(255, 100, 0));*/
@@ -123,11 +127,32 @@ Asteroid* Game::SpawnRandomAsteroid()
 			float angle = g_rng->RollRandomFloatInRange(0.f, 360.f);
 			asteroid->m_velocity.x = ASTEROID_SPEED * CosDegrees(angle);
 			asteroid->m_velocity.y = ASTEROID_SPEED * SinDegrees(angle);
+			asteroid->m_orientationDegrees = g_rng->RollRandomFloatInRange(-200.f, 200.f);
 			return asteroid;
 		}
 	} 
 	ERROR_RECOVERABLE("Cannot spawn a new asteroid; all slots are full!");
 	return nullptr;
+}
+
+int Game::findEmptyAsteroidSlot()
+{
+	for (int i = 0; i < MAX_ASTEROIDS; i++)
+	{
+		if (!m_asteroids[i])
+			return i;
+	}
+	return -1;
+}
+
+int Game::findEmptyBulletSlot()
+{
+	for (int i = 0; i < MAX_BULLETS; i++)
+	{
+		if (!m_bullets[i])
+			return i;
+	}
+	return -1;
 }
 
 Asteroid* Game::RemoveAsteroidOffScreen()
@@ -226,4 +251,22 @@ void Game::BulletShipCollision(Bullet& bullet, Asteroid& asteroid)
 			asteroid.Die();
 		}
 	}
+}
+
+void Game::UpdateInputFromKeyboard()
+{
+	if (g_app->wasKeyJustPressed('I'))
+	{
+		int newSlot = findEmptyAsteroidSlot();
+		if (newSlot != -1)
+		{
+			m_asteroids[newSlot] = SpawnRandomAsteroid();
+		}
+		else
+		{
+			ERROR_RECOVERABLE("Cannot spawn a new asteroid; all slots are full!");
+		}
+	}
+
+	
 }

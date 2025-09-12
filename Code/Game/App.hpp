@@ -36,7 +36,7 @@ public:
 	bool isKeyDown(unsigned char keyCode);
 	bool isKeyUp(unsigned char keyCode);
 
-	void UpdateInput();
+	void UpdateInputFromKeyboard();
 
 private:
 	bool keyCurrentlyDown[256] = {};

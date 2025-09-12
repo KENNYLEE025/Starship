@@ -24,7 +24,7 @@ public:
 	Vec2	m_velocity;
 	
 	float	m_orientationDegrees		= 0.f;		//Counter-clockwise from +X/East
-	float	m_angularVelocityDegrees	= 0.f;	//(Signed) spin rate, in degrees per second + counter-clockwise
+	float	m_angularVelocityDegrees	= 0.f;
 	float	m_physicsRadius				= 5.f;
 	float	m_cosmeticRadius			= 10.f;
 	int		m_health					= 1;

@@ -21,8 +21,12 @@ public:
 	Asteroid* SpawnRandomAsteroid();
 	Asteroid* RemoveAsteroidOffScreen();
 
+	int findEmptyAsteroidSlot();
+	int findEmptyBulletSlot();
+
 	void Update(float deltaSeconds);
 	void Render() const;
+	void UpdateInputFromKeyboard();
 
 public:
 	Game* m_game = nullptr;
@@ -40,4 +44,5 @@ private:
 	void BulletShipCollision(Bullet& bullet, Asteroid& asteroid);
 	
 	void RenderEntities() const;
+	
 };

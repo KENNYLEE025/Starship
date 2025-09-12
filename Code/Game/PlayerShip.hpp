@@ -24,7 +24,7 @@ private:
 
 	bool m_isTurningLeft = false;
 	bool m_isTurningRight = false;
-	bool m_isThrusting = true;
+	bool m_isThrusting = false;
 
 private:
 	void InitializeLocalVerts();
@@ -36,4 +36,5 @@ private:
 	void Respawn();
 
 	void ThrustAndTurn(float deltaSeconds);
+	void FireBullet();
 };

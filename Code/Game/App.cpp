@@ -5,7 +5,7 @@
 
 App* g_app = nullptr;
 RandomNumberGenerator* g_rng = new RandomNumberGenerator;
-bool g_debugDraw = true;
+bool g_debugDraw = false;
 
 App::App()
 {
@@ -65,7 +65,7 @@ void App::BeginInputFrame()
 
 void App::Update(float deltaSeconds)
 {
-	UpdateInput();
+	UpdateInputFromKeyboard();
 	m_game->Update(deltaSeconds);
 }
 
@@ -112,8 +112,9 @@ bool App::isKeyUp(unsigned char keyCode)
 	return !keyCurrentlyDown[keyCode];
 }
 
-void App::UpdateInput()
+void App::UpdateInputFromKeyboard()
 {
+	
 	if (wasKeyJustPressed('P'))
 	{
 		m_isPaused = !m_isPaused;
@@ -124,6 +125,6 @@ void App::UpdateInput()
 		m_pauseAfterNextUpdate = true;
 	}
 	m_isSlowMo = isKeyDown('T');
-	
+	m_game->UpdateInputFromKeyboard();
 	
 }

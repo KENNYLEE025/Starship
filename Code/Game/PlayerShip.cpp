@@ -21,13 +21,10 @@ PlayerShip::~PlayerShip()
 
 void PlayerShip::Update(float deltaSeconds)
 {
-	m_position += m_velocity * deltaSeconds;
-	// KeyCheck()
-	
-	// Turn Right
-	
+	m_position += m_velocity * deltaSeconds;		
 	UpdateFromKeyboard();	
 	ThrustAndTurn(deltaSeconds);
+
 	BounceOffWalls();
 }
 
@@ -88,7 +85,11 @@ void PlayerShip::UpdateFromKeyboard()
 {
 	m_isTurningRight = g_app->isKeyDown('F');
 	m_isTurningLeft = g_app->isKeyDown('S');
-	//m_isThrusting = g_app->isKeyDown('E');
+	m_isThrusting = g_app->isKeyDown('E');
+	if (g_app->wasKeyJustPressed(' '))
+	{
+		FireBullet();
+	}
 }
 
 void PlayerShip::Thrust(float deltaSeconds)
@@ -153,6 +154,11 @@ void PlayerShip:: ThrustAndTurn(float deltaSeconds)
 	{
 		Thrust(deltaSeconds);
 	}
+}
+
+void PlayerShip::FireBullet()
+{
+	g_app->m_game->SpawnBullet(m_position, m_orientationDegrees);
 }
 
 
