@@ -179,21 +179,57 @@ Asteroid* Game::RemoveAsteroidOffScreen()
 	return nullptr;
 }
 
+Bullet* Game::RemoveBulletOffScreen()
+{
+	for (int i = 0; i < MAX_BULLETS; i++)
+	{
+		if (!m_bullets[i])
+			continue;
+		if (m_bullets[i]->m_isDead)
+		{
+			delete m_bullets[i];
+			m_bullets[i] = nullptr;
+			return nullptr;
+		}
+		if (m_bullets[i] && m_bullets[i]->IsOffscreen())
+		{
+			delete m_bullets[i];
+			m_bullets[i] = nullptr;
+			return nullptr;
+		}
+	}
+	return nullptr;
+}
+
 void Game::Update(float deltaSeconds)
 {
 	CheckAsteroidShipCollision();
+	CheckAsteroidBulletCollision();
 	m_playerShip->Update(deltaSeconds);
 	
 	for (int i = 0; i < MAX_ASTEROIDS; i++)
 	{
-		if (m_asteroids[i])
+		if (m_asteroids[i] != nullptr)
 		{
 			m_asteroids[i]->Update(deltaSeconds);
-		}		
+			if (m_asteroids[i] && m_asteroids[i]->m_isDead)
+			{
+				m_asteroids[i] = RemoveAsteroidOffScreen();
+			}
+		}
 	}
-	
-	//	DeleteGarbageEntities();
-	RemoveAsteroidOffScreen();
+
+	for (int i = 0; i < MAX_BULLETS; i++)
+	{
+		if (m_bullets[i] != nullptr)
+		{
+			m_bullets[i]->Update(deltaSeconds);
+			if (m_bullets[i] && m_bullets[i]->m_isDead)
+			{
+				m_bullets[i] = RemoveBulletOffScreen();
+			}
+		}
+	}
 }
 
 void Game::CheckAsteroidShipCollision()

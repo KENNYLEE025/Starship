@@ -27,6 +27,10 @@ void Asteroid::Update(float deltaSeconds)
 {
 	m_position += m_velocity * deltaSeconds;
 	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
+    if (IsOffscreen())
+    {
+        Die();
+	}
 }
 
 
@@ -51,6 +55,7 @@ void Asteroid::Render() const
 		tempAsteroidWorldVerts[vertIndex].m_position.y = y + m_position.y;
 	}
 
+	//TransformVertexArrayXY3D(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts);
 }
 

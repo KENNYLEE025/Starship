@@ -70,6 +70,11 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 			g_app->OnKeyUp(asKey);
 			break;
 		}
+		//TODO DEBUG GUI
+		case VK_F1:
+		{
+			g_debugDraw = !g_debugDraw;
+		}
 	}
 
 	// Send back to Windows any unhandled/unconsumed messages we want other apps to see (e.g. play/pause in music apps, etc.)

@@ -8,6 +8,7 @@ Bullet::Bullet(Game* owner, Vec2 const& startPos)
 {
 	m_physicsRadius = BULLET_PHYSICS_RADIUS;
 	m_cosmeticRadius = BULLET_COSMETIC_RADIUS;
+	m_velocity = GetForwardNormal() * BULLET_SPEED;
 
 	InitializeLocalVerts();
 }
@@ -19,11 +20,9 @@ Bullet::~Bullet()
 void Bullet::Update(float deltaSeconds)
 {
 	m_position += m_velocity * deltaSeconds;
-
 	if (IsOffscreen())
 	{
-		m_isDead = true;
-		m_isGarbage = true;
+		Die();
 	}
 }
 
@@ -34,6 +33,8 @@ void Bullet::Render() const
 	{
 		tempWorldVerts[vertIndex] = m_localVerts[vertIndex];
 	}
+
+	//TransformVertexArrayXY3D(NUM_BULLET_VERTS, tempWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_BULLET_VERTS, tempWorldVerts);
 
 }

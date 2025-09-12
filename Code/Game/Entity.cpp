@@ -3,7 +3,6 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "GameCommon.hpp"
 
-
 Entity::Entity(Game* owner, Vec2 const& startPos)
 	: m_game(owner)
 	, m_position(startPos)
@@ -37,12 +36,16 @@ Vec2 Entity::GetForwardNormal() const
 
 void Entity::DebugRender() const
 {
-	DebugDrawRing(m_position, m_physicsRadius, 0.2f, Rgba8(0, 0, 255, 255));
+	DebugDrawRing(m_position, m_physicsRadius, 0.2f, Rgba8(0, 255, 255, 255));
 	DebugDrawRing(m_position, m_cosmeticRadius, 0.2f, Rgba8(255, 0, 255, 255));
 	
-	
-	DebugDrawLine(m_position, Vec2(m_position.x, m_position.y + m_cosmeticRadius), 0.2f, Rgba8(0, 255, 0, 255));
-	DebugDrawLine(m_position, Vec2(m_position.x + m_cosmeticRadius, m_position.y), 0.2f, Rgba8(255, 0, 0, 255));
+	Vec2 horizontal = Vec2::MakeFromPolarDegrees(m_orientationDegrees, m_cosmeticRadius);
+	Vec2 red_end = m_position + horizontal;
+	Vec2 vertical = Vec2::MakeFromPolarDegrees(m_orientationDegrees + 90.f, + m_cosmeticRadius);
+	Vec2 green_end = m_position + vertical;
+
+	DebugDrawLine(m_position, red_end, 0.2f, Rgba8(0, 255, 0, 255));
+	DebugDrawLine(m_position, green_end, 0.2f, Rgba8(255, 0, 0, 255));
 }
 
 bool Entity::isAlive() const
