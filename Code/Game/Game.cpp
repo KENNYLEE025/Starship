@@ -57,9 +57,14 @@ void Game::Render() const
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
 			Asteroid const* asteroid = m_asteroids[asteroidIndex];
+			Bullet const* bullet = m_bullets[asteroidIndex];
 			if (asteroid && !m_playerShip->m_isDead)
 			{
 				DebugDrawLine(m_playerShip->m_position, asteroid->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+			}
+			if (bullet && !m_playerShip->m_isDead)
+			{
+				DebugDrawLine(m_playerShip->m_position, bullet->m_position, 0.1f, Rgba8(50, 50, 50, 255));
 			}
 		}
 
