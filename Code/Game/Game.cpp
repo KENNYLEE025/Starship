@@ -14,13 +14,11 @@ Game::Game()
 {
 	Vec2 worldCenter(WORLD_CENTER_X , WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this,worldCenter);
-	
 
 	for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
 	{
 		m_asteroids[i] = SpawnRandomAsteroid();
 	}
-	
 }
 
 Game::~Game()
@@ -102,9 +100,7 @@ void Game::Render() const
 		{
 			DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 		}
-	}
-	
-	
+	}	
 }
 
 void Game::RenderEntities() const

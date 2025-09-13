@@ -3,6 +3,7 @@
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Core/VertexUtils.cpp"
 #include "Game/App.hpp"
+#include "Engine/Math/MathUtils.hpp"
 
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
@@ -157,7 +158,11 @@ void PlayerShip:: ThrustAndTurn(float deltaSeconds)
 
 void PlayerShip::FireBullet()
 {
-	g_app->m_game->SpawnBullet(m_position, m_orientationDegrees);
+	Vec2 nosePos(1.f, 0.f);
+	Vec2 noseWorldPos = nosePos;
+	TransformPosition2D(noseWorldPos, 1.f, m_orientationDegrees, m_position);
+
+	g_app->m_game->SpawnBullet(noseWorldPos, m_orientationDegrees);
 }
 
 

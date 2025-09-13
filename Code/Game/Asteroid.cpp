@@ -1,10 +1,4 @@
 #include "Game/Asteroid.hpp"
-#include "Engine/Renderer/Renderer.hpp"
-#include "Engine/Core/Engine.hpp"
-#include "Game/App.hpp"
-#include "Engine/Math/MathUtils.hpp"
-#include "Engine/Math/RandomNumberGenerator.hpp"
-#include "GameCommon.hpp"
 
 
 Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
@@ -41,18 +35,6 @@ void Asteroid::Render() const
 	{
 		// Copy local vertex
 		tempAsteroidWorldVerts[vertIndex] = m_localVerts[vertIndex];
-
-		//// Rotate around origin
-		//Vec3 localPos = m_localVerts[vertIndex].m_position;
-		//float radians = ConvertDegreesToRadians(m_orientationDegrees);
-		//float cosTheta = CosDegrees(m_orientationDegrees);
-		//float sinTheta = SinDegrees(m_orientationDegrees);
-		//float x = localPos.x * cosTheta - localPos.y * sinTheta;
-		//float y = localPos.x * sinTheta + localPos.y * cosTheta;
-
-		//// Translate to world position
-		//tempAsteroidWorldVerts[vertIndex].m_position.x = x + m_position.x;
-		//tempAsteroidWorldVerts[vertIndex].m_position.y = y + m_position.y;
 	}
 
 	TransformVertexArrayXY3D(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts, 1.f, m_orientationDegrees, m_position);
@@ -61,7 +43,7 @@ void Asteroid::Render() const
 
 void Asteroid::InitializeLocalVerts()
 {
- 	////Pre-compute random radii along each triangle-seam (at each outer vertex)
+ 	//Pre-compute random radii along each triangle-seam (at each outer vertex)
  	float asteroidRadii[NUM_ASTEROID_SIDES] = {};
  	for (int sideNum = 0; sideNum < NUM_ASTEROID_SIDES; sideNum++)
  	{

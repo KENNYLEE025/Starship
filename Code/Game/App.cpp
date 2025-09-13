@@ -110,6 +110,10 @@ bool App::isKeyUp(unsigned char keyCode)
 void App::UpdateInputFromKeyboard()
 {
 	
+	if (wasKeyJustReleased('Q'))
+	{
+		m_isQuitting = true;
+	}
 	if (wasKeyJustPressed('P'))
 	{
 		m_isPaused = !m_isPaused;
@@ -118,6 +122,13 @@ void App::UpdateInputFromKeyboard()
 	{ 
 		m_isPaused = false;
 		m_pauseAfterNextUpdate = true;
+	}
+	if (g_app->wasKeyJustPressed(119))
+	{
+
+		delete m_game;
+		m_game = nullptr;
+		m_game = new Game();
 	}
 	m_isSlowMo = isKeyDown('T');
 	m_game->UpdateInputFromKeyboard();

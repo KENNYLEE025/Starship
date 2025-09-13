@@ -1,9 +1,12 @@
-// USE VIDEO 03: 11:51
-
 #pragma once
 #include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 #include "GameCommon.hpp"
+#include "Engine/Renderer/Renderer.hpp"
+#include "Engine/Core/Engine.hpp"
+#include "Game/App.hpp"
+#include "Engine/Math/MathUtils.hpp"
+
 
 constexpr int NUM_ASTEROID_SIDES = 16;
 constexpr int NUM_ASTEROID_TRIS = NUM_ASTEROID_SIDES;

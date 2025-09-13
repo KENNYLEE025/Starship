@@ -52,12 +52,6 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		{
 			
 			unsigned char asKey = (unsigned char)wParam;
-			
-			if (asKey == 81)
-			{
-				g_app->SetIsQuitting();
-				return 0;
-			}
 			g_app->OnKeyDown(asKey);
 			break;
 
