@@ -1,4 +1,4 @@
-#include "Game.hpp"
+#include "Game/Game.hpp"
 #include "Game/PlayerShip.hpp"
 #include "GameCommon.hpp"
 #include "Engine/Math/MathUtils.hpp"
@@ -6,7 +6,7 @@
 #include "App.hpp"
 #include "Asteroid.hpp"
 #include "Engine/Math/Vec2.hpp"
-#include "Bullet.hpp"
+#include "Game/Bullet.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 
 
@@ -37,7 +37,7 @@ Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
 		if (!bullet)
 		{
 			//Spawn bullet at nose of ship
-			bullet = new Bullet(this, Vec2(m_playerShip->m_position.x + 1, m_playerShip->m_position.y));
+			bullet = new Bullet(this, pos);
 			bullet->m_orientationDegrees = forwardDegrees;
 			Vec2 forwardNormal = bullet->GetForwardNormal();
 			bullet->m_velocity = forwardNormal * BULLET_SPEED;
@@ -334,10 +334,5 @@ void Game::UpdateInputFromKeyboard()
 	{
 		g_debugDraw = !g_debugDraw;
 	}
-	if (g_app->wasKeyJustPressed(119))
-	{
-		delete m_game;
-		m_game = nullptr;
-		m_game = new Game();
-	}
+	
 }
