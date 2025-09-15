@@ -12,7 +12,6 @@ extern App* g_app;
 extern RandomNumberGenerator* g_rng;
 extern bool g_debugDraw;
 
-
 class App
 {
 public:
@@ -33,6 +32,7 @@ public:
 
 	bool wasKeyJustPressed(unsigned char keyCode);
 	bool wasKeyJustReleased(unsigned char keyCode);
+
 	bool isKeyDown(unsigned char keyCode);
 	bool isKeyUp(unsigned char keyCode);
 
@@ -49,6 +49,5 @@ public:
 	bool m_isQuitting = false;
 	bool m_isPaused = false;
 	bool m_isSlowMo = false;	
-	bool m_pauseAfterNextUpdate = false;
-		
+	bool m_pauseAfterNextUpdate = false;		
 };

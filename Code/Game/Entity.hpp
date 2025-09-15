@@ -14,19 +14,21 @@ public:
 	virtual void DebugRender() const;
 
 	bool IsOffscreen() const;
-	Vec2 GetForwardNormal() const;
 	bool isAlive() const;
+	
+	Vec2 GetForwardNormal() const;
 
 public:
-	
 	Game*	m_game;
 	Vec2	m_position;
 	Vec2	m_velocity;
 	
 	float	m_orientationDegrees		= 0.f;		//Counter-clockwise from +X/East
 	float	m_angularVelocityDegrees	= 0.f;
+	
 	float	m_physicsRadius				= 5.f;
 	float	m_cosmeticRadius			= 10.f;
+	
 	int		m_health					= 1;
 	bool	m_isDead					= false;
 	bool	m_isGarbage					= false;

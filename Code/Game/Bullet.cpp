@@ -37,7 +37,6 @@ void Bullet::Render() const
 	
 	TransformVertexArrayXY3D(NUM_BULLET_VERTS, tempWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_BULLET_VERTS, tempWorldVerts);
-
 }
 
 void Bullet::InitializeLocalVerts()
@@ -58,5 +57,4 @@ void Bullet::InitializeLocalVerts()
 	m_localVerts[3].m_color = Rgba8(255, 0, 0, 255);
 	m_localVerts[4].m_color = Rgba8(255, 0, 0, 255);
 	m_localVerts[5].m_color = Rgba8(255, 0, 0, 0);
-	
 }

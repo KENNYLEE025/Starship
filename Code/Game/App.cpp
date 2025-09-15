@@ -31,17 +31,24 @@ void App::SetIsQuitting()
 
 void App::RunFrame()
 {
-	float deltaSeconds = 1.f/60.f;
+	float deltaSeconds = 1.f/60.f;	// 60 FPS game
 
 	if (m_isPaused)
-		deltaSeconds = 0.f; // Don't update anything if we're paused
+	{
+		deltaSeconds = 0.f;			// Don't update anything if we're paused
+	}
+
 	if (m_isSlowMo)
-		deltaSeconds *= 0.1f; // Slow motion!
+	{ 
+		deltaSeconds *= 0.1f;		// Slow motion
+	}
+
 	if (m_pauseAfterNextUpdate)
 	{
 		m_isPaused = true;
 		m_pauseAfterNextUpdate = false;
 	}
+
 	Update(deltaSeconds);
 	Render();
 }
@@ -57,7 +64,6 @@ void App::BeginInputFrame()
 	{
 		keyDownLastFrame[i] = keyCurrentlyDown[i];
 	}
-	
 }
 
 void App::Update(float deltaSeconds)
@@ -68,7 +74,7 @@ void App::Update(float deltaSeconds)
 
 void App::Render() const
 {
-	Rgba8 clearColor{ 0 , 0 , 0, 255 };
+	Rgba8 clearColor{ 0 , 0 , 0, 255 };				// Black background
 	g_engine->m_renderer->ClearScreen(clearColor);
 	
 	g_engine->m_renderer->BeginCamera(*m_gameCamera);
@@ -109,28 +115,26 @@ bool App::isKeyUp(unsigned char keyCode)
 
 void App::UpdateInputFromKeyboard()
 {
-	
-	if (wasKeyJustReleased('Q'))
+	if (wasKeyJustReleased('Q'))		// Q key - Quit the game
 	{
 		m_isQuitting = true;
 	}
-	if (wasKeyJustPressed('P'))
+	if (wasKeyJustPressed('P'))			// P key - Pause/unpause
 	{
 		m_isPaused = !m_isPaused;
 	}
-	if (wasKeyJustPressed('O'))
+	if (wasKeyJustPressed('O'))			// O key - Pause after next update
 	{ 
 		m_isPaused = false;
 		m_pauseAfterNextUpdate = true;
 	}
-	if (g_app->wasKeyJustPressed(119))
+	if (g_app->wasKeyJustPressed(119))	// F8 key - Restart the game 
 	{
-
 		delete m_game;
 		m_game = nullptr;
 		m_game = new Game();
 	}
-	m_isSlowMo = isKeyDown('T');
+	m_isSlowMo = isKeyDown('T');		// T key - Hold for slow motion
+
 	m_game->UpdateInputFromKeyboard();
-	
 }

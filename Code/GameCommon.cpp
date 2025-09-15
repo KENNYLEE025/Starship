@@ -1,12 +1,7 @@
-// USE VIDEO 02: @4:42
-
 #include "GameCommon.hpp"
 #include "Game/App.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Core/VertexUtils.hpp"
-
-
-//TODO: UNCOMMENT AFTER FUNCTIONALITY IS VERIFIED
 
 void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color)
 {
@@ -15,12 +10,13 @@ void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 cons
 	float innerRadius = radius - halfThickness;
 	float outerRadius = radius + halfThickness;
 
-
 	constexpr int NUM_SIDES = 32;
 	constexpr int NUM_TRIS = 2 * NUM_SIDES;							// Each side is a trapezoid, made of 2 triangles
 	constexpr int NUM_VERTS = 3 * NUM_TRIS;							// 3 vertices per triangle
 	constexpr float DEGREES_PER_SIDE = 360.f / float(NUM_SIDES);	// 30 degrees per side if NUM_SIDES is 12
+	
 	Vertex verts[NUM_VERTS];								
+	
 	for (int sideNum = 0; sideNum < NUM_SIDES; sideNum++)
 	{
 		// Computer the angle-related terms
@@ -70,29 +66,36 @@ void DebugDrawLine(Vec2 const& start, Vec2 const& end, float thickness, Rgba8 co
 	constexpr int NUM_TRIS = 2;
 	constexpr int NUM_VERTS = 3 * NUM_TRIS;						
 	
+	// Compute the 4 corners of the thick line
 	Vec2 displacement = start - end;
 	displacement.Normalize();
+
+	// Extend the line in both directions by half the thickness
 	Vec2 extendedVector = displacement * (thickness * 0.5f);
 	Vec2 rotatedVector = extendedVector.GetRotated90Degrees();
-	Vec2 EL = end + extendedVector + rotatedVector;
-	Vec2 ER = end + extendedVector - rotatedVector;
-	Vec2 SL = start - extendedVector + rotatedVector;
-	Vec2 SR = start - extendedVector - rotatedVector;
+	
+	Vec2 EL = end + extendedVector + rotatedVector;		// End Left of line
+	Vec2 ER = end + extendedVector - rotatedVector;		// End Right of line
+	Vec2 SL = start - extendedVector + rotatedVector;	// Start Left of line
+	Vec2 SR = start - extendedVector - rotatedVector;	// Start Right of line
 	
 	Vertex verts[NUM_VERTS];
-	verts[0].m_position = Vec3(SL.x, SL.y, 0.f);
+
+	// Triangle of first half of line (SL, SR, ER)
+	verts[0].m_position = Vec3(SL.x, SL.y, 0.f);		
 	verts[1].m_position = Vec3(SR.x, SR.y, 0.f);
 	verts[2].m_position = Vec3(ER.x, ER.y, 0.f);
 
+	// Triangle of second half of line (SL, ER, EL)
 	verts[3].m_position = Vec3(SL.x, SL.y, 0.f);
 	verts[4].m_position = Vec3(ER.x, ER.y, 0.f);
 	verts[5].m_position = Vec3(EL.x, EL.y, 0.f);
 
+	// Set the color of all vertices
 	for (int vertIndex = 0; vertIndex < NUM_VERTS; vertIndex++)
 	{
 		verts[vertIndex].m_color = color;
 	}
 	
 	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, verts);
-
 }

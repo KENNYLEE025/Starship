@@ -9,7 +9,6 @@
 #include "Game/Bullet.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 
-
 Game::Game()
 {
 	Vec2 worldCenter(WORLD_CENTER_X , WORLD_CENTER_Y);
@@ -51,6 +50,7 @@ void Game::Render() const
 {
 	RenderEntities();
 
+	// Debug rendering (if enabled)
 	if (g_debugDraw)
 	{
 		// Render playership to asteroid line(s)
@@ -74,6 +74,7 @@ void Game::Render() const
 			m_playerShip->DebugRender();
 		}
 			
+		// Render asteroids
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
 			Asteroid const* asteroid = m_asteroids[asteroidIndex];
@@ -83,6 +84,7 @@ void Game::Render() const
 			}
 		}
 		
+		// Render bullets
 		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 		{
 			Bullet const* bullet = m_bullets[bulletIndex];
@@ -101,6 +103,16 @@ void Game::Render() const
 				DebugDrawLine(asteroid->m_position, asteroid->m_position + asteroid->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
+
+		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+		{
+			Bullet const* bullet = m_bullets[bulletIndex];
+			if (bullet)
+			{
+				DebugDrawLine(bullet->m_position, bullet->m_position + bullet->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+			}
+		}
+
 		if (!m_playerShip->m_isDead)
 		{
 			DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
@@ -110,7 +122,7 @@ void Game::Render() const
 
 void Game::RenderEntities() const
 {
-	//Draw bullets
+	// Draw bullets
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 	{
 		Bullet const* bullet = m_bullets[bulletIndex];
@@ -120,6 +132,7 @@ void Game::RenderEntities() const
 		}
 	}
 	
+	// Draw asteroids
 	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
 		Asteroid const* asteroid = m_asteroids[asteroidIndex];
@@ -129,6 +142,7 @@ void Game::RenderEntities() const
 		}
 	}
 	
+	// Draw player ship
 	m_playerShip->Render();
 }
 
@@ -250,6 +264,7 @@ void Game::Update(float deltaSeconds)
 			}
 		}
 	}
+	
 }
 
 void Game::CheckAsteroidShipCollision()

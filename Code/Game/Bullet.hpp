@@ -22,5 +22,4 @@ private:
 
 private:
 	Vertex m_localVerts[NUM_BULLET_VERTS];
-
 };

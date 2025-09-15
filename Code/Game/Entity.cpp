@@ -14,33 +14,38 @@ Entity::~Entity()
 
 }
 
-
 bool Entity::IsOffscreen() const
 {
-	if (m_position.x > WORLD_SIZE_X + m_cosmeticRadius)
+	if (m_position.x > WORLD_SIZE_X + m_cosmeticRadius)	// If it goes off right side of the screen
 		return true;
-	if (m_position.y > WORLD_SIZE_Y + m_cosmeticRadius)
+
+	if (m_position.y > WORLD_SIZE_Y + m_cosmeticRadius)	// If it goes off top side of the screen
 		return true;
-	if (m_position.x < -m_cosmeticRadius)
+	
+	if (m_position.x < -m_cosmeticRadius)				// If it goes off left side of the screen
 		return true;
-	if (m_position.y < -m_cosmeticRadius)
+	
+	if (m_position.y < -m_cosmeticRadius)				// If it goes off bottom side of the screen
 		return true;
+	
 	return false;
 }
 
 Vec2 Entity::GetForwardNormal() const
 {
 	return Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees));
-
 }
 
 void Entity::DebugRender() const
 {
+	// Draw physics radius in cyan, cosmetic radius in magenta
 	DebugDrawRing(m_position, m_physicsRadius, 0.2f, Rgba8(0, 255, 255, 255));
 	DebugDrawRing(m_position, m_cosmeticRadius, 0.2f, Rgba8(255, 0, 255, 255));
 	
+	// Draw orientation lines (red = forward, green = right)
 	Vec2 horizontal = Vec2::MakeFromPolarDegrees(m_orientationDegrees, m_cosmeticRadius);
 	Vec2 red_end = m_position + horizontal;
+	
 	Vec2 vertical = Vec2::MakeFromPolarDegrees(m_orientationDegrees + 90.f, + m_cosmeticRadius);
 	Vec2 green_end = m_position + vertical;
 

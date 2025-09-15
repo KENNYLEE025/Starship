@@ -8,7 +8,7 @@
 #include "Engine/Math/MathUtils.hpp"
 
 
-constexpr int NUM_ASTEROID_SIDES = 16;
+constexpr int NUM_ASTEROID_SIDES = 16;						// How many sides (triangles) the asteroid has
 constexpr int NUM_ASTEROID_TRIS = NUM_ASTEROID_SIDES;
 constexpr int NUM_ASTEROID_VERTS = NUM_ASTEROID_TRIS * 3;
 
@@ -24,6 +24,7 @@ public:
 
 public:
 	int m_health = 3;
+
 private:
 	void InitializeLocalVerts();
 
