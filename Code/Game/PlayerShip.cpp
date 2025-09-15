@@ -33,13 +33,11 @@ void PlayerShip::Render() const
 	if (m_isDead)
 		return;
 
-
 	Vertex tempShipWorldVerts[NUM_SHIP_VERTS];
 	for (int vertIndex = 0; vertIndex < NUM_SHIP_VERTS; vertIndex++)
 	{
 		tempShipWorldVerts[vertIndex] = m_localVerts[vertIndex];
 	}
-	
 
 	TransformVertexArrayXY3D(NUM_SHIP_VERTS, tempShipWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, tempShipWorldVerts);

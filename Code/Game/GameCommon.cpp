@@ -74,22 +74,22 @@ void DebugDrawLine(Vec2 const& start, Vec2 const& end, float thickness, Rgba8 co
 	Vec2 extendedVector = displacement * (thickness * 0.5f);
 	Vec2 rotatedVector = extendedVector.GetRotated90Degrees();
 	
-	Vec2 EL = end + extendedVector + rotatedVector;		// End Left of line
-	Vec2 ER = end + extendedVector - rotatedVector;		// End Right of line
-	Vec2 SL = start - extendedVector + rotatedVector;	// Start Left of line
-	Vec2 SR = start - extendedVector - rotatedVector;	// Start Right of line
+	Vec2 EndLeft = end + extendedVector + rotatedVector;		// End Left of line
+	Vec2 EndRight = end + extendedVector - rotatedVector;		// End Right of line
+	Vec2 StartLeft = start - extendedVector + rotatedVector;	// Start Left of line
+	Vec2 StartRight = start - extendedVector - rotatedVector;	// Start Right of line
 	
 	Vertex verts[NUM_VERTS];
 
 	// Triangle of first half of line (SL, SR, ER)
-	verts[0].m_position = Vec3(SL.x, SL.y, 0.f);		
-	verts[1].m_position = Vec3(SR.x, SR.y, 0.f);
-	verts[2].m_position = Vec3(ER.x, ER.y, 0.f);
+	verts[0].m_position = Vec3(StartLeft.x, StartLeft.y, 0.f);
+	verts[1].m_position = Vec3(StartRight.x, StartRight.y, 0.f);
+	verts[2].m_position = Vec3(EndRight.x, EndRight.y, 0.f);
 
 	// Triangle of second half of line (SL, ER, EL)
-	verts[3].m_position = Vec3(SL.x, SL.y, 0.f);
-	verts[4].m_position = Vec3(ER.x, ER.y, 0.f);
-	verts[5].m_position = Vec3(EL.x, EL.y, 0.f);
+	verts[3].m_position = Vec3(StartLeft.x, StartLeft.y, 0.f);
+	verts[4].m_position = Vec3(EndRight.x, EndRight.y, 0.f);
+	verts[5].m_position = Vec3(EndLeft.x, EndLeft.y, 0.f);
 
 	// Set the color of all vertices
 	for (int vertIndex = 0; vertIndex < NUM_VERTS; vertIndex++)

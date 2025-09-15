@@ -8,6 +8,7 @@
 #include "Engine/Math/Vec2.hpp"
 #include "Game/Bullet.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
+#include "Engine/Renderer/Camera.hpp"
 
 Game::Game()
 {
@@ -67,12 +68,8 @@ void Game::Render() const
 				DebugDrawLine(m_playerShip->m_position, bullet->m_position, 0.1f, Rgba8(50, 50, 50, 255));
 			}
 		}
-
-		// Render entities
-		if (!m_playerShip->m_isDead)
-		{
-			m_playerShip->DebugRender();
-		}
+		
+		m_playerShip->DebugRender();
 			
 		// Render asteroids
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
@@ -113,10 +110,8 @@ void Game::Render() const
 			}
 		}
 
-		if (!m_playerShip->m_isDead)
-		{
-			DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
-		}
+		
+		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 	}	
 }
 
