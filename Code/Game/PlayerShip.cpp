@@ -138,7 +138,7 @@ void PlayerShip::Respawn()
 	m_orientationDegrees = 0.f;
 }
 
-void PlayerShip:: ThrustAndTurn(float deltaSeconds)
+void PlayerShip::ThrustAndTurn(float deltaSeconds)
 {
 	if (m_isTurningLeft)
 	{
