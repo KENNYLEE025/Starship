@@ -1,5 +1,5 @@
 #pragma once
-#include "GameCommon.hpp"
+#include "Game/GameCommon.hpp"
 #include "Game/Entity.hpp"
 #include "Engine/Core/Vertex.hpp"
 

@@ -1,7 +1,7 @@
 #include "Game/Entity.hpp"
 #include "Engine/Core/Rgba8.hpp"
 #include "Engine/Math/MathUtils.hpp"
-#include "GameCommon.hpp"
+#include "Game/GameCommon.hpp"
 
 Entity::Entity(Game* owner, Vec2 const& startPos)
 	: m_game(owner)

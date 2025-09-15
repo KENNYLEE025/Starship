@@ -1,7 +1,7 @@
 #pragma once
 #include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
-#include "GameCommon.hpp"
+#include "Game/GameCommon.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Game/App.hpp"

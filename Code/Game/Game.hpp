@@ -1,8 +1,6 @@
 #pragma once
 #include "Engine/Math/Vec2.hpp"
-#include "GameCommon.hpp"
-// NOTE: COMMENTED CODE IS GIVEN BY PROFESSOR
-// DO NOT DELETE AS IT WILL BE USED AFTER CODE REFACTORING
+#include "Game/GameCommon.hpp"
 
 class App;
 class PlayerShip;
@@ -46,5 +44,4 @@ private:
 	void BulletShipCollision(Bullet& bullet, Asteroid& asteroid);
 	
 	void RenderEntities() const;
-	
 };

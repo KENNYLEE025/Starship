@@ -1,6 +1,6 @@
 #include "Game/Game.hpp"
 #include "Game/PlayerShip.hpp"
-#include "GameCommon.hpp"
+#include "Game/GameCommon.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "App.hpp"

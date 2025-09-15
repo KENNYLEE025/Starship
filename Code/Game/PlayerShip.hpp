@@ -1,7 +1,7 @@
 #pragma once
 #include "Engine/Core/Vertex.hpp"
 #include "Game/Entity.hpp"
-#include "GameCommon.hpp"
+#include "Game/GameCommon.hpp"
 
 constexpr int NUM_SHIP_TRIS = 5;
 constexpr int NUM_SHIP_VERTS = NUM_SHIP_TRIS * 3;
