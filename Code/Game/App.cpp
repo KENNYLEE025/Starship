@@ -1,5 +1,5 @@
 #include "Game/App.hpp"
-#include "Game.hpp"
+#include "Game/Game.hpp"
 
 App* g_app = nullptr;
 RandomNumberGenerator* g_rng = new RandomNumberGenerator;

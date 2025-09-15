@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Game.hpp"
+#include "Game/Game.hpp"
 #include "Engine/Math/Vec2.hpp"
 class Entity
 {
