@@ -68,6 +68,7 @@ void App::BeginInputFrame()
 
 void App::Update(float deltaSeconds)
 {
+	
 	UpdateInputFromKeyboard();
 	m_game->Update(deltaSeconds);
 }
