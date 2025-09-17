@@ -296,14 +296,14 @@ void Game::CheckAsteroidBulletCollision()
 				Asteroid* asteroid = m_asteroids[asteroidIndex];
 				if (asteroid && !asteroid->m_isDead)
 				{
-					BulletShipCollision(*bullet, *asteroid);
+					AsteroidBulletCollision(*bullet, *asteroid);
 				}
 			}
 		}
 	}
 }
 
-void Game::BulletShipCollision(Bullet& bullet, Asteroid& asteroid)
+void Game::AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid)
 {
 	if (bullet.m_physicsRadius + asteroid.m_physicsRadius >= (bullet.m_position - asteroid.m_position).GetLength())
 	{
