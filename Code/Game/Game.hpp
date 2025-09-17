@@ -41,7 +41,7 @@ private:
 	void AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship);
 
 	void CheckAsteroidBulletCollision();
-	void BulletShipCollision(Bullet& bullet, Asteroid& asteroid);
+	void AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid);
 	
 	void RenderEntities() const;
 };

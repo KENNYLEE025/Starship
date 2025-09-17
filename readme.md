@@ -1,25 +1,24 @@
-2a: Fully complete readme file
+Kenny Lee - Starship Readme
 
-3c: Check render() functions to ensure that they are const methods
-	(not changing game state)
-3d,3e: Complete DebugDraw() functions
+Controls - Player Ship
+E		- Thrust Forward
+S		- Rotate Left
+F		- Rotate Right
+Space	- Fire Bullet (or print out error if there are more than 20 bullets in the screen)
 
-4f,4g,4h,4i: Create all engine subsystems and call startups for them
-
-
-5c: Ensure that all OpenGL functions are called within Renderer.cpp only
-5d: Make sure that we only use <gl/gl.h> for Renderer.cpp.
-5e: Ensure that #pragma comment(lib, "opengl32.lib") is only in Renderer.cpp
-
-5f - vii: Ensure that CreateRenderingContext is only called from Renderer.cpp
-5f viii, ix: fill in function parameters
-
-5f-xi - Ensure that DrawVertexArray is only called from Renderer.cpp and works as intended
-
-Other miscellaneous notes:
-There may be aliases that are used for some classes portrayed in the video
-
-ADDITIONAL NOTES
-Optimize #include's to ensure that we are only including what we need
-
-m_pos -> m_positon
+Controls - System
+N		- Spawn a new playership if the player was dead
+I		- Spawn anew asteroid (or print out error if there are more than 12 asteroids in the screen)
+F1 		- Toggle debug mode 
+			Draws a gray line from Player ship to the other entities
+			For each entity,
+				Draw the cosmetic radius in magenta
+				Draw the physics radius in cyan
+				Draw the forward vector in red with the length from the center of the entity to the cosmic radius of the entity
+				Draw the relative-left vector in green with the length from the center of the entity to the cosmic radius of the entity
+				Draw the current velocity vector in yellow
+F8		- Hard reset the game (app shuts down, deletes, re-creates, and starts up m_game from scratch)
+P		- Pause/Unpause the game
+T		- Slows the game when held down (reduces the game speed to 10% of normal speed)
+O		- Unpauses the game and advances one frame
+Q		- Quits the game

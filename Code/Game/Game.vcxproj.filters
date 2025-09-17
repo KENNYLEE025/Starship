@@ -58,4 +58,7 @@
       <Filter>Gameplay</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\readme.md" />
+  </ItemGroup>
 </Project>
