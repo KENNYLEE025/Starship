@@ -2,7 +2,7 @@
 #include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 
-constexpr int NUM_BEETLE_TRIS = 2;
+constexpr int NUM_BEETLE_TRIS = 3;
 constexpr int NUM_BEETLE_VERTS = NUM_BEETLE_TRIS * 3;	
 
 class Beetle : public Entity
@@ -27,6 +27,4 @@ protected:
 	bool m_isTurningLeft = false;
 	bool m_isTurningRight = false;
 	bool m_isThrusting = false;
-
-
 };

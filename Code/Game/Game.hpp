@@ -7,6 +7,8 @@ class PlayerShip;
 class Asteroid;
 class Bullet;
 class Entity;
+class Beetle;
+class Wasp;
 
 class Game
 {
@@ -34,7 +36,8 @@ public:
 	Asteroid* m_asteroids[MAX_ASTEROIDS] = {};
 	Bullet* m_bullets[MAX_BULLETS] = {};
 	PlayerShip* m_playerShip = nullptr;
-
+	Beetle* m_beetle = nullptr;
+	Wasp* m_wasp = nullptr;
 
 private:
 	void CheckAsteroidShipCollision();

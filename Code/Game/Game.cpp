@@ -10,6 +10,8 @@
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Renderer/Camera.hpp"
 #include "Engine/Input/InputSystem.hpp"
+#include "Game/Beetle.hpp"
+#include "Game/Wasp.hpp"
 
 Game::Game()
 {
@@ -20,10 +22,41 @@ Game::Game()
 	{
 		m_asteroids[i] = SpawnRandomAsteroid();
 	}
+
+	m_beetle = new Beetle(this, Vec2(10.f, 10.f));
+	m_wasp = new Wasp(this, Vec2(20.f, 20.f));
 }
 
 Game::~Game()
 {
+	delete m_wasp;
+	m_wasp = nullptr;
+
+	delete m_beetle;
+	m_beetle = nullptr;
+
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+	{
+		Asteroid* asteroid = m_asteroids[asteroidIndex];
+		if (asteroid)
+		{
+			delete asteroid;
+			asteroid = nullptr;
+			m_asteroids[asteroidIndex] = nullptr;
+		}
+	}
+
+	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+	{
+		Bullet* bullet = m_bullets[bulletIndex];
+		if (bullet)
+		{
+			delete bullet;
+			bullet = nullptr;
+			m_bullets[bulletIndex] = nullptr;
+		}
+	}
+
 	delete m_playerShip;
 	m_playerShip = nullptr;
 }
@@ -140,6 +173,8 @@ void Game::RenderEntities() const
 	
 	// Draw player ship
 	m_playerShip->Render();
+	m_beetle->Render();
+	m_wasp->Render();
 }
 
 Asteroid* Game::SpawnRandomAsteroid()
@@ -236,7 +271,11 @@ void Game::Update(float deltaSeconds)
 	CheckAsteroidShipCollision();
 	CheckAsteroidBulletCollision();
 	m_playerShip->Update(deltaSeconds);
-	
+
+	// Will have multiple of these in an array later
+	m_beetle->Update(deltaSeconds);
+	m_wasp->Update(deltaSeconds);
+
 	for (int i = 0; i < MAX_ASTEROIDS; i++)
 	{
 		if (m_asteroids[i] != nullptr)
