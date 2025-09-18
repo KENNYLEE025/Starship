@@ -10,6 +10,7 @@
 #include "Game/App.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Input/InputSystem.hpp"
+#include "Engine/Core/ErrorWarningAssert.hpp"
 
 //-----------------------------------------------------------------------------------------------
 // #SD1ToDo: Later we will move this useful macro to a more central place, e.g. Engine/Core/EngineCommon.hpp
@@ -52,17 +53,18 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		case WM_KEYDOWN:
 		{
 			
-			unsigned char asKey = (unsigned char)wParam;
-			g_engine->m_input->HandleKeyPressed(asKey);
+			unsigned char keyCode = (unsigned char)wParam;
+			DebuggerPrintf("key pressed, = %i\n", keyCode);
+			g_engine->m_input->HandleKeyPressed(keyCode);
 			break;
-
 		}
 
 		// Raw physical keyboard "key-was-just-released" event (case-insensitive, not translated)
 		case WM_KEYUP:
 		{
-			unsigned char asKey = (unsigned char)wParam;
-			g_engine->m_input->HandleKeyReleased(asKey);
+			unsigned char keyCode = (unsigned char)wParam;
+			DebuggerPrintf("key released, = %i\n", keyCode);
+			g_engine->m_input->HandleKeyReleased(keyCode);
 			break;
 		}
 	}
@@ -201,8 +203,6 @@ int WINAPI WinMain( HINSTANCE applicationInstanceHandle, HINSTANCE, LPSTR comman
 		g_app->RunFrame();
 		Sleep(16);
 		SwapBuffers(g_displayDeviceContext);
-
-		g_app->BeginInputFrame();
 	}
 
 	

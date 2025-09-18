@@ -5,6 +5,7 @@
 #include "Game/App.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Input/InputSystem.hpp"
+#include "Engine/Core/ErrorWarningAssert.hpp"
 
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
@@ -87,6 +88,7 @@ void PlayerShip::UpdateFromKeyboard()
 	m_isThrusting = g_engine->m_input->isKeyDown('E');
 	if (g_engine->m_input->wasKeyJustPressed(' ') && !m_isDead)
 	{
+		DebuggerPrintf("Firing Bullet\n");
  		FireBullet();
 	}
 }

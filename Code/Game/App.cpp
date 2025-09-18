@@ -48,9 +48,10 @@ void App::RunFrame()
 		m_isPaused = true;
 		m_pauseAfterNextUpdate = false;
 	}
-
+	g_engine->BeginFrame();
 	Update(deltaSeconds);
 	Render();
+	g_engine->EndFrame();
 }
 
 bool App::IsQuitting() const
@@ -58,18 +59,11 @@ bool App::IsQuitting() const
 	return m_isQuitting;
 }
 
-void App::BeginInputFrame()
-{
-	for (int i = 0; i < 256; i++)
-	{
-		keyDownLastFrame[i] = keyCurrentlyDown[i];
-	}
-}
 
 void App::Update(float deltaSeconds)
 {
 	
-	this->UpdateInputFromKeyboard();
+	UpdateInputFromKeyboard();
 	m_game->Update(deltaSeconds);
 }
 
@@ -89,10 +83,6 @@ void App::UpdateInputFromKeyboard()
 	m_isQuitting = g_engine->m_input->wasKeyJustPressed('Q'); // Escape key - Quit the game
 	m_isSlowMo = g_engine->m_input->wasKeyJustPressed('T'); 
 
-	//if (g_engine->m_input->wasKeyJustReleased('Q'))		// Q key - Quit the game
-	//{
-	//	m_isQuitting = true;
-	//}
 	if (g_engine->m_input->wasKeyJustPressed('P'))			 // P key - Pause/unpause
 	{
 		m_isPaused = !m_isPaused;
@@ -108,7 +98,5 @@ void App::UpdateInputFromKeyboard()
 		m_game = nullptr;
 		m_game = new Game();
 	}
-	//m_isSlowMo = g_engine->m_input->isKeyDown('T');		// T key - Hold for slow motion
-
-	//m_game->UpdateInputFromKeyboard();
+	m_game->UpdateInputFromKeyboard();
 }

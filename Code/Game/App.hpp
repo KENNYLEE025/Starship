@@ -25,13 +25,7 @@ public:
 	void SetIsQuitting();
 	bool IsQuitting() const;
 
-	void BeginInputFrame();
-
 	void UpdateInputFromKeyboard();
-
-private:
-	bool keyCurrentlyDown[256] = {};
-	bool keyDownLastFrame[256] = {};
 
 public:
 	Game* m_game = nullptr;
