@@ -7,8 +7,9 @@
 				
 // Include basic OpenGL constants and function declarations
 #include <Engine/Core/Vertex.hpp>	// Include our own Vertex struct definition
-#include "App.hpp"
-
+#include "Game/App.hpp"
+#include "Engine/Core/Engine.hpp"
+#include "Engine/Input/InputSystem.hpp"
 
 //-----------------------------------------------------------------------------------------------
 // #SD1ToDo: Later we will move this useful macro to a more central place, e.g. Engine/Core/EngineCommon.hpp
@@ -52,7 +53,7 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		{
 			
 			unsigned char asKey = (unsigned char)wParam;
-			g_app->OnKeyDown(asKey);
+			g_engine->m_input->HandleKeyPressed(asKey);
 			break;
 
 		}
@@ -61,7 +62,7 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		case WM_KEYUP:
 		{
 			unsigned char asKey = (unsigned char)wParam;
-			g_app->OnKeyUp(asKey);
+			g_engine->m_input->HandleKeyReleased(asKey);
 			break;
 		}
 	}

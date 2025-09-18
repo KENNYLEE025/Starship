@@ -9,6 +9,7 @@
 #include "Game/Bullet.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Renderer/Camera.hpp"
+#include "Engine/Input/InputSystem.hpp"
 
 Game::Game()
 {
@@ -318,7 +319,7 @@ void Game::AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid)
 
 void Game::UpdateInputFromKeyboard()
 {
-	if (g_app->wasKeyJustPressed('I'))
+	if (g_engine->m_input->wasKeyJustPressed('I'))
 	{
 		int newSlot = findEmptyAsteroidSlot();
 		if (newSlot != -1)
@@ -330,7 +331,7 @@ void Game::UpdateInputFromKeyboard()
 			ERROR_RECOVERABLE("Cannot spawn a new asteroid; all slots are full!");
 		}
 	}
-	if (g_app->wasKeyJustPressed('N'))
+	if (g_engine->m_input->wasKeyJustPressed('N'))
 	{
 		if (m_playerShip -> m_isDead)
 		{
@@ -341,7 +342,7 @@ void Game::UpdateInputFromKeyboard()
 			m_playerShip->m_orientationDegrees = 0.f;
 		}
 	}
-	if (g_app->wasKeyJustPressed(112))
+	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_F1))
 	{
 		g_debugDraw = !g_debugDraw;
 	}

@@ -1,6 +1,6 @@
 #include "Game/App.hpp"
 #include "Game/Game.hpp"
-
+#include "Engine/Input/InputSystem.hpp"
 App* g_app = nullptr;
 RandomNumberGenerator* g_rng = new RandomNumberGenerator;
 bool g_debugDraw = false;
@@ -69,7 +69,7 @@ void App::BeginInputFrame()
 void App::Update(float deltaSeconds)
 {
 	
-	UpdateInputFromKeyboard();
+	this->UpdateInputFromKeyboard();
 	m_game->Update(deltaSeconds);
 }
 
@@ -84,58 +84,31 @@ void App::Render() const
 	g_engine->m_renderer->EndCamera(*m_gameCamera);
 }
 
-void App::OnKeyDown(unsigned char keyCode)
-{
-	keyCurrentlyDown[keyCode] = true;
-}
-
-void App::OnKeyUp(unsigned char keyCode)
-{
-	keyCurrentlyDown[keyCode] = false;
-}
-
-bool App::wasKeyJustPressed(unsigned char keyCode)
-{
-	return keyCurrentlyDown[keyCode] && !keyDownLastFrame[keyCode];
-}
-
-bool App::wasKeyJustReleased(unsigned char keyCode)
-{
-	return !keyCurrentlyDown[keyCode] && keyDownLastFrame[keyCode];
-}
-
-bool App::isKeyDown(unsigned char keyCode)
-{
-	return keyCurrentlyDown[keyCode];
-}
-
-bool App::isKeyUp(unsigned char keyCode)
-{
-	return !keyCurrentlyDown[keyCode];
-}
-
 void App::UpdateInputFromKeyboard()
 {
-	if (wasKeyJustReleased('Q'))		// Q key - Quit the game
-	{
-		m_isQuitting = true;
-	}
-	if (wasKeyJustPressed('P'))			// P key - Pause/unpause
+	m_isQuitting = g_engine->m_input->wasKeyJustPressed('Q'); // Escape key - Quit the game
+	m_isSlowMo = g_engine->m_input->wasKeyJustPressed('T'); 
+
+	//if (g_engine->m_input->wasKeyJustReleased('Q'))		// Q key - Quit the game
+	//{
+	//	m_isQuitting = true;
+	//}
+	if (g_engine->m_input->wasKeyJustPressed('P'))			 // P key - Pause/unpause
 	{
 		m_isPaused = !m_isPaused;
 	}
-	if (wasKeyJustPressed('O'))			// O key - Pause after next update
+	if (g_engine->m_input->wasKeyJustPressed('O'))			// O key - Pause after next update
 	{ 
 		m_isPaused = false;
 		m_pauseAfterNextUpdate = true;
 	}
-	if (g_app->wasKeyJustPressed(119))	// F8 key - Restart the game 
+	if (g_engine->m_input->wasKeyJustPressed(119))	// F8 key - Restart the game 
 	{
 		delete m_game;
 		m_game = nullptr;
 		m_game = new Game();
 	}
-	m_isSlowMo = isKeyDown('T');		// T key - Hold for slow motion
+	//m_isSlowMo = g_engine->m_input->isKeyDown('T');		// T key - Hold for slow motion
 
-	m_game->UpdateInputFromKeyboard();
+	//m_game->UpdateInputFromKeyboard();
 }

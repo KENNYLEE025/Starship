@@ -4,6 +4,7 @@
 #include "Engine/Core/VertexUtils.cpp"
 #include "Game/App.hpp"
 #include "Engine/Math/MathUtils.hpp"
+#include "Engine/Input/InputSystem.hpp"
 
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
@@ -81,10 +82,10 @@ void PlayerShip::InitializeLocalVerts()
 
 void PlayerShip::UpdateFromKeyboard()
 {
-	m_isTurningRight = g_app->isKeyDown('F');
-	m_isTurningLeft = g_app->isKeyDown('S');
-	m_isThrusting = g_app->isKeyDown('E');
-	if (g_app->wasKeyJustPressed(' ') && !m_isDead)
+	m_isTurningRight = g_engine->m_input->isKeyDown('F');
+	m_isTurningLeft = g_engine->m_input->isKeyDown('S');
+	m_isThrusting = g_engine->m_input->isKeyDown('E');
+	if (g_engine->m_input->wasKeyJustPressed(' ') && !m_isDead)
 	{
  		FireBullet();
 	}

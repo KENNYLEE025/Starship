@@ -19,7 +19,16 @@ public:
 	
 	void UpdateFromKeyboard();
 
-private:
+	void TurnLeft(float deltaSeconds);
+	void TurnRight(float deltaSeconds);
+	void Thrust(float deltaSeconds);
+	void BounceOffWalls();
+	void Respawn();
+
+	void ThrustAndTurn(float deltaSeconds);
+	void FireBullet();
+
+protected:
 	Vertex m_localVerts[NUM_SHIP_VERTS];
 
 	bool m_isTurningLeft = false;
@@ -29,12 +38,5 @@ private:
 private:
 	void InitializeLocalVerts();
 	
-	void TurnLeft(float deltaSeconds);
-	void TurnRight(float deltaSeconds);
-	void Thrust(float deltaSeconds);
-	void BounceOffWalls();
-	void Respawn();
 
-	void ThrustAndTurn(float deltaSeconds);
-	void FireBullet();
 };

@@ -1,5 +1,13 @@
 Kenny Lee - Starship Readme
 
+
+ToDo: 
+Remove key states from App class
+g_engine->m_input->HandleKeyPressed( keyCode ) on receiving a WM_KEYDOWN message
+
+
+
+
 Controls - Player Ship
 E		- Thrust Forward
 S		- Rotate Left
