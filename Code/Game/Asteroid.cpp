@@ -1,5 +1,5 @@
 #include "Game/Asteroid.hpp"
-
+#include "Game/GameCommon.hpp"
 
 Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
@@ -21,12 +21,30 @@ void Asteroid::Update(float deltaSeconds)
 	m_position += m_velocity * deltaSeconds;
 	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
     
-    if (IsOffscreen())
-    {
-        Die();
-	}
+    
+	WrapPositionWithinScreen(m_position);
+
 }
 
+void Asteroid::WrapPositionWithinScreen(Vec2& position)
+{
+	if (position.x + ASTEROID_COSMETIC_RADIUS < 0.f)
+	{
+		position.x += WORLD_SIZE_X + (ASTEROID_COSMETIC_RADIUS * 2);
+	}
+	else if (position.x - ASTEROID_COSMETIC_RADIUS > WORLD_SIZE_X)
+	{
+		position.x -= WORLD_SIZE_X - (ASTEROID_COSMETIC_RADIUS * 2);
+	}
+	if (position.y + ASTEROID_COSMETIC_RADIUS < 0.f)
+	{
+		position.y += WORLD_SIZE_Y + (ASTEROID_COSMETIC_RADIUS * 2);
+	}
+	else if (position.y - ASTEROID_COSMETIC_RADIUS > WORLD_SIZE_Y)
+	{
+		position.y -= WORLD_SIZE_Y - (ASTEROID_COSMETIC_RADIUS * 2);
+	}
+}
 
 void Asteroid::Render() const
 {

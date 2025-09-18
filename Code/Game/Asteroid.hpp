@@ -27,6 +27,7 @@ public:
 
 private:
 	void InitializeLocalVerts();
+	void WrapPositionWithinScreen(Vec2& position);
 
 private:
 	Vertex m_localVerts[NUM_ASTEROID_VERTS];

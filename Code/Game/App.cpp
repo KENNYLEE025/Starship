@@ -80,8 +80,13 @@ void App::Render() const
 
 void App::UpdateInputFromKeyboard()
 {
-	m_isQuitting = g_engine->m_input->wasKeyJustPressed('Q'); // Escape key - Quit the game
-	m_isSlowMo = g_engine->m_input->wasKeyJustPressed('T'); 
+	if (g_engine->m_input->wasKeyJustPressed('Q'))
+	{
+		m_isQuitting = true;
+	}
+		
+	m_isSlowMo = g_engine->m_input->isKeyDown('T');
+
 
 	if (g_engine->m_input->wasKeyJustPressed('P'))			 // P key - Pause/unpause
 	{
