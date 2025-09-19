@@ -17,6 +17,8 @@ public:
 	Game();
 	~Game();
 
+	void StartGame();
+
 	Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
 	Asteroid* SpawnRandomAsteroid();
 
@@ -29,6 +31,7 @@ public:
 	void Update(float deltaSeconds);
 	void Render() const;
 	void UpdateInputFromKeyboard();
+
 
 public:
 	Game* m_game = nullptr;

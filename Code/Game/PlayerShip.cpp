@@ -13,7 +13,7 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	m_physicsRadius = PLAYER_SHIP_PHYSICS_RADIUS;
 	m_cosmeticRadius = PLAYER_SHIP_COSMETIC_RADIUS;
 	m_position = startPos;
-
+	m_health = 4;
 	InitializeLocalVerts();
 }
 
@@ -77,8 +77,6 @@ void PlayerShip::InitializeLocalVerts()
 	{
 		m_localVerts[vertIndex].m_color = Rgba8(102, 153, 204, 255);
 	}
-
-	
 }
 
 void PlayerShip::UpdateFromKeyboard()
@@ -86,7 +84,7 @@ void PlayerShip::UpdateFromKeyboard()
 	m_isTurningRight = g_engine->m_input->isKeyDown('F');
 	m_isTurningLeft = g_engine->m_input->isKeyDown('S');
 	m_isThrusting = g_engine->m_input->isKeyDown('E');
-	if (g_engine->m_input->wasKeyJustPressed(' ') && !m_isDead)
+	if (g_engine->m_input->wasKeyJustPressed(' ') && !m_isDead && !g_app->m_isPaused)
 	{
 		DebuggerPrintf("Firing Bullet\n");
  		FireBullet();
@@ -165,6 +163,3 @@ void PlayerShip::FireBullet()
 
 	g_app->m_game->SpawnBullet(noseWorldPos, m_orientationDegrees);
 }
-
-
-

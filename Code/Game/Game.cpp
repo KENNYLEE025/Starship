@@ -15,8 +15,9 @@
 
 Game::Game()
 {
-	Vec2 worldCenter(WORLD_CENTER_X , WORLD_CENTER_Y);
-	m_playerShip = new PlayerShip(this,worldCenter);
+	// TODO The following code will be moved to StartGame once Attract Mode is implemented
+	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
+	m_playerShip = new PlayerShip(this, worldCenter);
 
 	for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
 	{
@@ -59,6 +60,22 @@ Game::~Game()
 
 	delete m_playerShip;
 	m_playerShip = nullptr;
+}
+
+
+// TODO: Implement Attract Mode and move this code to StartGame()
+void Game::StartGame()
+{
+	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
+	m_playerShip = new PlayerShip(this, worldCenter);
+
+	for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
+	{
+		m_asteroids[i] = SpawnRandomAsteroid();
+	}
+
+	m_beetle = new Beetle(this, Vec2(10.f, 10.f));
+	m_wasp = new Wasp(this, Vec2(20.f, 20.f));
 }
 
 Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
@@ -143,7 +160,6 @@ void Game::Render() const
 				DebugDrawLine(bullet->m_position, bullet->m_position + bullet->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
-
 		
 		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 	}	
@@ -266,6 +282,7 @@ Bullet* Game::RemoveBulletOffScreen()
 	return nullptr;
 }
 
+
 void Game::Update(float deltaSeconds)
 {
 	CheckAsteroidShipCollision();
@@ -379,6 +396,8 @@ void Game::UpdateInputFromKeyboard()
 			m_playerShip->m_position = worldCenter;
 			m_playerShip->m_velocity = Vec2(0.f, 0.f);
 			m_playerShip->m_orientationDegrees = 0.f;
+			
+			//m_playerShip->m_lives--;
 		}
 	}
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_F1))

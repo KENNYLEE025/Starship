@@ -31,9 +31,11 @@ public:
 protected:
 	Vertex m_localVerts[NUM_SHIP_VERTS];
 
-	bool m_isTurningLeft = false;
-	bool m_isTurningRight = false;
-	bool m_isThrusting = false;
+	bool	m_isTurningLeft		= false;
+	bool	m_isTurningRight	= false;
+	bool	m_isThrusting		= false;
+
+	int		m_lives				= 4;
 
 private:
 	void InitializeLocalVerts();
