@@ -12,20 +12,12 @@
 #include "Engine/Input/InputSystem.hpp"
 #include "Game/Beetle.hpp"
 #include "Game/Wasp.hpp"
+#include "Engine/Renderer/Renderer.hpp"
+#include "Engine/Core/VertexUtils.hpp"
 
 Game::Game()
 {
-	// TODO The following code will be moved to StartGame once Attract Mode is implemented
-	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
-	m_playerShip = new PlayerShip(this, worldCenter);
-
-	for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
-	{
-		m_asteroids[i] = SpawnRandomAsteroid();
-	}
-
-	m_beetle = new Beetle(this, Vec2(10.f, 10.f));
-	m_wasp = new Wasp(this, Vec2(20.f, 20.f));
+	
 }
 
 Game::~Game()
@@ -62,20 +54,43 @@ Game::~Game()
 	m_playerShip = nullptr;
 }
 
+void Game::DeleteEntities()
+{
+	if (m_playerShip)
+	{
+		delete m_playerShip;
+		m_playerShip = nullptr;
+	}
+	for (int i = 0; i < MAX_ASTEROIDS; i++)
+	{
+		if (m_asteroids[i])
+		{
+			delete m_asteroids[i];
+			m_asteroids[i] = nullptr;
+		}
+	}
+	for (int i = 0; i < MAX_BULLETS; i++)
+	{
+		if (m_bullets[i])
+		{
+			delete m_bullets[i];
+			m_bullets[i] = nullptr;
+		}
+	}
+}
 
 // TODO: Implement Attract Mode and move this code to StartGame()
 void Game::StartGame()
 {
+	m_waveNumber = -1;
+	DeleteEntities();
+	
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this, worldCenter);
 
-	for (int i = 0; i < NUM_STARTING_ASTEROIDS; i++)
-	{
-		m_asteroids[i] = SpawnRandomAsteroid();
-	}
-
-	m_beetle = new Beetle(this, Vec2(10.f, 10.f));
-	m_wasp = new Wasp(this, Vec2(20.f, 20.f));
+	m_tempPauseInput = true;
+	//m_beetle = new Beetle(this, Vec2(10.f, 10.f));
+	//m_wasp = new Wasp(this, Vec2(20.f, 20.f));
 }
 
 Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
@@ -96,101 +111,6 @@ Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
 	}
 	ERROR_RECOVERABLE("Cannot spawn a new bullet; all slots are full!");
 	return nullptr;
-}
-
-void Game::Render() const
-{
-	RenderEntities();
-
-	// Debug rendering (if enabled)
-	if (g_debugDraw)
-	{
-		// Render player ship to asteroid line(s)
-		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
-		{
-			Asteroid const* asteroid = m_asteroids[asteroidIndex];
-			Bullet const* bullet = m_bullets[asteroidIndex];
-			if (asteroid)
-			{
-				DebugDrawLine(m_playerShip->m_position, asteroid->m_position, 0.1f, Rgba8(50, 50, 50, 255));
-			}
-			if (bullet)
-			{
-				DebugDrawLine(m_playerShip->m_position, bullet->m_position, 0.1f, Rgba8(50, 50, 50, 255));
-			}
-		}
-		
-		m_playerShip->DebugRender();
-			
-		// Render asteroids
-		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
-		{
-			Asteroid const* asteroid = m_asteroids[asteroidIndex];
-			if (asteroid)
-			{
-				asteroid->DebugRender();
-			}
-		}
-		
-		// Render bullets
-		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
-		{
-			Bullet const* bullet = m_bullets[bulletIndex];
-			if (bullet)
-			{
-				bullet->DebugRender();
-			}
-		}
-		
-		// Draw velocity lines for each entity on screen
-		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
-		{
-			Asteroid const* asteroid = m_asteroids[asteroidIndex];
-			if (asteroid)
-			{
-				DebugDrawLine(asteroid->m_position, asteroid->m_position + asteroid->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
-			}
-		}
-
-		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
-		{
-			Bullet const* bullet = m_bullets[bulletIndex];
-			if (bullet)
-			{
-				DebugDrawLine(bullet->m_position, bullet->m_position + bullet->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
-			}
-		}
-		
-		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
-	}	
-}
-
-void Game::RenderEntities() const
-{
-	// Draw bullets
-	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
-	{
-		Bullet const* bullet = m_bullets[bulletIndex];
-		if (bullet)
-		{
-			bullet->Render();
-		}
-	}
-	
-	// Draw asteroids
-	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
-	{
-		Asteroid const* asteroid = m_asteroids[asteroidIndex];
-		if (asteroid)
-		{
-			asteroid->Render();
-		}
-	}
-	
-	// Draw player ship
-	m_playerShip->Render();
-	m_beetle->Render();
-	m_wasp->Render();
 }
 
 Asteroid* Game::SpawnRandomAsteroid()
@@ -282,43 +202,6 @@ Bullet* Game::RemoveBulletOffScreen()
 	return nullptr;
 }
 
-
-void Game::Update(float deltaSeconds)
-{
-	CheckAsteroidShipCollision();
-	CheckAsteroidBulletCollision();
-	m_playerShip->Update(deltaSeconds);
-
-	// Will have multiple of these in an array later
-	m_beetle->Update(deltaSeconds);
-	m_wasp->Update(deltaSeconds);
-
-	for (int i = 0; i < MAX_ASTEROIDS; i++)
-	{
-		if (m_asteroids[i] != nullptr)
-		{
-			m_asteroids[i]->Update(deltaSeconds);
-			if (m_asteroids[i] && m_asteroids[i]->m_isDead)
-			{
-				m_asteroids[i] = RemoveAsteroidOffScreen();
-			}
-		}
-	}
-
-	for (int i = 0; i < MAX_BULLETS; i++)
-	{
-		if (m_bullets[i] != nullptr)
-		{
-			m_bullets[i]->Update(deltaSeconds);
-			if (m_bullets[i] && m_bullets[i]->m_isDead)
-			{
-				m_bullets[i] = RemoveBulletOffScreen();
-			}
-		}
-	}
-	
-}
-
 void Game::CheckAsteroidShipCollision()
 {
 	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
@@ -373,6 +256,70 @@ void Game::AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid)
 	}
 }
 
+//---------------------------------------------------------------------------------------------------------
+// Update and Render
+//---------------------------------------------------------------------------------------------------------
+void Game::Update(float deltaSeconds)
+{
+	if (m_isAttractMode)
+	{
+		UpdateAttractMode(deltaSeconds);
+	}
+
+	// Check if we are still in attract mode (i.e have not switched to playing)
+	if (m_isAttractMode)
+	{
+		return;
+	}
+
+	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
+	{
+		m_isAttractMode = true;
+	}
+	
+	UpdateWaves();
+	UpdateEntities(deltaSeconds);
+	g_app->m_gameCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(200.f, 100.f));
+
+	CheckAsteroidShipCollision();
+	CheckAsteroidBulletCollision();
+
+	m_tempPauseInput = false;
+}
+
+void Game::UpdateEntities(float deltaSeconds)
+{
+	m_playerShip->Update(deltaSeconds);
+
+	// Will have multiple of these in an array later
+	//m_beetle->Update(deltaSeconds);
+	//m_wasp->Update(deltaSeconds);
+
+	for (int i = 0; i < MAX_ASTEROIDS; i++)
+	{
+		if (m_asteroids[i] != nullptr)
+		{
+			m_asteroids[i]->Update(deltaSeconds);
+			if (m_asteroids[i] && m_asteroids[i]->m_isDead)
+			{
+				m_asteroids[i] = RemoveAsteroidOffScreen();
+			}
+		}
+	}
+
+	for (int i = 0; i < MAX_BULLETS; i++)
+	{
+		if (m_bullets[i] != nullptr)
+		{
+			m_bullets[i]->Update(deltaSeconds);
+			if (m_bullets[i] && m_bullets[i]->m_isDead)
+			{
+				m_bullets[i] = RemoveBulletOffScreen();
+			}
+		}
+	}
+}
+
 void Game::UpdateInputFromKeyboard()
 {
 	if (g_engine->m_input->wasKeyJustPressed('I'))
@@ -404,5 +351,273 @@ void Game::UpdateInputFromKeyboard()
 	{
 		g_debugDraw = !g_debugDraw;
 	}
+	if (g_engine->m_input->wasKeyJustPressed('K'))
+	{
+		KillAllEnemies();
+	}
 	
+}
+
+void Game::UpdateAttractMode(float deltaSeconds)
+{
+	if (g_engine->m_input->wasKeyJustPressed(' ') && m_isAttractMode == true)
+	{
+		StartGame();
+		m_isAttractMode = false;
+	}
+}
+
+void Game::Render() const
+{
+	if (m_isAttractMode)
+	{
+		RenderAttractMode();
+		return;
+	}
+
+	if (m_isAttractMode)
+	{
+		return;
+	}
+
+	RenderEntities();
+
+	// Debug rendering (if enabled)
+	if (g_debugDraw)
+	{
+		// Render player ship to asteroid line(s)
+		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+		{
+			Asteroid const* asteroid = m_asteroids[asteroidIndex];
+			Bullet const* bullet = m_bullets[asteroidIndex];
+			if (asteroid)
+			{
+				DebugDrawLine(m_playerShip->m_position, asteroid->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+			}
+			if (bullet)
+			{
+				DebugDrawLine(m_playerShip->m_position, bullet->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+			}
+		}
+
+		m_playerShip->DebugRender();
+
+		// Render asteroids
+		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+		{
+			Asteroid const* asteroid = m_asteroids[asteroidIndex];
+			if (asteroid)
+			{
+				asteroid->DebugRender();
+			}
+		}
+
+		// Render bullets
+		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+		{
+			Bullet const* bullet = m_bullets[bulletIndex];
+			if (bullet)
+			{
+				bullet->DebugRender();
+			}
+		}
+
+		// Draw velocity lines for each entity on screen
+		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+		{
+			Asteroid const* asteroid = m_asteroids[asteroidIndex];
+			if (asteroid)
+			{
+				DebugDrawLine(asteroid->m_position, asteroid->m_position + asteroid->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+			}
+		}
+
+		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+		{
+			Bullet const* bullet = m_bullets[bulletIndex];
+			if (bullet)
+			{
+				DebugDrawLine(bullet->m_position, bullet->m_position + bullet->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+			}
+		}
+
+		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+	}
+}
+
+void Game::RenderEntities() const
+{
+	// Draw bullets
+	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+	{
+		Bullet const* bullet = m_bullets[bulletIndex];
+		if (bullet)
+		{
+			bullet->Render();
+		}
+	}
+
+	// Draw asteroids
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+	{
+		Asteroid const* asteroid = m_asteroids[asteroidIndex];
+		if (asteroid)
+		{
+			asteroid->Render();
+		}
+	}
+
+	// Draw player ship
+	m_playerShip->Render();
+	//m_beetle->Render();
+	//m_wasp->Render();
+}
+
+void Game::RenderAttractMode() const
+{
+	//TODO FIX
+	Camera attractCamera;
+	attractCamera.SetOrthoView(Vec2(0.f, 0.f), Vec2(20.f, 10.f));
+
+	g_engine->m_renderer->BeginCamera(attractCamera);
+	DebugDrawLine(Vec2(1.f, 1.f), Vec2(19.f, 9.f), 1.f, Rgba8(255, 0, 0, 255));
+
+	Vertex fakePlayerShipVerts[NUM_SHIP_VERTS];
+	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVerts);
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 0.5f, 30.f, Vec2(10.f, 5.f));
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
+
+	g_engine->m_renderer->EndCamera(attractCamera);
+
+}
+
+bool Game::isReadyToStartNextWave() const
+{
+	int numLivingEnemies = GetNumLivingEntities();
+	if (numLivingEnemies == 0)
+	{
+		return true;
+	}
+	return false;
+	
+}
+
+void Game::StartNextWave()
+{
+	m_waveNumber++;
+
+	if (m_waveNumber >= NUM_WAVES)
+	{
+		m_isAttractMode = true;
+		return;
+	}
+
+	int numAsteroidsPerWave [NUM_WAVES] = { 3, 5, 7, 6, 10 };
+	// int numWaspsPerWave [NUM_WAVES] = { 0, 1, 2, 4, 5 };
+	// int numBeetlesPerWave [NUM_WAVES] = { 2, 3, 4, 6, 8};
+
+	int numAsteroidsToSpawn = numAsteroidsPerWave[m_waveNumber];
+	for (int i = 0; i < numAsteroidsToSpawn; i++)
+	{
+		m_asteroids[i] = SpawnRandomAsteroid();
+	}
+
+	// Beetle
+	/*
+	for (int i = 0; i < numBeetlesPerWave[m_waveNumber]; i++)
+	{
+		// Spawn beetle
+		SpawnNewBeetle();
+	}
+	*/
+
+	// Wasp
+	/*
+	for (int i = 0; i < numWaspsPerWave[m_waveNumber]; i++)
+	{
+		// Spawn wasp
+		SpawnNewWasp();
+	}
+	*/
+}
+
+int Game::GetNumLivingEntities() const
+{
+	int numLivingEntities = 0;
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+	{
+		Asteroid* asteroid = m_asteroids[asteroidIndex];
+		if (isAlive(asteroid))
+		{
+			++numLivingEntities;
+		}
+	}
+
+	// TODO: Wasp index
+	/*for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+	{
+		Wasp* wasp = m_asteroids[waspIndex];
+		if (isAlive(wasp))
+		{
+			++numLivingEntities;
+		}
+	}*/
+
+	// TODO: Beetle index
+	/*for (int beetleIndex = 0; beetleIndex < MAX_BEELTE; beetleIndex++)
+	{
+		Beetle* beetle = m_asteroids[beetleIndex];
+		if (isAlive(beetle))
+		{
+			++numLivingEntities;
+		}
+	}*/
+	return numLivingEntities;
+}
+
+void Game::KillAllEnemies()
+{
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+	{
+		Asteroid* asteroid = m_asteroids[asteroidIndex];
+		if (isAlive(asteroid))
+		{
+			asteroid->Die();
+		}
+	}
+	/*
+	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+	{
+		Wasp* wasp = m_wasps[waspIndex];
+		if (isAlive(wasp))
+		{
+			wasp->Die();
+		}
+	}
+	for (int beetleIndex = 0; beetleIndex < MAX_BEELTE; beetleIndex++)
+	{
+		Beetle* beetle = m_beetles[beetleIndex];
+		if (isAlive(beetle))
+		{
+			beetle->Die();
+		}
+	}*/
+}
+
+void Game::UpdateWaves()
+{
+	if (isReadyToStartNextWave())
+	{
+		//TODO: Add support for final wave goes back to Attract Mode
+		StartNextWave();
+	}
+}
+
+bool Game::isAlive(Entity* entity) const
+{
+	if (entity && !entity->m_isDead)
+	{
+		return true;
+	}
+	return false;
 }

@@ -20,10 +20,8 @@ void Asteroid::Update(float deltaSeconds)
 {
 	m_position += m_velocity * deltaSeconds;
 	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
-    
-    
-	WrapPositionWithinScreen(m_position);
 
+    WrapPositionWithinScreen(m_position);
 }
 
 void Asteroid::WrapPositionWithinScreen(Vec2& position)
@@ -34,15 +32,15 @@ void Asteroid::WrapPositionWithinScreen(Vec2& position)
 	}
 	else if (position.x - ASTEROID_COSMETIC_RADIUS > WORLD_SIZE_X)
 	{
-		position.x -= WORLD_SIZE_X + (ASTEROID_COSMETIC_RADIUS * 2);
+		position.x = (-1 * ASTEROID_COSMETIC_RADIUS * 2);
 	}
 	if (position.y + ASTEROID_COSMETIC_RADIUS < 0.f)
 	{
-		position.y += WORLD_SIZE_Y + (ASTEROID_COSMETIC_RADIUS * 2);
+ 		position.y += WORLD_SIZE_Y + (ASTEROID_COSMETIC_RADIUS * 2);
 	}
 	else if (position.y - ASTEROID_COSMETIC_RADIUS > WORLD_SIZE_Y)
 	{
-		position.y -= WORLD_SIZE_Y + (ASTEROID_COSMETIC_RADIUS * 2);
+		position.y = (-1 * ASTEROID_COSMETIC_RADIUS * 2);
 	}
 }
 

@@ -2,7 +2,7 @@
 
 #include "Engine/Core/VertexUtils.hpp"
 
-constexpr int NUM_STARTING_ASTEROIDS = 6;
+constexpr int NUM_WAVES = 5;
 constexpr int MAX_ASTEROIDS = 12;
 constexpr int MAX_BULLETS = 20;
 constexpr float WORLD_SIZE_X = 200.f;
@@ -21,7 +21,6 @@ constexpr float PLAYER_SHIP_TURN_SPEED = 300.f;
 constexpr float PLAYER_SHIP_PHYSICS_RADIUS = 1.75f;
 constexpr float PLAYER_SHIP_COSMETIC_RADIUS = 2.25f;
 
-constexpr float DELTA_SECONDS = 1.0f/60.f; // 60 FPS
 
 void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color);
 void DebugDrawLine(Vec2 const& start, Vec2 const& end, float thickness, Rgba8 const& color);

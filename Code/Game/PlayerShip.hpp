@@ -28,6 +28,8 @@ public:
 	void ThrustAndTurn(float deltaSeconds);
 	void FireBullet();
 
+	static void InitializeLocalPlayerVerts(Vertex* vertexArray);
+
 protected:
 	Vertex m_localVerts[NUM_SHIP_VERTS];
 

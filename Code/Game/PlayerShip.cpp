@@ -14,7 +14,7 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	m_cosmeticRadius = PLAYER_SHIP_COSMETIC_RADIUS;
 	m_position = startPos;
 	m_health = 4;
-	InitializeLocalVerts();
+	InitializeLocalPlayerVerts(m_localVerts);
 }
 
 PlayerShip::~PlayerShip()
@@ -25,8 +25,12 @@ PlayerShip::~PlayerShip()
 void PlayerShip::Update(float deltaSeconds)
 {
 	m_position += m_velocity * deltaSeconds;		
-	UpdateFromKeyboard();	
+	if (!m_game->m_tempPauseInput)
+	{
+		UpdateFromKeyboard();
+	}
 	ThrustAndTurn(deltaSeconds);
+
 	BounceOffWalls();
 }
 
@@ -46,36 +50,36 @@ void PlayerShip::Render() const
 }
 
 
-void PlayerShip::InitializeLocalVerts()
+void PlayerShip::InitializeLocalPlayerVerts(Vertex* vertexArray)
 {
 	// Nose of Ship: D
-	m_localVerts[0].m_position = Vec3(1.f, 0.f, 0.f);
-	m_localVerts[1].m_position = Vec3(0.f, 1.f, 0.f);
-	m_localVerts[2].m_position = Vec3(0.f, -1.f, 0.f);
+	vertexArray[0].m_position = Vec3(1.f, 0.f, 0.f);
+	vertexArray[1].m_position = Vec3(0.f, 1.f, 0.f);
+	vertexArray[2].m_position = Vec3(0.f, -1.f, 0.f);
 
 	// Left Wing of Ship: A
-	m_localVerts[3].m_position = Vec3(2.0f, 1.0f, 0.0f);
-	m_localVerts[4].m_position = Vec3(0.0f, 2.0f, 0.0f);
-	m_localVerts[5].m_position = Vec3(-2.0f, 1.0f, 0.0f);
+	vertexArray[3].m_position = Vec3(2.0f, 1.0f, 0.0f);
+	vertexArray[4].m_position = Vec3(0.0f, 2.0f, 0.0f);
+	vertexArray[5].m_position = Vec3(-2.0f, 1.0f, 0.0f);
 
 	// Right Wing of Ship: E
-	m_localVerts[6].m_position = Vec3(2.0f, -1.0f, 0.0f);
-	m_localVerts[7].m_position = Vec3(-2.0f, -1.0f, 0.0f);
-	m_localVerts[8].m_position = Vec3(0.0f, -2.0f, 0.0f);
+	vertexArray[6].m_position = Vec3(2.0f, -1.0f, 0.0f);
+	vertexArray[7].m_position = Vec3(-2.0f, -1.0f, 0.0f);
+	vertexArray[8].m_position = Vec3(0.0f, -2.0f, 0.0f);
 
 	// Body (quad-tri 1 of 2): C
-	m_localVerts[9].m_position = Vec3(0.0f, 1.0f, 0.0f);
-	m_localVerts[10].m_position = Vec3(-2.0f, -1.f, 0.f);
-	m_localVerts[11].m_position = Vec3(0.0f, -1.f, 0.0f);
+	vertexArray[9].m_position = Vec3(0.0f, 1.0f, 0.0f);
+	vertexArray[10].m_position = Vec3(-2.0f, -1.f, 0.f);
+	vertexArray[11].m_position = Vec3(0.0f, -1.f, 0.0f);
 
 	// Body (quad-tri 2 of 2): B
-	m_localVerts[12].m_position = Vec3(0.0f, 1.0f, 0.0f);
-	m_localVerts[13].m_position = Vec3(-2.0f, 1.0f, 0.0f);
-	m_localVerts[14].m_position = Vec3(-2.0f, -1.f, 0.f);
+	vertexArray[12].m_position = Vec3(0.0f, 1.0f, 0.0f);
+	vertexArray[13].m_position = Vec3(-2.0f, 1.0f, 0.0f);
+	vertexArray[14].m_position = Vec3(-2.0f, -1.f, 0.f);
 
 	for (int vertIndex = 0; vertIndex < NUM_SHIP_VERTS; vertIndex++)
 	{
-		m_localVerts[vertIndex].m_color = Rgba8(102, 153, 204, 255);
+		vertexArray[vertIndex].m_color = Rgba8(102, 153, 204, 255);
 	}
 }
 

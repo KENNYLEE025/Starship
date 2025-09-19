@@ -31,7 +31,10 @@ public:
 	void Update(float deltaSeconds);
 	void Render() const;
 	void UpdateInputFromKeyboard();
+	void DeleteEntities();
+	void UpdateWaves();
 
+	bool isAlive(Entity* entity) const;
 
 public:
 	Game* m_game = nullptr;
@@ -42,12 +45,31 @@ public:
 	Beetle* m_beetle = nullptr;
 	Wasp* m_wasp = nullptr;
 
-private:
+	// TODO: Change to arrays later
+	/*Beetle* m_beetles[MAX_BEETLES] = {};
+	Wasp* m_wasps[MAX_ENEMIES] = {};*/
+
+	bool m_isAttractMode = true;
+	int m_waveNumber = -1;
+
+	bool m_tempPauseInput = false;
+
+protected:
 	void CheckAsteroidShipCollision();
 	void AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship);
 
 	void CheckAsteroidBulletCollision();
 	void AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid);
 	
+	void UpdateEntities(float deltaSeconds);
 	void RenderEntities() const;
+	void UpdateAttractMode(float deltaSeconds);
+	void RenderAttractMode() const;
+	
+	bool isReadyToStartNextWave() const;
+	void StartNextWave();
+	int GetNumLivingEntities() const;
+
+private:
+	void KillAllEnemies();
 };
