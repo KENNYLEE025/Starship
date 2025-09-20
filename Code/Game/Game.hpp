@@ -52,11 +52,17 @@ public:
 protected:
 	void CheckAsteroidShipCollision();
 	void AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship);
+	void CheckBeetleShipCollision();
+	void BeetleShipCollision(Beetle& beetle, PlayerShip& ship);
+	void CheckWaspShipCollision();
+	void WaspShipCollision(Wasp& wasp, PlayerShip& ship);
+		
 	void CheckAsteroidBulletCollision();
 	void AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid);
 	void CheckBulletBeetleCollision();
 	void BulletBeetleCollision(Bullet& bullet, Beetle& beetle);
-	
+	void BulletWaspCollision(Bullet& bullet, Wasp& wasp);
+	void CheckBulletWaspCollision();
 
 	void UpdateEntities(float deltaSeconds);
 	void RenderEntities() const;

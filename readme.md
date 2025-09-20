@@ -6,8 +6,7 @@ ToDo:
 Saturday
 AM
 Wasp constantly accelerates towards player
-Draw Ring for Wasp
-Detect Wasp/Beetle + PlayerShip Collision
+
 
 PM
 Verify Functionality of Lives

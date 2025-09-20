@@ -19,6 +19,15 @@ Wasp::~Wasp()
 
 }
 
+void Wasp::TakeDamage(int m_damage)
+{
+	m_health -= m_damage;
+	if (m_health <= 0)
+	{
+		Die();
+	}
+}
+
 void Wasp::Update(float deltaSeconds)
 {
 

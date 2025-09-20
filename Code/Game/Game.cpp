@@ -64,13 +64,9 @@ Game::~Game()
 		}
 	}
 
-	
-
 	delete m_playerShip;
 	m_playerShip = nullptr;
 }
-
-
 
 void Game::StartGame()
 {
@@ -81,7 +77,6 @@ void Game::StartGame()
 	m_playerShip = new PlayerShip(this, worldCenter);
 
 	m_tempPauseInput = true;
-	//m_wasp = new Wasp(this, Vec2(20.f, 20.f));
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -243,7 +238,69 @@ void Game::CheckAsteroidShipCollision()
 void Game::AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship)
 {
 	ship.Die();
-	asteroid.Die();
+	//asteroid.Die();
+}
+
+void Game::CheckBeetleShipCollision()
+{
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+	{
+		Beetle* beetle = m_beetles[beetleIndex];
+		if (beetle && m_playerShip && !m_playerShip->m_isDead
+			&& DoDiscsOverlap(beetle->m_position, BEETLE_PHYSICS_RADIUS, m_playerShip->m_position, PLAYER_SHIP_PHYSICS_RADIUS))
+		{
+			BeetleShipCollision(*beetle, *m_playerShip);
+		}
+	}
+}
+
+void Game::BeetleShipCollision(Beetle& beetle, PlayerShip& ship)
+{
+	ship.Die();
+}
+
+void Game::CheckWaspShipCollision()
+{
+	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+	{
+		Wasp* wasp = m_wasps[waspIndex];
+		if (wasp && m_playerShip && !m_playerShip->m_isDead
+			&& DoDiscsOverlap(wasp->m_position, WASP_PHYSICS_RADIUS, m_playerShip->m_position, PLAYER_SHIP_PHYSICS_RADIUS))
+		{
+			WaspShipCollision(*wasp, *m_playerShip);
+		}
+	}
+}
+
+void Game::WaspShipCollision(Wasp& wasp, PlayerShip& ship)
+{
+	ship.Die();
+}
+
+void Game::CheckBulletWaspCollision()
+{
+	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+	{
+		Bullet* bullet = m_bullets[bulletIndex];
+		if (bullet && !bullet->m_isDead)
+		{
+			for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+			{
+				Wasp* wasp = m_wasps[waspIndex];
+				if (wasp && !wasp->m_isDead 
+					&& DoDiscsOverlap(bullet->m_position, BULLET_PHYSICS_RADIUS, wasp->m_position, WASP_PHYSICS_RADIUS))
+				{
+					BulletWaspCollision(*bullet, *wasp);
+				}
+			}
+		}
+	}
+}
+
+void Game::BulletWaspCollision(Bullet& bullet, Wasp& wasp)
+{
+	bullet.Die();
+	wasp.TakeDamage(bullet.m_damage);
 }
 
 void Game::CheckAsteroidBulletCollision()
@@ -332,10 +389,14 @@ void Game::Update(float deltaSeconds)
 	UpdateEntities(deltaSeconds);
 	g_app->m_gameCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(200.f, 100.f));
 
-	CheckAsteroidShipCollision();
-	CheckAsteroidBulletCollision();
 
+	CheckBeetleShipCollision();
+	CheckWaspShipCollision();
+	CheckAsteroidShipCollision();
+
+	CheckAsteroidBulletCollision();
 	CheckBulletBeetleCollision();
+	CheckBulletWaspCollision();
 	m_tempPauseInput = false;
 }
 
@@ -462,7 +523,9 @@ void Game::Render() const
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
 	{
+		// ---------------------------------------------------------
 		// Render player ship to entity line(s)
+		// ---------------------------------------------------------
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
 			Asteroid const* asteroid = m_asteroids[asteroidIndex];
@@ -490,7 +553,6 @@ void Game::Render() const
 			}
 		}
 		
-		
 		for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
 		{
 			Wasp const* wasp = m_wasps[waspIndex];
@@ -499,11 +561,12 @@ void Game::Render() const
 				DebugDrawLine(m_playerShip->m_position, wasp->m_position, 0.1f, Rgba8(50, 50, 50, 255));
 			}
 		}
-		
 
+		// ---------------------------------------------------------
+		// Render debug info for each entity
+		// ---------------------------------------------------------
 		m_playerShip->DebugRender();
 
-		// Render asteroids
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
 			Asteroid const* asteroid = m_asteroids[asteroidIndex];
@@ -513,7 +576,6 @@ void Game::Render() const
 			}
 		}
 
-		// Render bullets
 		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 		{
 			Bullet const* bullet = m_bullets[bulletIndex];
@@ -532,7 +594,18 @@ void Game::Render() const
 			}
 		}
 
+		for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+		{
+			Wasp const* wasp = m_wasps[waspIndex];
+			if (wasp)
+			{
+				wasp->DebugRender();
+			}
+		}
+
+		// ---------------------------------------------------------
 		// Draw velocity lines for each entity on screen
+		// ---------------------------------------------------------
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
 			Asteroid const* asteroid = m_asteroids[asteroidIndex];
