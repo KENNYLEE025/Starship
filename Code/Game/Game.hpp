@@ -22,8 +22,7 @@ public:
 	Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
 	Asteroid* SpawnRandomAsteroid();
 	Beetle*  SpawnNewBeetle();
-	Asteroid* RemoveAsteroidOffScreen();
-	Bullet* RemoveBulletOffScreen();
+	Wasp* SpawnNewWasp();
 	
 	int findEmptyAsteroidSlot();
 	int findEmptyBulletSlot();
@@ -42,13 +41,8 @@ public:
 	Asteroid* m_asteroids[MAX_ASTEROIDS] = {};
 	Bullet* m_bullets[MAX_BULLETS] = {};
 	PlayerShip* m_playerShip = nullptr;
-	Beetle* m_beetle = nullptr;
-	Wasp* m_wasp = nullptr;
-
-	// TODO: Change to arrays later
 	Beetle* m_beetles[MAX_BEETLES] = {};
-
-	//Wasp* m_wasps[MAX_ENEMIES] = {};*/
+	Wasp* m_wasps[MAX_WASPS] = {};
 
 	bool m_isAttractMode = true;
 	int m_waveNumber = -1;

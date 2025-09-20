@@ -26,7 +26,4 @@ private:
 protected:
 	Vertex m_localVerts[NUM_BEETLE_VERTS];
 
-	bool m_isTurningLeft = false;
-	bool m_isTurningRight = false;
-	bool m_isThrusting = false;
 };

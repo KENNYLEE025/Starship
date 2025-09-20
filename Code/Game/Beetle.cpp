@@ -29,12 +29,12 @@ void Beetle::Update(float deltaSeconds)
 		Vec2 toPlayer = m_game->m_playerShip->m_position - m_position;
 		m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
 
-		/*float radians = ConvertDegreesToRadians(m_orientationDegrees);*/
+		
 		Vec2 forward = Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees));
 		m_velocity = forward * BEETLE_SPEED;
 	}
 	
-	m_position += (m_velocity) * deltaSeconds;
+	m_position += m_velocity * deltaSeconds;
 }
 
 void Beetle::Render() const

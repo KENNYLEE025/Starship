@@ -2,12 +2,15 @@
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Math/MathUtils.hpp"
+#include "Game/GameCommon.hpp"
+#include "Game/PlayerShip.hpp"
 
 Wasp::Wasp(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
 {
 	m_physicsRadius = 1.75f;	// WASP_PHYSICS_RADIUS
 	m_cosmeticRadius = 2.25f;	// WASP_COSMETIC_RADIUS;
+	m_position = startPos;
 	InitializeLocalVerts();
 }
 
@@ -18,6 +21,19 @@ Wasp::~Wasp()
 
 void Wasp::Update(float deltaSeconds)
 {
+
+	if (m_game->m_playerShip && !m_game->m_playerShip->m_isDead)
+	{
+		Vec2 orientationlock = m_game->m_playerShip->m_position - m_position;
+		m_orientationDegrees = Atan2Degrees(orientationlock.y, orientationlock.x);
+		m_velocity = orientationlock * WASP_ACCELERATION * deltaSeconds;
+	}
+	else
+	{
+		Vec2 forwardNormal = GetForwardNormal();
+		m_velocity = forwardNormal * WASP_ACCELERATION * deltaSeconds;
+	}
+	
 	m_position += m_velocity * deltaSeconds;
 }
 

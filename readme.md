@@ -2,10 +2,21 @@ Kenny Lee - Starship Readme
 
 
 ToDo: 
-Remove key states from App class
-g_engine->m_input->HandleKeyPressed( keyCode ) on receiving a WM_KEYDOWN message
 
+Saturday
+AM
+Wasp constantly accelerates towards player
+Draw Ring for Wasp
+Detect Wasp/Beetle + PlayerShip Collision
 
+PM
+Verify Functionality of Lives
+Draw Playerships and Green Triangle for Attraction Screen
+
+Sunday
+AM 
+Draw Playerships and Green Triangle for Attraction Screen (if not finished)
+Redo spawning of entities on each wave (make sure they spawn offscreen instead of randomly on the screen)
 
 
 Controls - Player Ship
