@@ -21,7 +21,7 @@ public:
 
 	Bullet* SpawnBullet(Vec2 const& pos, float forwardDegrees);
 	Asteroid* SpawnRandomAsteroid();
-
+	Beetle*  SpawnNewBeetle();
 	Asteroid* RemoveAsteroidOffScreen();
 	Bullet* RemoveBulletOffScreen();
 	
@@ -46,8 +46,9 @@ public:
 	Wasp* m_wasp = nullptr;
 
 	// TODO: Change to arrays later
-	/*Beetle* m_beetles[MAX_BEETLES] = {};
-	Wasp* m_wasps[MAX_ENEMIES] = {};*/
+	Beetle* m_beetles[MAX_BEETLES] = {};
+
+	//Wasp* m_wasps[MAX_ENEMIES] = {};*/
 
 	bool m_isAttractMode = true;
 	int m_waveNumber = -1;
@@ -57,10 +58,11 @@ public:
 protected:
 	void CheckAsteroidShipCollision();
 	void AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship);
-
 	void CheckAsteroidBulletCollision();
 	void AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid);
 	
+	
+
 	void UpdateEntities(float deltaSeconds);
 	void RenderEntities() const;
 	void UpdateAttractMode(float deltaSeconds);

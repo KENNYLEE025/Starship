@@ -79,7 +79,6 @@ void Game::DeleteEntities()
 	}
 }
 
-// TODO: Implement Attract Mode and move this code to StartGame()
 void Game::StartGame()
 {
 	m_waveNumber = -1;
@@ -89,7 +88,6 @@ void Game::StartGame()
 	m_playerShip = new PlayerShip(this, worldCenter);
 
 	m_tempPauseInput = true;
-	//m_beetle = new Beetle(this, Vec2(10.f, 10.f));
 	//m_wasp = new Wasp(this, Vec2(20.f, 20.f));
 }
 
@@ -241,8 +239,7 @@ void Game::CheckAsteroidBulletCollision()
 			}
 		}
 	}
-}
-
+} 
 void Game::AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid)
 {
 	if (bullet.m_physicsRadius + asteroid.m_physicsRadius >= (bullet.m_position - asteroid.m_position).GetLength())
@@ -254,6 +251,30 @@ void Game::AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid)
 			asteroid.Die();
 		}
 	}
+}
+
+Beetle* Game::SpawnNewBeetle()
+{
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+	{
+		Beetle* beetle = m_beetles[beetleIndex];
+		if (!beetle)
+		{
+			float x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
+			float y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
+			Vec2 pos(x, y);
+			beetle = new Beetle(this, pos);
+			Vec2 toPlayer = m_playerShip->m_position - beetle->m_position;
+			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
+
+			beetle->m_velocity.x = BEETLE_SPEED * CosDegrees(m_orientationDegrees);
+			beetle->m_velocity.y = BEETLE_SPEED * SinDegrees(m_orientationDegrees);
+
+			return beetle;
+		}
+	}
+	ERROR_RECOVERABLE("Cannot spawn a new beetle; all slots are full!");
+	return nullptr;
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -292,7 +313,7 @@ void Game::UpdateEntities(float deltaSeconds)
 	m_playerShip->Update(deltaSeconds);
 
 	// Will have multiple of these in an array later
-	//m_beetle->Update(deltaSeconds);
+	
 	//m_wasp->Update(deltaSeconds);
 
 	for (int i = 0; i < MAX_ASTEROIDS; i++)
@@ -315,6 +336,19 @@ void Game::UpdateEntities(float deltaSeconds)
 			if (m_bullets[i] && m_bullets[i]->m_isDead)
 			{
 				m_bullets[i] = RemoveBulletOffScreen();
+			}
+		}
+	}
+
+	for (int i = 0; i < MAX_BEETLES; i++)
+	{
+		if (m_beetles[i] != nullptr)
+		{
+			m_beetles[i]->Update(deltaSeconds);
+			if (m_beetles[i] && m_beetles[i]->m_isDead)
+			{
+				delete m_beetles[i];
+				m_beetles[i] = nullptr;
 			}
 		}
 	}
@@ -358,7 +392,7 @@ void Game::UpdateInputFromKeyboard()
 	
 }
 
-void Game::UpdateAttractMode(float deltaSeconds)
+void Game::UpdateAttractMode(float [[maybe_unused]] deltaSeconds)
 {
 	if (g_engine->m_input->wasKeyJustPressed(' ') && m_isAttractMode == true)
 	{
@@ -467,9 +501,18 @@ void Game::RenderEntities() const
 		}
 	}
 
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+	{
+		Beetle const* beetle = m_beetles[beetleIndex];
+		if (beetle)
+		{
+			beetle->Render();
+		}
+	}
+
+
 	// Draw player ship
 	m_playerShip->Render();
-	//m_beetle->Render();
 	//m_wasp->Render();
 }
 
@@ -514,7 +557,7 @@ void Game::StartNextWave()
 
 	int numAsteroidsPerWave [NUM_WAVES] = { 3, 5, 7, 6, 10 };
 	// int numWaspsPerWave [NUM_WAVES] = { 0, 1, 2, 4, 5 };
-	// int numBeetlesPerWave [NUM_WAVES] = { 2, 3, 4, 6, 8};
+	int numBeetlesPerWave [NUM_WAVES] = { 2, 3, 4, 6, 8};
 
 	int numAsteroidsToSpawn = numAsteroidsPerWave[m_waveNumber];
 	for (int i = 0; i < numAsteroidsToSpawn; i++)
@@ -522,14 +565,12 @@ void Game::StartNextWave()
 		m_asteroids[i] = SpawnRandomAsteroid();
 	}
 
-	// Beetle
-	/*
+	
 	for (int i = 0; i < numBeetlesPerWave[m_waveNumber]; i++)
 	{
-		// Spawn beetle
-		SpawnNewBeetle();
+		m_beetles[i] = SpawnNewBeetle();
 	}
-	*/
+	
 
 	// Wasp
 	/*
@@ -564,14 +605,14 @@ int Game::GetNumLivingEntities() const
 	}*/
 
 	// TODO: Beetle index
-	/*for (int beetleIndex = 0; beetleIndex < MAX_BEELTE; beetleIndex++)
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
 	{
-		Beetle* beetle = m_asteroids[beetleIndex];
+		Beetle* beetle = m_beetles[beetleIndex];
 		if (isAlive(beetle))
 		{
 			++numLivingEntities;
 		}
-	}*/
+	}
 	return numLivingEntities;
 }
 

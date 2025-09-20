@@ -39,8 +39,4 @@ protected:
 
 	int		m_lives				= 4;
 
-private:
-	void InitializeLocalVerts();
-	
-
 };

@@ -35,13 +35,13 @@ void Wasp::Render() const
 
 void Wasp::InitializeLocalVerts()
 {
-	m_localVerts[0].m_position = Vec3(2.f, 0.f, 0.f);
-	m_localVerts[1].m_position = Vec3(0.f, 2.f, 0.f);
-	m_localVerts[2].m_position = Vec3(-2.f, 0.f, 0.f);
+	m_localVerts[0].m_position = Vec3(0.f, -2.f, 0.f);
+	m_localVerts[1].m_position = Vec3(2.f, 0.f, 0.f);
+	m_localVerts[2].m_position = Vec3(0.f, 2.f, 0.f);
 
-	m_localVerts[3].m_position = Vec3(-1.f, 0.f, 0.f);
-	m_localVerts[4].m_position = Vec3(0.f, -2.f, 0.f);
-	m_localVerts[5].m_position = Vec3(1.f, 0.f, 0.f);
+	m_localVerts[3].m_position = Vec3(0.f, 1.f, 0.f);
+	m_localVerts[4].m_position = Vec3(-2.f, 0.f, 0.f);
+	m_localVerts[5].m_position = Vec3(0.f, -1.f, 0.f);
 	
 	for (int vertIndex = 0; vertIndex < NUM_WASP_VERTS; vertIndex++)
 	{
