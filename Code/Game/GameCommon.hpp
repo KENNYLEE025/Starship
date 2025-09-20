@@ -30,11 +30,12 @@ constexpr int MAX_BEETLES = 12;
 constexpr int MAX_WASPS = 12;
 
 constexpr float BEETLE_COSMETIC_RADIUS = 2.25f;
-constexpr float BEETLE_PHYSICS_RADIUS = 0.89f;
+constexpr float BEETLE_PHYSICS_RADIUS = 1.75f;
 constexpr float BEETLE_SPEED = 10.f;
 
 constexpr float WASP_COSMETIC_RADIUS = 2.25f;
-constexpr float WASP_PHYSICS_RADIUS = 0.89f;
+constexpr float WASP_PHYSICS_RADIUS = 1.75f;
+constexpr float BEETLE_ACCELERATION = 40.f;
 
 void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color);
 void DebugDrawLine(Vec2 const& start, Vec2 const& end, float thickness, Rgba8 const& color);

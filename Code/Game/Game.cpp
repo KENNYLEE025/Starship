@@ -54,30 +54,7 @@ Game::~Game()
 	m_playerShip = nullptr;
 }
 
-void Game::DeleteEntities()
-{
-	if (m_playerShip)
-	{
-		delete m_playerShip;
-		m_playerShip = nullptr;
-	}
-	for (int i = 0; i < MAX_ASTEROIDS; i++)
-	{
-		if (m_asteroids[i])
-		{
-			delete m_asteroids[i];
-			m_asteroids[i] = nullptr;
-		}
-	}
-	for (int i = 0; i < MAX_BULLETS; i++)
-	{
-		if (m_bullets[i])
-		{
-			delete m_bullets[i];
-			m_bullets[i] = nullptr;
-		}
-	}
-}
+
 
 void Game::StartGame()
 {
@@ -90,6 +67,10 @@ void Game::StartGame()
 	m_tempPauseInput = true;
 	//m_wasp = new Wasp(this, Vec2(20.f, 20.f));
 }
+
+//---------------------------------------------------------------------------------------------------------
+// Spawning of entities
+//---------------------------------------------------------------------------------------------------------
 
 Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
 {
@@ -108,6 +89,30 @@ Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
 		}
 	}
 	ERROR_RECOVERABLE("Cannot spawn a new bullet; all slots are full!");
+	return nullptr;
+}
+
+Beetle* Game::SpawnNewBeetle()
+{
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+	{
+		Beetle* beetle = m_beetles[beetleIndex];
+		if (!beetle)
+		{
+			float x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
+			float y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
+			Vec2 pos(x, y);
+			beetle = new Beetle(this, pos);
+			Vec2 toPlayer = m_playerShip->m_position - beetle->m_position;
+			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
+
+			beetle->m_velocity.x = BEETLE_SPEED * CosDegrees(m_orientationDegrees);
+			beetle->m_velocity.y = BEETLE_SPEED * SinDegrees(m_orientationDegrees);
+
+			return beetle;
+		}
+	}
+	ERROR_RECOVERABLE("Cannot spawn a new beetle; all slots are full!");
 	return nullptr;
 }
 
@@ -154,9 +159,13 @@ int Game::findEmptyBulletSlot()
 	return -1;
 }
 
+
+//---------------------------------------------------------------------------------------------------------
+// Removal of offscreen or dead entities
+//---------------------------------------------------------------------------------------------------------
 Asteroid* Game::RemoveAsteroidOffScreen()
 {
-	
+
 	for (int i = 0; i < MAX_ASTEROIDS; i++)
 	{
 		if (!m_asteroids[i])
@@ -200,6 +209,36 @@ Bullet* Game::RemoveBulletOffScreen()
 	return nullptr;
 }
 
+//---------------------------------------------------------------------------------------------------------
+// Collision handling
+//---------------------------------------------------------------------------------------------------------
+void Game::CheckBulletBeetleCollision()
+{
+	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+	{
+		Bullet* bullet = m_bullets[bulletIndex];
+		if (bullet)
+		{
+			for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+			{
+				Beetle* beetle = m_beetles[beetleIndex];
+				if (beetle && DoDiscsOverlap(bullet->m_position, BULLET_PHYSICS_RADIUS, beetle->m_position, BEETLE_PHYSICS_RADIUS))
+				{
+					BulletBeetleCollision(*bullet, *beetle);
+				}
+			}
+		}
+		
+	}
+	
+}
+
+void Game::BulletBeetleCollision(Bullet& bullet, Beetle& beetle)
+{
+	bullet.Die();
+	beetle.TakeDamage(bullet.m_damage);
+}
+
 void Game::CheckAsteroidShipCollision()
 {
 	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
@@ -240,6 +279,7 @@ void Game::CheckAsteroidBulletCollision()
 		}
 	}
 } 
+
 void Game::AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid)
 {
 	if (bullet.m_physicsRadius + asteroid.m_physicsRadius >= (bullet.m_position - asteroid.m_position).GetLength())
@@ -253,28 +293,29 @@ void Game::AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid)
 	}
 }
 
-Beetle* Game::SpawnNewBeetle()
+void Game::DeleteEntities()
 {
-	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+	if (m_playerShip)
 	{
-		Beetle* beetle = m_beetles[beetleIndex];
-		if (!beetle)
+		delete m_playerShip;
+		m_playerShip = nullptr;
+	}
+	for (int i = 0; i < MAX_ASTEROIDS; i++)
+	{
+		if (m_asteroids[i])
 		{
-			float x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
-			float y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
-			Vec2 pos(x, y);
-			beetle = new Beetle(this, pos);
-			Vec2 toPlayer = m_playerShip->m_position - beetle->m_position;
-			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
-
-			beetle->m_velocity.x = BEETLE_SPEED * CosDegrees(m_orientationDegrees);
-			beetle->m_velocity.y = BEETLE_SPEED * SinDegrees(m_orientationDegrees);
-
-			return beetle;
+			delete m_asteroids[i];
+			m_asteroids[i] = nullptr;
 		}
 	}
-	ERROR_RECOVERABLE("Cannot spawn a new beetle; all slots are full!");
-	return nullptr;
+	for (int i = 0; i < MAX_BULLETS; i++)
+	{
+		if (m_bullets[i])
+		{
+			delete m_bullets[i];
+			m_bullets[i] = nullptr;
+		}
+	}
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -305,6 +346,7 @@ void Game::Update(float deltaSeconds)
 	CheckAsteroidShipCollision();
 	CheckAsteroidBulletCollision();
 
+	CheckBulletBeetleCollision();
 	m_tempPauseInput = false;
 }
 
@@ -419,20 +461,45 @@ void Game::Render() const
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
 	{
-		// Render player ship to asteroid line(s)
+		// Render player ship to entity line(s)
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
 			Asteroid const* asteroid = m_asteroids[asteroidIndex];
-			Bullet const* bullet = m_bullets[asteroidIndex];
 			if (asteroid)
 			{
 				DebugDrawLine(m_playerShip->m_position, asteroid->m_position, 0.1f, Rgba8(50, 50, 50, 255));
 			}
+		}
+
+		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+		{
+			Bullet const* bullet = m_bullets[bulletIndex];
 			if (bullet)
 			{
 				DebugDrawLine(m_playerShip->m_position, bullet->m_position, 0.1f, Rgba8(50, 50, 50, 255));
 			}
 		}
+
+		for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+		{
+			Beetle const* beetle = m_beetles[beetleIndex];
+			if (beetle)
+			{
+				DebugDrawLine(m_playerShip->m_position, beetle->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+			}
+		}
+		
+		/*
+		for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+		{
+			Wasp const* wasp = m_wasps[waspIndex];
+			if (wasp)
+			{
+				DebugDrawLine(m_playerShip->m_position, wasp->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+			}
+		}
+		*/
+
 
 		m_playerShip->DebugRender();
 
@@ -456,6 +523,15 @@ void Game::Render() const
 			}
 		}
 
+		for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+		{
+			Beetle const* beetle = m_beetles[beetleIndex];
+			if (beetle)
+			{
+				beetle->DebugRender();
+			}
+		}
+
 		// Draw velocity lines for each entity on screen
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
@@ -472,6 +548,15 @@ void Game::Render() const
 			if (bullet)
 			{
 				DebugDrawLine(bullet->m_position, bullet->m_position + bullet->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+			}
+		}
+
+		for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+		{
+			Beetle const* beetle = m_beetles[beetleIndex];
+			if (beetle)
+			{
+				DebugDrawLine(beetle->m_position, beetle->m_position + beetle->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
 
@@ -518,7 +603,6 @@ void Game::RenderEntities() const
 
 void Game::RenderAttractMode() const
 {
-	//TODO FIX
 	Camera attractCamera;
 	attractCamera.SetOrthoView(Vec2(0.f, 0.f), Vec2(20.f, 10.f));
 
@@ -534,6 +618,9 @@ void Game::RenderAttractMode() const
 
 }
 
+//---------------------------------------------------------------------------------------------------------
+// Wave handling and insta kill keybind: K
+//---------------------------------------------------------------------------------------------------------
 bool Game::isReadyToStartNextWave() const
 {
 	int numLivingEnemies = GetNumLivingEntities();
@@ -556,8 +643,8 @@ void Game::StartNextWave()
 	}
 
 	int numAsteroidsPerWave [NUM_WAVES] = { 3, 5, 7, 6, 10 };
+	int numBeetlesPerWave[NUM_WAVES] = { 2, 3, 4, 6, 8 };
 	// int numWaspsPerWave [NUM_WAVES] = { 0, 1, 2, 4, 5 };
-	int numBeetlesPerWave [NUM_WAVES] = { 2, 3, 4, 6, 8};
 
 	int numAsteroidsToSpawn = numAsteroidsPerWave[m_waveNumber];
 	for (int i = 0; i < numAsteroidsToSpawn; i++)
@@ -604,7 +691,6 @@ int Game::GetNumLivingEntities() const
 		}
 	}*/
 
-	// TODO: Beetle index
 	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
 	{
 		Beetle* beetle = m_beetles[beetleIndex];
@@ -635,14 +721,15 @@ void Game::KillAllEnemies()
 			wasp->Die();
 		}
 	}
-	for (int beetleIndex = 0; beetleIndex < MAX_BEELTE; beetleIndex++)
+	*/
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
 	{
 		Beetle* beetle = m_beetles[beetleIndex];
 		if (isAlive(beetle))
 		{
 			beetle->Die();
 		}
-	}*/
+	}
 }
 
 void Game::UpdateWaves()

@@ -32,7 +32,7 @@ void Asteroid::WrapPositionWithinScreen(Vec2& position)
 	}
 	else if (position.x - ASTEROID_COSMETIC_RADIUS > WORLD_SIZE_X)
 	{
-		position.x = (-1 * ASTEROID_COSMETIC_RADIUS * 2);
+		position.x -= WORLD_SIZE_X + (ASTEROID_COSMETIC_RADIUS * 2);
 	}
 	if (position.y + ASTEROID_COSMETIC_RADIUS < 0.f)
 	{
@@ -40,7 +40,7 @@ void Asteroid::WrapPositionWithinScreen(Vec2& position)
 	}
 	else if (position.y - ASTEROID_COSMETIC_RADIUS > WORLD_SIZE_Y)
 	{
-		position.y = (-1 * ASTEROID_COSMETIC_RADIUS * 2);
+		position.y -= WORLD_SIZE_Y + (ASTEROID_COSMETIC_RADIUS * 2);
 	}
 }
 

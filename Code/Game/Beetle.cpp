@@ -48,6 +48,15 @@ void Beetle::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_BEETLE_VERTS, tempWorldVerts);
 }
 
+void Beetle::TakeDamage(int m_damage)
+{
+	m_health -= m_damage;
+	if (m_health == 0)
+	{
+		Die();
+	}
+}
+
 void Beetle::InitializeLocalVerts()
 {
 	m_localVerts[0].m_position = Vec3(2.f, 2.f, 0.f);

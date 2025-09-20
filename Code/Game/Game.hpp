@@ -60,7 +60,8 @@ protected:
 	void AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship);
 	void CheckAsteroidBulletCollision();
 	void AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid);
-	
+	void CheckBulletBeetleCollision();
+	void BulletBeetleCollision(Bullet& bullet, Beetle& beetle);
 	
 
 	void UpdateEntities(float deltaSeconds);
