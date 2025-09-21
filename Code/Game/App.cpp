@@ -80,10 +80,7 @@ void App::Render() const
 
 void App::UpdateInputFromKeyboard()
 {
-	if (g_engine->m_input->wasKeyJustPressed('Q'))
-	{
-		m_isQuitting = true;
-	}
+	
 		
 	m_isSlowMo = g_engine->m_input->isKeyDown('T');
 

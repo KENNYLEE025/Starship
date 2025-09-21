@@ -75,7 +75,7 @@ void Game::StartGame()
 	
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this, worldCenter);
-
+	m_livesIcons = m_playerShip->m_lives - 1;
 	m_tempPauseInput = true;
 }
 
@@ -380,7 +380,8 @@ void Game::Update(float deltaSeconds)
 		return;
 	}
 
-	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
+	//TODO Add XBox controller support
+	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC) || m_playerShip->m_lives == 0)
 	{
 		m_isAttractMode = true;
 	}
@@ -471,17 +472,16 @@ void Game::UpdateInputFromKeyboard()
 			ERROR_RECOVERABLE("Cannot spawn a new asteroid; all slots are full!");
 		}
 	}
-	if (g_engine->m_input->wasKeyJustPressed('N'))
+	if (g_engine->m_input->wasKeyJustPressed('N') && !m_isAttractMode)
 	{
-		if (m_playerShip -> m_isDead)
+		if (m_playerShip->m_isDead)
 		{
 			Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 			m_playerShip->m_isDead = false;
 			m_playerShip->m_position = worldCenter;
 			m_playerShip->m_velocity = Vec2(0.f, 0.f);
 			m_playerShip->m_orientationDegrees = 0.f;
-			
-			//m_playerShip->m_lives--;
+			m_livesIcons--;
 		}
 	}
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_F1))
@@ -497,11 +497,18 @@ void Game::UpdateInputFromKeyboard()
 
 void Game::UpdateAttractMode(float deltaSeconds)
 {
-	if (g_engine->m_input->wasKeyJustPressed(' ') && m_isAttractMode == true)
+	if ((g_engine->m_input->wasKeyJustPressed(' ') || g_engine->m_input->wasKeyJustPressed('N')) && m_isAttractMode == true)
 	{
+		m_tempPauseInput = true;
 		StartGame();
 		m_isAttractMode = false;
+		
 	}
+	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
+	{
+		g_app->m_isQuitting = true;
+	}
+
 	deltaSeconds = deltaSeconds;
 }
 
@@ -519,6 +526,7 @@ void Game::Render() const
 	}
 
 	RenderEntities();
+	RenderUI();
 
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
@@ -688,6 +696,37 @@ void Game::RenderEntities() const
 	m_playerShip->Render();
 }
 
+void Game::RenderUI() const
+{
+	Vertex PlayerLifeOne[NUM_SHIP_VERTS];
+	Vertex PlayerLifeTwo[NUM_SHIP_VERTS];
+	Vertex PlayerLifeThree[NUM_SHIP_VERTS];
+
+	PlayerShip::InitializeLocalPlayerVerts(PlayerLifeOne);
+	PlayerShip::InitializeLocalPlayerVerts(PlayerLifeTwo);
+	PlayerShip::InitializeLocalPlayerVerts(PlayerLifeThree);
+
+	// Transform vertex array to top left corner of the screen
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, PlayerLifeOne, 0.9f, 90.f, Vec2(3.f, 98.f));
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, PlayerLifeTwo, 0.9f, 90.f, Vec2(7.f, 98.f));
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, PlayerLifeThree, 0.9f, 90.f, Vec2(11.f, 98.f));
+
+	if (m_livesIcons >= 1)
+	{
+		g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, PlayerLifeOne);
+	}
+	if (m_livesIcons >= 2)
+	{
+		g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, PlayerLifeTwo);
+	}
+	if (m_livesIcons >= 3)
+	{
+		g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, PlayerLifeThree);
+	}
+}
+
+
+
 void Game::RenderAttractMode() const
 {
 	Camera attractCamera;
@@ -697,10 +736,16 @@ void Game::RenderAttractMode() const
 	DebugDrawLine(Vec2(1.f, 1.f), Vec2(19.f, 9.f), 1.f, Rgba8(255, 0, 0, 255));
 
 	Vertex fakePlayerShipVerts[NUM_SHIP_VERTS];
-	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVerts);
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 0.5f, 30.f, Vec2(10.f, 5.f));
-	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
+	Vertex fakePlayerShipVertsTwo[NUM_SHIP_VERTS];
+	//Vertex pulsingPlayButton[3];
 
+	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVerts);
+	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVertsTwo);
+
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 0.75f, 0.f, Vec2(5.f, 5.f));
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVertsTwo, 0.75f, 180.f, Vec2(15.f, 5.f));
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVertsTwo);
 	g_engine->m_renderer->EndCamera(attractCamera);
 
 }
@@ -729,16 +774,15 @@ void Game::StartNextWave()
 		return;
 	}
 
-	int numAsteroidsPerWave [NUM_WAVES] = { 3, 5, 7, 6, 10 };
-	int numBeetlesPerWave[NUM_WAVES] = { 2, 3, 4, 6, 8 };
-	int numWaspsPerWave [NUM_WAVES] = { 1, 1, 2, 4, 5 };
+	int numAsteroidsPerWave [NUM_WAVES]		= { 3, 5, 7, 6, 10 };
+	int numBeetlesPerWave[NUM_WAVES]		= { 2, 3, 4, 6, 8 };
+	int numWaspsPerWave [NUM_WAVES]			= { 0, 1, 2, 4, 5 };
 
 	int numAsteroidsToSpawn = numAsteroidsPerWave[m_waveNumber];
 	for (int i = 0; i < numAsteroidsToSpawn; i++)
 	{
 		m_asteroids[i] = SpawnRandomAsteroid();
 	}
-
 	
 	for (int i = 0; i < numBeetlesPerWave[m_waveNumber]; i++)
 	{
@@ -795,7 +839,7 @@ void Game::KillAllEnemies()
 			asteroid->Die();
 		}
 	}
-	/*
+	
 	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
 	{
 		Wasp* wasp = m_wasps[waspIndex];
@@ -804,7 +848,7 @@ void Game::KillAllEnemies()
 			wasp->Die();
 		}
 	}
-	*/
+	
 	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
 	{
 		Beetle* beetle = m_beetles[beetleIndex];

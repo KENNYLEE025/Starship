@@ -8,14 +8,15 @@ constexpr int NUM_SHIP_VERTS = NUM_SHIP_TRIS * 3;
 
 class PlayerShip : public Entity
 {
-
+public:
+	int		m_lives = 4;
 public:
 	PlayerShip(Game* owner, Vec2 const& startPos);
 	~PlayerShip();
 
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
-	virtual void Die() override { m_isDead = true; };
+	virtual void Die() override { m_isDead = true; m_lives--; };
 	
 	void UpdateFromKeyboard();
 
@@ -37,6 +38,6 @@ protected:
 	bool	m_isTurningRight	= false;
 	bool	m_isThrusting		= false;
 
-	int		m_lives				= 4;
+	
 
 };

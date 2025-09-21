@@ -4,9 +4,6 @@ Kenny Lee - Starship Readme
 ToDo: 
 
 Saturday
-AM
-Wasp constantly accelerates towards player
-
 
 PM
 Verify Functionality of Lives

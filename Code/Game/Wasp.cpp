@@ -33,16 +33,30 @@ void Wasp::Update(float deltaSeconds)
 
 	if (m_game->m_playerShip && !m_game->m_playerShip->m_isDead)
 	{
-		Vec2 orientationlock = m_game->m_playerShip->m_position - m_position;
-		m_orientationDegrees = Atan2Degrees(orientationlock.y, orientationlock.x);
-		m_velocity = orientationlock * WASP_ACCELERATION * deltaSeconds;
+		Vec2 toPlayer = m_game->m_playerShip->m_position - m_position;
+		Vec2 direction = toPlayer.GetNormalized();
+		m_orientationDegrees = Atan2Degrees(direction.y, direction.x);
+
+		// Accelerate toward the player
+		m_velocity += direction * WASP_ACCELERATION * deltaSeconds;
+
+		// Cap velocity at 100 units
+		if (m_velocity.GetLength() > WASP_MAX_SPEED)
+		{
+			m_velocity.SetLength(WASP_MAX_SPEED);
+		}
 	}
 	else
 	{
 		Vec2 forwardNormal = GetForwardNormal();
-		m_velocity = forwardNormal * WASP_ACCELERATION * deltaSeconds;
+		m_velocity += forwardNormal * WASP_ACCELERATION * deltaSeconds;
+
+		if (m_velocity.GetLength() > WASP_MAX_SPEED)
+		{
+			m_velocity.SetLength(WASP_MAX_SPEED);
+		}
 	}
-	
+
 	m_position += m_velocity * deltaSeconds;
 }
 

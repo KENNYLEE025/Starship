@@ -46,6 +46,7 @@ public:
 
 	bool m_isAttractMode = true;
 	int m_waveNumber = -1;
+	int m_livesIcons = 1;
 
 	bool m_tempPauseInput = false;
 
@@ -66,6 +67,8 @@ protected:
 
 	void UpdateEntities(float deltaSeconds);
 	void RenderEntities() const;
+	void RenderUI() const;
+
 	void UpdateAttractMode(float deltaSeconds);
 	void RenderAttractMode() const;
 	
