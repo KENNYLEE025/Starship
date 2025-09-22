@@ -82,6 +82,11 @@ protected:
 	void StartNextWave();
 	int GetNumLivingEntities() const;
 
+	float getAsteroidCosmeticRadius() const;
+	float getWaspCosmeticRadius() const;
+	float getBeetleCosmeticRadius() const;
+
+
 private:
 	void KillAllEnemies();
 };

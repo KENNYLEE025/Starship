@@ -72,7 +72,9 @@
     <ClInclude Include="Wasp.hpp">
       <Filter>Gameplay</Filter>
     </ClInclude>
-    <ClInclude Include="PulsingIcon.hpp" />
+    <ClInclude Include="PulsingIcon.hpp">
+      <Filter>Gameplay</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\readme.md" />

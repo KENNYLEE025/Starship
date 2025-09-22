@@ -201,7 +201,7 @@ int WINAPI WinMain( HINSTANCE applicationInstanceHandle, HINSTANCE, LPSTR comman
 	{
 		RunMessagePump();
 		g_app->RunFrame();
-		Sleep(16);
+		Sleep(10);
 		SwapBuffers(g_displayDeviceContext);
 	}
 

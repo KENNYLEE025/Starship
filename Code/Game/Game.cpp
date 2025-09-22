@@ -76,8 +76,24 @@ void Game::StartGame()
 	
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this, worldCenter);
+	m_playerShip->m_lives = 4;
 	m_livesIcons = m_playerShip->m_lives - 1;
 	m_tempPauseInput = true;
+}
+
+float Game::getAsteroidCosmeticRadius() const
+{
+	return ASTEROID_COSMETIC_RADIUS;
+}
+
+float Game::getWaspCosmeticRadius() const
+{
+	return WASP_COSMETIC_RADIUS;
+}
+
+float Game::getBeetleCosmeticRadius() const
+{
+	return BEETLE_COSMETIC_RADIUS;
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -190,6 +206,7 @@ int Game::findEmptyBulletSlot()
 
 Vec2 Game::RandomSpawnOffScreen()
 {
+	
 	int direction = g_rng->RollRandomIntInRange(0, 3);
 	float x, y;
 
@@ -215,6 +232,7 @@ Vec2 Game::RandomSpawnOffScreen()
 		y = 0.f;
 		return Vec2(x, y);
 	}
+	return Vec2(0.f, 0.f);
 }
 
 // --------------------------------------------------------------------------------------------------------
@@ -553,7 +571,7 @@ void Game::UpdateInputFromKeyboard()
 	}
 	if (g_engine->m_input->wasKeyJustPressed('N') && !m_isAttractMode)
 	{
-		if (m_playerShip->m_isDead && m_pulsingIcon)
+		if (m_playerShip->m_isDead)
 		{
 			delete m_pulsingIcon;
 			m_pulsingIcon = nullptr;
@@ -912,6 +930,8 @@ int Game::GetNumLivingEntities() const
 	}
 	return numLivingEntities;
 }
+
+
 
 void Game::KillAllEnemies()
 {
