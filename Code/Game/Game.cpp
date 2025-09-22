@@ -14,6 +14,7 @@
 #include "Game/Wasp.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Core/VertexUtils.hpp"
+#include "Game/PulsingIcon.hpp"
 
 Game::Game()
 {
@@ -71,7 +72,7 @@ Game::~Game()
 void Game::StartGame()
 {
 	m_waveNumber = -1;
-	DeleteEntities();
+	KillAllEnemies();
 	
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this, worldCenter);
@@ -82,7 +83,6 @@ void Game::StartGame()
 //---------------------------------------------------------------------------------------------------------
 // Spawning of entities
 //---------------------------------------------------------------------------------------------------------
-
 Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
 {
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
@@ -141,8 +141,8 @@ Wasp* Game::SpawnNewWasp()
 			Vec2 toPlayer = m_playerShip->m_position - wasp->m_position;
 			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
 			//TODO
-			wasp->m_velocity.x = 1 * CosDegrees(m_orientationDegrees);
-			wasp->m_velocity.y = 1 * SinDegrees(m_orientationDegrees);
+			wasp->m_velocity.x = CosDegrees(m_orientationDegrees);
+			wasp->m_velocity.y = SinDegrees(m_orientationDegrees);
 
 			return wasp;
 		}
@@ -194,9 +194,70 @@ int Game::findEmptyBulletSlot()
 	return -1;
 }
 
+// --------------------------------------------------------------------------------------------------------
+// Debris Spawning After Entity Death
+// --------------------------------------------------------------------------------------------------------
+
+void Game::SpawnDebrisAtDeathPosition()
+{
+	//TODO
+	/*
+	a.	(1) Spawns whenever game code needs it to (e.g. 1-3 on bullet impact, 3-12 on entity death, 5-30 on player death, etc.)
+	b.	(1) Dies after 2 seconds, or if it goes entirely offscreen
+	c.	(1) Is drawn 50% translucent (alpha = 127) initially, then fades out over time until alpha = 0.0f at two seconds
+	d.	(1) Color of the Debris piece matches of the object being destroyed (i.e. if PlayerShip is blue, player ship debris fragments should also be blue).
+	e.	(1) Has no other gameplay significance; doesn’t collide with anything (cosmetic only).
+	*/
+
+	/*
+	Pseudocode:
+	Get number of debris pieces to spawn (random between min and max)
+	for (number of debris pieces to spawn)
+	{
+		Find empty debris slot
+		if (found empty debris slot)
+		{
+			Spawn debris piece at entity death position
+			Set debris piece velocity to entity velocity +- random 2D velocity
+			Set debris piece color to entity color
+			Set debris piece lifetime to 2 seconds
+			Set debris piece initial alpha to 127
+			Set debris piece final alpha to 0
+			from (0 to 2 seconds)
+			{
+				Lerp debris piece alpha from 127 to 0 based on lifetime
+			}
+			if (debris piece lifetime >= 2 seconds)
+			{
+				Mark debris piece as dead
+			}
+
+		}
+		else
+		{
+			Log error: cannot spawn debris; all slots are full
+			break loop
+		}
+	}
+	
+	*/
+	
+}
+
 //---------------------------------------------------------------------------------------------------------
 // Collision handling
 //---------------------------------------------------------------------------------------------------------
+void Game::CollisionCheck()
+{
+	CheckBeetleShipCollision();
+	CheckWaspShipCollision();
+	CheckAsteroidShipCollision();
+
+	CheckAsteroidBulletCollision();
+	CheckBulletBeetleCollision();
+	CheckBulletWaspCollision();
+}
+
 void Game::CheckBulletBeetleCollision()
 {
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
@@ -235,7 +296,7 @@ void Game::CheckAsteroidShipCollision()
 	}
 }
 
-void Game::AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship)
+void Game::AsteroidShipCollision(Asteroid& [[maybe_unused]] asteroid, PlayerShip& ship)
 {
 	ship.Die();
 	//asteroid.Die();
@@ -254,7 +315,7 @@ void Game::CheckBeetleShipCollision()
 	}
 }
 
-void Game::BeetleShipCollision(Beetle& beetle, PlayerShip& ship)
+void Game::BeetleShipCollision(Beetle& [[maybe_unused]] beetle, PlayerShip& ship)
 {
 	ship.Die();
 }
@@ -272,7 +333,7 @@ void Game::CheckWaspShipCollision()
 	}
 }
 
-void Game::WaspShipCollision(Wasp& wasp, PlayerShip& ship)
+void Game::WaspShipCollision(Wasp& [[maybe_unused]] wasp, PlayerShip& ship)
 {
 	ship.Die();
 }
@@ -384,20 +445,15 @@ void Game::Update(float deltaSeconds)
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC) || m_playerShip->m_lives == 0)
 	{
 		m_isAttractMode = true;
+		m_pulsingIcon = new PulsingIcon();
 	}
 	
 	UpdateWaves();
 	UpdateEntities(deltaSeconds);
 	g_app->m_gameCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(200.f, 100.f));
 
-
-	CheckBeetleShipCollision();
-	CheckWaspShipCollision();
-	CheckAsteroidShipCollision();
-
-	CheckAsteroidBulletCollision();
-	CheckBulletBeetleCollision();
-	CheckBulletWaspCollision();
+	CollisionCheck();
+	
 	m_tempPauseInput = false;
 }
 
@@ -474,8 +530,11 @@ void Game::UpdateInputFromKeyboard()
 	}
 	if (g_engine->m_input->wasKeyJustPressed('N') && !m_isAttractMode)
 	{
-		if (m_playerShip->m_isDead)
+		if (m_playerShip->m_isDead && m_pulsingIcon)
 		{
+			delete m_pulsingIcon;
+			m_pulsingIcon = nullptr;
+
 			Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 			m_playerShip->m_isDead = false;
 			m_playerShip->m_position = worldCenter;
@@ -508,8 +567,9 @@ void Game::UpdateAttractMode(float deltaSeconds)
 	{
 		g_app->m_isQuitting = true;
 	}
-
+	//m_pulsingIcon->UpdatePulse();
 	deltaSeconds = deltaSeconds;
+
 }
 
 void Game::Render() const
@@ -725,27 +785,29 @@ void Game::RenderUI() const
 	}
 }
 
-
-
 void Game::RenderAttractMode() const
 {
 	Camera attractCamera;
 	attractCamera.SetOrthoView(Vec2(0.f, 0.f), Vec2(20.f, 10.f));
 
 	g_engine->m_renderer->BeginCamera(attractCamera);
-	DebugDrawLine(Vec2(1.f, 1.f), Vec2(19.f, 9.f), 1.f, Rgba8(255, 0, 0, 255));
 
 	Vertex fakePlayerShipVerts[NUM_SHIP_VERTS];
 	Vertex fakePlayerShipVertsTwo[NUM_SHIP_VERTS];
+	//TODO: Create pulsing triangle (maybe add a class for it called PulsingIcon.cpp/hpp) 
 	//Vertex pulsingPlayButton[3];
 
 	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVerts);
 	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVertsTwo);
+	//PulsingIcon::InitializeLocalPulsingIconVerts(pulsingPlayButton);
 
 	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 0.75f, 0.f, Vec2(5.f, 5.f));
 	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVertsTwo, 0.75f, 180.f, Vec2(15.f, 5.f));
+
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVertsTwo);
+	//g_engine->m_renderer->DrawVertexArray(3, m_pulsingIcon->m_localVerts);
+
 	g_engine->m_renderer->EndCamera(attractCamera);
 
 }
@@ -864,6 +926,8 @@ void Game::UpdateWaves()
 	if (isReadyToStartNextWave())
 	{
 		//TODO: Add support for final wave goes back to Attract Mode
+		// If waves completed is in range of 1-4, immediately start the next wave
+		// If wave 5 is completed, wait until all of the debris of the last enemy is gone before going back to Attract Mode
 		StartNextWave();
 	}
 }

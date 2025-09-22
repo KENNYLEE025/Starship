@@ -9,6 +9,7 @@ class Bullet;
 class Entity;
 class Beetle;
 class Wasp;
+class PulsingIcon;
 
 class Game
 {
@@ -43,6 +44,7 @@ public:
 	PlayerShip* m_playerShip = nullptr;
 	Beetle* m_beetles[MAX_BEETLES] = {};
 	Wasp* m_wasps[MAX_WASPS] = {};
+	PulsingIcon* m_pulsingIcon = nullptr;
 
 	bool m_isAttractMode = true;
 	int m_waveNumber = -1;
@@ -52,18 +54,21 @@ public:
 
 protected:
 	void CheckAsteroidShipCollision();
-	void AsteroidShipCollision(Asteroid& asteroid, PlayerShip& ship);
+	void AsteroidShipCollision(Asteroid& [[maybe_unused]] asteroid, PlayerShip& ship);
 	void CheckBeetleShipCollision();
-	void BeetleShipCollision(Beetle& beetle, PlayerShip& ship);
+	void BeetleShipCollision(Beetle& [[maybe_unused]] beetle, PlayerShip& ship);
 	void CheckWaspShipCollision();
-	void WaspShipCollision(Wasp& wasp, PlayerShip& ship);
-		
+	void WaspShipCollision(Wasp& [[maybe_unused]] wasp, PlayerShip& ship);
+	
+	void CollisionCheck();
 	void CheckAsteroidBulletCollision();
 	void AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid);
 	void CheckBulletBeetleCollision();
 	void BulletBeetleCollision(Bullet& bullet, Beetle& beetle);
 	void BulletWaspCollision(Bullet& bullet, Wasp& wasp);
 	void CheckBulletWaspCollision();
+
+	void SpawnDebrisAtDeathPosition();
 
 	void UpdateEntities(float deltaSeconds);
 	void RenderEntities() const;
