@@ -110,9 +110,7 @@ Beetle* Game::SpawnNewBeetle()
 		Beetle* beetle = m_beetles[beetleIndex];
 		if (!beetle)
 		{
-			float x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
-			float y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
-			Vec2 pos(x, y);
+			Vec2 pos = RandomSpawnOffScreen();
 			beetle = new Beetle(this, pos);
 			Vec2 toPlayer = m_playerShip->m_position - beetle->m_position;
 			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
@@ -134,9 +132,7 @@ Wasp* Game::SpawnNewWasp()
 		Wasp* wasp = m_wasps[waspIndex];
 		if (!wasp)
 		{
-			float x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
-			float y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
-			Vec2 pos(x, y);
+			Vec2 pos = RandomSpawnOffScreen();
 			wasp = new Wasp(this, pos);
 			Vec2 toPlayer = m_playerShip->m_position - wasp->m_position;
 			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
@@ -159,9 +155,7 @@ Asteroid* Game::SpawnRandomAsteroid()
 		Asteroid* asteroid = m_asteroids[asteroidIndex];
 		if (!asteroid)
 		{
-			float x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
-			float y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
-			Vec2 pos(x, y);
+			Vec2 pos = RandomSpawnOffScreen();
 			asteroid = new Asteroid(this, pos);
 			float angle = g_rng->RollRandomFloatInRange(0.f, 360.f);
 			asteroid->m_velocity.x = ASTEROID_SPEED * CosDegrees(angle);
@@ -192,6 +186,35 @@ int Game::findEmptyBulletSlot()
 			return i;
 	}
 	return -1;
+}
+
+Vec2 Game::RandomSpawnOffScreen()
+{
+	int direction = g_rng->RollRandomIntInRange(0, 3);
+	float x, y;
+
+	switch (direction)
+	{
+	case 0: // Left
+		x = 0.f;
+		y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
+		return Vec2(x, y);
+
+	case 1: // Right
+		x = WORLD_SIZE_X;
+		y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
+		return Vec2(x, y);
+
+	case 2: // Top
+		x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
+		y = WORLD_SIZE_Y;
+		return Vec2(x, y);
+
+	case 3: // Bottom
+		x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
+		y = 0.f;
+		return Vec2(x, y);
+	}
 }
 
 // --------------------------------------------------------------------------------------------------------
@@ -853,7 +876,6 @@ void Game::StartNextWave()
 	
 	for (int i = 0; i < numWaspsPerWave[m_waveNumber]; i++)
 	{
-		// Spawn wasp
 		m_wasps[i] = SpawnNewWasp();
 	}
 	

@@ -33,6 +33,7 @@ public:
 	void UpdateInputFromKeyboard();
 	void DeleteEntities();
 	void UpdateWaves();
+	Vec2 RandomSpawnOffScreen();
 
 	bool isAlive(Entity* entity) const;
 
