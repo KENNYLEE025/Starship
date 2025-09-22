@@ -35,5 +35,7 @@ public:
 	bool m_isQuitting = false;
 	bool m_isPaused = false;
 	bool m_isSlowMo = false;	
-	bool m_pauseAfterNextUpdate = false;		
+	bool m_pauseAfterNextUpdate = false;
+
+	float m_timeLastFrame = 0;
 };

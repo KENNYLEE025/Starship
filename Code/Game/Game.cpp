@@ -15,6 +15,8 @@
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 #include "Game/PulsingIcon.hpp"
+#include "Engine/Core/Rgba8.hpp"
+#include "Game/Debris.hpp"
 
 Game::Game()
 {
@@ -162,6 +164,20 @@ Wasp* Game::SpawnNewWasp()
 	ERROR_RECOVERABLE("Cannot spawn a new wasp; all slots are full!");
 	return nullptr;
 }
+
+//Debris* Game::SpawnNewDebris(Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds)
+//{
+//	// Find an empty slot in the Debris array
+//	for (int debrisIndex = 0; debrisIndex < DEBRIS_NUM_VERTS; debrisIndex++)
+//	{
+//		Debris* debris = m_debris[debrisIndex];
+//		if (debris == nullptr)
+//		{
+//			debris = new Debris(this, pos, velocity, radius, color, lifetimeSeconds);
+//			return;
+//		}
+//	}
+//}
 
 Asteroid* Game::SpawnRandomAsteroid()
 {
@@ -981,4 +997,22 @@ bool Game::isAlive(Entity* entity) const
 		return true;
 	}
 	return false;
+}
+
+
+
+
+void Game::SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds)
+{
+	for (int i = 0; i < count; i++)
+	{
+		float heading = g_rng->RollRandomFloatInRange(0.f, 360.f);
+		float speed = g_rng->RollRandomFloatInRange(10.f, 100.f);
+		Vec2 localVelocity = Vec2::MakeFromPolarDegrees(heading, speed);
+		Vec2 worldVelocity = clusterVelocity + localVelocity;
+
+		// float lifetimeSeconds = g_rng->RollRandomFloatInRange(minLifetimeeconds, maxLifetimeSeconds);
+		//SpawnNewDebrisCluter(pos, worldVelocity, radius, color, lifetimeSeconds);
+
+	}
 }

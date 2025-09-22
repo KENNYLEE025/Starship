@@ -6,6 +6,7 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Input/InputSystem.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
+#include "Game/Debris.hpp"
 
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos)
@@ -24,6 +25,7 @@ PlayerShip::~PlayerShip()
 
 void PlayerShip::Update(float deltaSeconds)
 {
+	// Entity::Update(deltaSeconds);
 	m_position += m_velocity * deltaSeconds;		
 	if (!m_game->m_tempPauseInput)
 	{
@@ -166,4 +168,13 @@ void PlayerShip::FireBullet()
 	TransformPosition2D(noseWorldPos, 1.f, m_orientationDegrees, m_position);
 
 	g_app->m_game->SpawnBullet(noseWorldPos, m_orientationDegrees);
+}
+
+void PlayerShip::Die()
+{
+	m_isDead = true;
+	m_lives--;
+	//m_game->SpawnNewDebrisCluter(15, m_position.m_velocity * 0.5f, m_physicsRadius * 0.8f, m_playerShip->m_color, 2.f);
+
+	
 }

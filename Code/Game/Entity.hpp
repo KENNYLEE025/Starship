@@ -8,7 +8,7 @@ public:
 	Entity(Game* owner, Vec2 const& startPos);
 	virtual ~Entity();
 
-	virtual void Update(float DeltaSeconds) = 0;
+	virtual void Update(float DeltaSeconds);
 	virtual void Render() const = 0;
 	virtual void Die() = 0;
 	virtual void DebugRender() const;
@@ -32,4 +32,6 @@ public:
 	int		m_health					= 1;
 	bool	m_isDead					= false;
 	bool	m_isGarbage					= false;
+
+	float	m_ageSeconds				= 0.f;
 };

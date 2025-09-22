@@ -16,7 +16,7 @@ public:
 
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
-	virtual void Die() override { m_isDead = true; m_lives--; };
+	virtual void Die() override;
 	
 	void UpdateFromKeyboard();
 

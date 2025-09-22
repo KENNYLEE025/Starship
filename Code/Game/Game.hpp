@@ -10,6 +10,7 @@ class Entity;
 class Beetle;
 class Wasp;
 class PulsingIcon;
+class Debris;
 
 class Game
 {
@@ -37,6 +38,9 @@ public:
 
 	bool isAlive(Entity* entity) const;
 
+	Debris* SpawnNewDebris(Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds);
+	void SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds);
+
 public:
 	Game* m_game = nullptr;
 	
@@ -45,6 +49,7 @@ public:
 	PlayerShip* m_playerShip = nullptr;
 	Beetle* m_beetles[MAX_BEETLES] = {};
 	Wasp* m_wasps[MAX_WASPS] = {};
+	Debris* m_debris[MAX_DEBRIS] = {};
 	PulsingIcon* m_pulsingIcon = nullptr;
 
 	bool m_isAttractMode = true;
@@ -52,6 +57,9 @@ public:
 	int m_livesIcons = 1;
 
 	bool m_tempPauseInput = false;
+
+	
+
 
 protected:
 	void CheckAsteroidShipCollision();

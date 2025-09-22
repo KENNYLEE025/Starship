@@ -1,5 +1,6 @@
 #include "Game/App.hpp"
 #include "Game/Game.hpp"
+#include "Engine/Core/Time.hpp"
 #include "Engine/Input/InputSystem.hpp"
 App* g_app = nullptr;
 RandomNumberGenerator* g_rng = new RandomNumberGenerator;
@@ -31,7 +32,9 @@ void App::SetIsQuitting()
 
 void App::RunFrame()
 {
-	float deltaSeconds = 1.f/60.f;	// 60 FPS game
+	float timeNow = (float)GetCurrentTimeSeconds();
+	float deltaSeconds = timeNow - m_timeLastFrame;
+	m_timeLastFrame = timeNow;
 
 	if (m_isPaused)
 	{

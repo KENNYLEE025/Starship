@@ -43,6 +43,9 @@
     <ClCompile Include="PulsingIcon.cpp">
       <Filter>Gameplay</Filter>
     </ClCompile>
+    <ClCompile Include="Debris.cpp">
+      <Filter>Gameplay</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="PlayerShip.hpp">
@@ -73,6 +76,9 @@
       <Filter>Gameplay</Filter>
     </ClInclude>
     <ClInclude Include="PulsingIcon.hpp">
+      <Filter>Gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="Debris.hpp">
       <Filter>Gameplay</Filter>
     </ClInclude>
   </ItemGroup>

@@ -57,3 +57,12 @@ bool Entity::isAlive() const
 {
 	return m_isDead;
 }
+
+void Entity::Update(float deltaSeconds)
+{
+	m_ageSeconds += deltaSeconds;
+
+	m_position += m_velocity * deltaSeconds;
+	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
+
+}
