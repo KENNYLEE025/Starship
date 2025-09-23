@@ -1029,7 +1029,7 @@ void Game::KillAllEnemies()
 
 void Game::UpdateWaves()
 {
-q	if (isReadyToStartNextWave())
+	if (isReadyToStartNextWave())
 	{
 		if (m_waveNumber < 5)
 		{
