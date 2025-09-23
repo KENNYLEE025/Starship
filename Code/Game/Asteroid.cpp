@@ -2,7 +2,7 @@
 #include "Game/GameCommon.hpp"
 
 Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
-	: Entity(owner, startPos)
+	: Entity(owner, startPos, m_velocity)
 {
 	m_physicsRadius = ASTEROID_PHYSICS_RADIUS;
 	m_cosmeticRadius = ASTEROID_COSMETIC_RADIUS;
@@ -108,4 +108,12 @@ void Asteroid::InitializeLocalVerts()
  		m_localVerts[vertIndex].m_color = Rgba8(100, 100, 100, 255);
  	}
 	
+}
+
+void Asteroid::Die()
+{
+    m_isDead = true; 
+    m_isGarbage = true;
+	int debrisCount = g_rng->RollRandomIntInRange(5, 30);
+	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, ASTEROID_PHYSICS_RADIUS * 0.8f, m_color, 2.f);
 }

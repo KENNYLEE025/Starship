@@ -2,6 +2,7 @@
 #include "Engine/Core/Vertex.hpp"
 #include "Game/Entity.hpp"
 #include "Game/GameCommon.hpp"
+#include "Engine/Core/Rgba8.hpp"
 
 constexpr int NUM_SHIP_TRIS = 5;
 constexpr int NUM_SHIP_VERTS = NUM_SHIP_TRIS * 3;
@@ -38,6 +39,6 @@ protected:
 	bool	m_isTurningRight	= false;
 	bool	m_isThrusting		= false;
 
-	
+	Rgba8  m_color = Rgba8(102, 153, 204, 255);
 
 };

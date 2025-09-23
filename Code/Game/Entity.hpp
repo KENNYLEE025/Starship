@@ -5,7 +5,7 @@
 class Entity
 {
 public:
-	Entity(Game* owner, Vec2 const& startPos);
+	Entity(Game* owner, Vec2 const& startPos, Vec2 const& velocity);
 	virtual ~Entity();
 
 	virtual void Update(float DeltaSeconds);

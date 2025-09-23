@@ -30,6 +30,8 @@ constexpr int MAX_BEETLES = 12;
 constexpr int MAX_WASPS = 12;
 constexpr int MAX_DEBRIS = 500;
 
+constexpr float DEBRIS_LIFETIME_SECONDS = 2.f;
+
 constexpr float BEETLE_COSMETIC_RADIUS = 2.25f;
 constexpr float BEETLE_PHYSICS_RADIUS = 1.75f;
 constexpr float BEETLE_SPEED = 10.f;

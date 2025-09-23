@@ -3,9 +3,10 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Game/GameCommon.hpp"
 
-Entity::Entity(Game* owner, Vec2 const& startPos)
+Entity::Entity(Game* owner, Vec2 const& startPos, Vec2 const& velocity)
 	: m_game(owner)
 	, m_position(startPos)
+	, m_velocity(velocity)
 {
 }
 

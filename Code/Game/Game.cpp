@@ -67,6 +67,17 @@ Game::~Game()
 		}
 	}
 
+	for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+	{
+		Debris* debris = m_debris[debrisIndex];
+		if (debris)
+		{
+			delete debris;
+			debris = nullptr;
+
+		}
+	}
+
 	delete m_playerShip;
 	m_playerShip = nullptr;
 }
@@ -75,6 +86,7 @@ void Game::StartGame()
 {
 	m_waveNumber = -1;
 	KillAllEnemies();
+	KillNonEnemies();
 	
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this, worldCenter);
@@ -96,6 +108,27 @@ float Game::getWaspCosmeticRadius() const
 float Game::getBeetleCosmeticRadius() const
 {
 	return BEETLE_COSMETIC_RADIUS;
+}
+
+void Game::KillNonEnemies()
+{
+	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+	{
+		Bullet* bullet = m_bullets[bulletIndex];
+		if (isAlive(bullet))
+		{
+			bullet->Die();
+		}
+	}
+
+	for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+	{
+		Debris* debris = m_debris[debrisIndex];
+		if (isAlive(debris))
+		{
+			debris->Die();
+		}
+	}
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -154,7 +187,6 @@ Wasp* Game::SpawnNewWasp()
 			wasp = new Wasp(this, pos);
 			Vec2 toPlayer = m_playerShip->m_position - wasp->m_position;
 			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
-			//TODO
 			wasp->m_velocity.x = CosDegrees(m_orientationDegrees);
 			wasp->m_velocity.y = SinDegrees(m_orientationDegrees);
 
@@ -165,19 +197,38 @@ Wasp* Game::SpawnNewWasp()
 	return nullptr;
 }
 
-//Debris* Game::SpawnNewDebris(Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds)
-//{
-//	// Find an empty slot in the Debris array
-//	for (int debrisIndex = 0; debrisIndex < DEBRIS_NUM_VERTS; debrisIndex++)
-//	{
-//		Debris* debris = m_debris[debrisIndex];
-//		if (debris == nullptr)
-//		{
-//			debris = new Debris(this, pos, velocity, radius, color, lifetimeSeconds);
-//			return;
-//		}
-//	}
-//}
+Debris* Game::SpawnNewDebris(Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds)
+{
+	// Find an empty slot in the Debris array
+	for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+	{
+		Debris* debris = m_debris[debrisIndex];
+		if (debris == nullptr)
+		{
+			debris = new Debris(this, pos, velocity, radius, color, lifetimeSeconds);
+			m_debris[debrisIndex] = debris;
+			return debris;
+		}
+	}
+	ERROR_RECOVERABLE("Cannot spawn a new debris; all slots are full!");
+	return nullptr;
+}
+
+void Game::SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds)
+{	
+	for (int i = 0; i < count; i++)
+	{
+
+		float heading = g_rng->RollRandomFloatInRange(0.f, 360.f);
+		float speed = g_rng->RollRandomFloatInRange(10.f, 30.f);
+		Vec2 localVelocity = Vec2::MakeFromPolarDegrees(heading, speed);
+		Vec2 worldVelocity = clusterVelocity + localVelocity;
+
+		//float lifetimeSeconds = g_rng->RollRandomFloatInRange(minLifetimeSeconds, maxLifetimeSeconds);
+		m_debris[i] = SpawnNewDebris(pos, worldVelocity, radius, color, lifetimeSeconds);
+	}
+}
+
 
 Asteroid* Game::SpawnRandomAsteroid()
 {
@@ -255,52 +306,6 @@ Vec2 Game::RandomSpawnOffScreen()
 // Debris Spawning After Entity Death
 // --------------------------------------------------------------------------------------------------------
 
-void Game::SpawnDebrisAtDeathPosition()
-{
-	//TODO
-	/*
-	a.	(1) Spawns whenever game code needs it to (e.g. 1-3 on bullet impact, 3-12 on entity death, 5-30 on player death, etc.)
-	b.	(1) Dies after 2 seconds, or if it goes entirely offscreen
-	c.	(1) Is drawn 50% translucent (alpha = 127) initially, then fades out over time until alpha = 0.0f at two seconds
-	d.	(1) Color of the Debris piece matches of the object being destroyed (i.e. if PlayerShip is blue, player ship debris fragments should also be blue).
-	e.	(1) Has no other gameplay significance; doesn’t collide with anything (cosmetic only).
-	*/
-
-	/*
-	Pseudocode:
-	Get number of debris pieces to spawn (random between min and max)
-	for (number of debris pieces to spawn)
-	{
-		Find empty debris slot
-		if (found empty debris slot)
-		{
-			Spawn debris piece at entity death position
-			Set debris piece velocity to entity velocity +- random 2D velocity
-			Set debris piece color to entity color
-			Set debris piece lifetime to 2 seconds
-			Set debris piece initial alpha to 127
-			Set debris piece final alpha to 0
-			from (0 to 2 seconds)
-			{
-				Lerp debris piece alpha from 127 to 0 based on lifetime
-			}
-			if (debris piece lifetime >= 2 seconds)
-			{
-				Mark debris piece as dead
-			}
-
-		}
-		else
-		{
-			Log error: cannot spawn debris; all slots are full
-			break loop
-		}
-	}
-	
-	*/
-	
-}
-
 //---------------------------------------------------------------------------------------------------------
 // Collision handling
 //---------------------------------------------------------------------------------------------------------
@@ -356,6 +361,7 @@ void Game::CheckAsteroidShipCollision()
 void Game::AsteroidShipCollision(Asteroid& [[maybe_unused]] asteroid, PlayerShip& ship)
 {
 	ship.Die();
+
 	//asteroid.Die();
 }
 
@@ -480,6 +486,14 @@ void Game::DeleteEntities()
 			m_bullets[i] = nullptr;
 		}
 	}
+	for (int i = 0; i < MAX_DEBRIS; i++)
+	{
+		if (m_debris[i])
+		{
+			delete m_debris[i];
+			m_debris[i] = nullptr;
+		}
+	}
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -569,6 +583,19 @@ void Game::UpdateEntities(float deltaSeconds)
 			}
 		}
 	}
+	//TODO FIX i=47 access violation reading location 0xFFFFFFFFFFFFFFFF
+	for (int i = 0; i < MAX_DEBRIS; i++)
+	{
+		if (m_debris[i] != nullptr)
+		{
+			m_debris[i]->Update(deltaSeconds);
+			if (m_debris[i]->m_isDead)
+			{
+				delete m_debris[i];
+				m_debris[i] = nullptr;
+			}		
+		}		
+	}
 }
 
 void Game::UpdateInputFromKeyboard()
@@ -616,6 +643,11 @@ void Game::UpdateAttractMode(float deltaSeconds)
 	if ((g_engine->m_input->wasKeyJustPressed(' ') || g_engine->m_input->wasKeyJustPressed('N')) && m_isAttractMode == true)
 	{
 		m_tempPauseInput = true;
+		if (m_pulsingIcon) 
+		{
+			delete m_pulsingIcon;
+			m_pulsingIcon = nullptr;
+		}
 		StartGame();
 		m_isAttractMode = false;
 		
@@ -810,6 +842,15 @@ void Game::RenderEntities() const
 		}
 	}
 
+	for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+	{
+		Debris const* debris = m_debris[debrisIndex];
+		if (debris)
+		{
+			debris->Render();
+		}
+	}
+
 	m_playerShip->Render();
 }
 
@@ -944,10 +985,10 @@ int Game::GetNumLivingEntities() const
 			++numLivingEntities;
 		}
 	}
+
+	
 	return numLivingEntities;
 }
-
-
 
 void Game::KillAllEnemies()
 {
@@ -999,20 +1040,3 @@ bool Game::isAlive(Entity* entity) const
 	return false;
 }
 
-
-
-
-void Game::SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds)
-{
-	for (int i = 0; i < count; i++)
-	{
-		float heading = g_rng->RollRandomFloatInRange(0.f, 360.f);
-		float speed = g_rng->RollRandomFloatInRange(10.f, 100.f);
-		Vec2 localVelocity = Vec2::MakeFromPolarDegrees(heading, speed);
-		Vec2 worldVelocity = clusterVelocity + localVelocity;
-
-		// float lifetimeSeconds = g_rng->RollRandomFloatInRange(minLifetimeeconds, maxLifetimeSeconds);
-		//SpawnNewDebrisCluter(pos, worldVelocity, radius, color, lifetimeSeconds);
-
-	}
-}

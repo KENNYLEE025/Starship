@@ -7,7 +7,7 @@
 
 
 Beetle::Beetle(Game* owner, Vec2 const& startPos)
-	: Entity(owner, startPos)
+	: Entity(owner, startPos, m_velocity)
 {
 	m_physicsRadius = BEETLE_PHYSICS_RADIUS;	// BEETLE_PHYSICS_RADIUS
 	m_cosmeticRadius = BEETLE_COSMETIC_RADIUS;	// BEETLE_COSMETIC_RADIUS;

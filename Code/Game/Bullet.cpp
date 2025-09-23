@@ -5,7 +5,7 @@
 
 //TODO: UNCOMMENT AFTER FUNCTIONALITY WORKS
 Bullet::Bullet(Game* owner, Vec2 const& startPos)
-	: Entity(owner, startPos)
+	: Entity(owner, startPos, m_velocity)
 {
 	m_physicsRadius = BULLET_PHYSICS_RADIUS;
 	m_cosmeticRadius = BULLET_COSMETIC_RADIUS;

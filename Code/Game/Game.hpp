@@ -77,8 +77,6 @@ protected:
 	void BulletWaspCollision(Bullet& bullet, Wasp& wasp);
 	void CheckBulletWaspCollision();
 
-	void SpawnDebrisAtDeathPosition();
-
 	void UpdateEntities(float deltaSeconds);
 	void RenderEntities() const;
 	void RenderUI() const;
@@ -95,6 +93,8 @@ protected:
 	float getBeetleCosmeticRadius() const;
 
 
+	
 private:
 	void KillAllEnemies();
+	void KillNonEnemies();
 };

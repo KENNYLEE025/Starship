@@ -6,7 +6,7 @@
 #include "Game/PlayerShip.hpp"
 
 Wasp::Wasp(Game* owner, Vec2 const& startPos)
-	: Entity(owner, startPos)
+	: Entity(owner, startPos, m_velocity)
 {
 	m_physicsRadius = 1.75f;	// WASP_PHYSICS_RADIUS
 	m_cosmeticRadius = 2.25f;	// WASP_COSMETIC_RADIUS;

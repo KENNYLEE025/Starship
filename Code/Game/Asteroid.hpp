@@ -18,7 +18,7 @@ public:
 	Asteroid(Game* owner, Vec2 const& startPos);
 	~Asteroid();
 
-	virtual void Die() override { m_isDead = true; m_isGarbage = true; };
+	virtual void Die() override;
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
 
@@ -27,6 +27,9 @@ public:
 public:
 	int m_health = 3;
 
+protected:
+	Rgba8 m_color = Rgba8(100, 100, 100, 255);
+
 private:
 	void InitializeLocalVerts();
 	void WrapPositionWithinScreen(Vec2& position);
@@ -34,6 +37,5 @@ private:
 private:
 	Vertex m_localVerts[NUM_ASTEROID_VERTS];
 	
-public:
 	
 };
