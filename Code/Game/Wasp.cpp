@@ -4,12 +4,13 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Game/GameCommon.hpp"
 #include "Game/PlayerShip.hpp"
+#include "App.hpp"
 
 Wasp::Wasp(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
-	m_physicsRadius = 1.75f;	// WASP_PHYSICS_RADIUS
-	m_cosmeticRadius = 2.25f;	// WASP_COSMETIC_RADIUS;
+	m_physicsRadius = WASP_PHYSICS_RADIUS;
+	m_cosmeticRadius = WASP_COSMETIC_RADIUS;
 	m_position = startPos;
 	InitializeLocalVerts();
 }
@@ -17,6 +18,14 @@ Wasp::Wasp(Game* owner, Vec2 const& startPos)
 Wasp::~Wasp()
 {
 
+}
+
+void Wasp::Die()
+{
+	m_isDead = true; 
+	m_isGarbage = true;
+	int debrisCount = g_rng->RollRandomIntInRange(3, 12);
+	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, WASP_PHYSICS_RADIUS * 0.8f, m_color, DEBRIS_LIFETIME_SECONDS);
 }
 
 void Wasp::TakeDamage(int m_damage)

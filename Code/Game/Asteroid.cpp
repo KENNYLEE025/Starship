@@ -114,6 +114,6 @@ void Asteroid::Die()
 {
     m_isDead = true; 
     m_isGarbage = true;
-	int debrisCount = g_rng->RollRandomIntInRange(5, 30);
+	int debrisCount = g_rng->RollRandomIntInRange(3, 12);
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, ASTEROID_PHYSICS_RADIUS * 0.8f, m_color, DEBRIS_LIFETIME_SECONDS);
 }

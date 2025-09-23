@@ -4,6 +4,7 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/Vec2.hpp"
 #include "Game/PlayerShip.hpp"
+#include "App.hpp"
 
 
 Beetle::Beetle(Game* owner, Vec2 const& startPos)
@@ -75,4 +76,12 @@ void Beetle::InitializeLocalVerts()
 	{
 		m_localVerts[vertIndex].m_color = Rgba8(0, 125, 0, 255);
 	}
+}
+
+void Beetle::Die()
+{
+	m_isDead = true;
+	m_isGarbage = true;
+	int debrisCount = g_rng->RollRandomIntInRange(3, 12);
+	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, BEETLE_PHYSICS_RADIUS * 0.8f, m_color, DEBRIS_LIFETIME_SECONDS);
 }

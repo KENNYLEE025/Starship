@@ -5,7 +5,7 @@
 constexpr int NUM_WAVES = 5;
 
 constexpr int MAX_ASTEROIDS = 12;
-constexpr int MAX_BULLETS = 20;
+constexpr int MAX_BULLETS = 100;
 
 constexpr float WORLD_SIZE_X = 200.f;
 constexpr float WORLD_SIZE_Y = 100.f;

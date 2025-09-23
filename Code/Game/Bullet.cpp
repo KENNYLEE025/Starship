@@ -2,6 +2,7 @@
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Math/MathUtils.hpp"
+#include "Game/App.hpp"
 
 //TODO: UNCOMMENT AFTER FUNCTIONALITY WORKS
 Bullet::Bullet(Game* owner, Vec2 const& startPos)
@@ -18,11 +19,24 @@ Bullet::~Bullet()
 {
 }
 
+void Bullet::Die()
+{
+	m_isDead = true; 
+	m_isGarbage = true;
+	int debrisCount = g_rng->RollRandomIntInRange(1, 3);
+
+	if (m_willSpawnDebris)
+	{
+		m_game->SpawnNewDebrisCluter(debrisCount, m_position, -1 * m_velocity * 0.5f, BULLET_PHYSICS_RADIUS * 0.8f, m_color, DEBRIS_LIFETIME_SECONDS);
+	}
+}
+
 void Bullet::Update(float deltaSeconds)
 {
 	m_position += m_velocity * deltaSeconds;
 	if (IsOffscreen())
 	{
+		m_willSpawnDebris = false;
 		Die();
 	}
 }

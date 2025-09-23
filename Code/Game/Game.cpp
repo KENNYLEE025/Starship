@@ -200,11 +200,10 @@ Wasp* Game::SpawnNewWasp()
 Debris* Game::SpawnNewDebris(int debrisIndex, Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds)
 {
 	
-	Debris* debris = m_debris[debrisIndex];
+	Debris*& debris = m_debris[debrisIndex];
 	if (debris == nullptr)
 	{
 		debris = new Debris(this, pos, velocity, radius, color, lifetimeSeconds);
-		m_debris[debrisIndex] = debris;
 		return debris;
 	}
 	ERROR_RECOVERABLE("Cannot spawn a new debris; all slots are full!");
@@ -230,7 +229,7 @@ void Game::SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterV
 		}
 		if (debrisCount == count)
 		{
-			return;
+			break;
 		}
 		if (debrisIndex == MAX_DEBRIS - 1 && debris != nullptr)
 		{
@@ -238,10 +237,7 @@ void Game::SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterV
 			return;
 		}
 	}
-	
-	
 }
-
 
 Asteroid* Game::SpawnRandomAsteroid()
 {
@@ -354,7 +350,9 @@ void Game::CheckBulletBeetleCollision()
 
 void Game::BulletBeetleCollision(Bullet& bullet, Beetle& beetle)
 {
+	bullet.m_willSpawnDebris = true;
 	bullet.Die();
+
 	beetle.TakeDamage(bullet.m_damage);
 }
 
@@ -436,7 +434,9 @@ void Game::CheckBulletWaspCollision()
 
 void Game::BulletWaspCollision(Bullet& bullet, Wasp& wasp)
 {
+	bullet.m_willSpawnDebris = true;
 	bullet.Die();
+
 	wasp.TakeDamage(bullet.m_damage);
 }
 
@@ -463,7 +463,9 @@ void Game::AsteroidBulletCollision(Bullet& bullet, Asteroid& asteroid)
 {
 	if (bullet.m_physicsRadius + asteroid.m_physicsRadius >= (bullet.m_position - asteroid.m_position).GetLength())
 	{
+		bullet.m_willSpawnDebris = true;
 		bullet.Die();
+
 		asteroid.TakeDamage(bullet.m_damage);
 	}
 }

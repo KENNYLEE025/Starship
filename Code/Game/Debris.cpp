@@ -39,7 +39,7 @@ Debris::~Debris()
 
 void Debris::Update(float deltaSeconds)
 {
-	m_lifetimeSeconds -= deltaSeconds;
+	Entity::Update(deltaSeconds);
 	m_position += m_velocity * deltaSeconds;
 	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
 	if (m_lifetimeSeconds < 0)

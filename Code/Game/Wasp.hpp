@@ -11,7 +11,7 @@ public:
 	Wasp(Game* owner, Vec2 const& startPos);
 	~Wasp();
 
-	virtual void Die() override { m_isDead = true; m_isGarbage = true; };
+	virtual void Die() override;
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
 
@@ -25,4 +25,5 @@ private:
 
 protected:
 	Vertex m_localVerts[NUM_WASP_VERTS];
+	Rgba8 m_color = Rgba8(255, 255, 0, 255);
 };

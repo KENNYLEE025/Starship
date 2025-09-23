@@ -11,7 +11,7 @@ public:
 	Beetle(Game* owner, Vec2 const& startPos);
 	~Beetle();
 
-	virtual void Die() override { m_isDead = true; m_isGarbage = true; };
+	virtual void Die() override;
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
 
@@ -25,5 +25,5 @@ private:
 
 protected:
 	Vertex m_localVerts[NUM_BEETLE_VERTS];
-
+	Rgba8 m_color = Rgba8(0, 125, 0, 255);
 };
