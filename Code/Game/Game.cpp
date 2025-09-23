@@ -197,18 +197,15 @@ Wasp* Game::SpawnNewWasp()
 	return nullptr;
 }
 
-Debris* Game::SpawnNewDebris(Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds)
+Debris* Game::SpawnNewDebris(int debrisIndex, Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds)
 {
-	// Find an empty slot in the Debris array
-	for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+	
+	Debris* debris = m_debris[debrisIndex];
+	if (debris == nullptr)
 	{
-		Debris* debris = m_debris[debrisIndex];
-		if (debris == nullptr)
-		{
-			debris = new Debris(this, pos, velocity, radius, color, lifetimeSeconds);
-			m_debris[debrisIndex] = debris;
-			return debris;
-		}
+		debris = new Debris(this, pos, velocity, radius, color, lifetimeSeconds);
+		m_debris[debrisIndex] = debris;
+		return debris;
 	}
 	ERROR_RECOVERABLE("Cannot spawn a new debris; all slots are full!");
 	return nullptr;
@@ -216,17 +213,33 @@ Debris* Game::SpawnNewDebris(Vec2 const& pos, Vec2 const& velocity, float radius
 
 void Game::SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds)
 {	
-	for (int i = 0; i < count; i++)
+	int debrisCount = 0;
+	for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
 	{
+		Debris* debris = m_debris[debrisIndex];
+		if (debris == nullptr)
+		{
+			float heading = g_rng->RollRandomFloatInRange(0.f, 360.f);
+			float speed = g_rng->RollRandomFloatInRange(10.f, 30.f);
+			Vec2 localVelocity = Vec2::MakeFromPolarDegrees(heading, speed);
+			Vec2 worldVelocity = clusterVelocity + localVelocity;
 
-		float heading = g_rng->RollRandomFloatInRange(0.f, 360.f);
-		float speed = g_rng->RollRandomFloatInRange(10.f, 30.f);
-		Vec2 localVelocity = Vec2::MakeFromPolarDegrees(heading, speed);
-		Vec2 worldVelocity = clusterVelocity + localVelocity;
-
-		//float lifetimeSeconds = g_rng->RollRandomFloatInRange(minLifetimeSeconds, maxLifetimeSeconds);
-		m_debris[i] = SpawnNewDebris(pos, worldVelocity, radius, color, lifetimeSeconds);
+			//float lifetimeSeconds = g_rng->RollRandomFloatInRange(minLifetimeSeconds, maxLifetimeSeconds);
+			m_debris[debrisIndex] = SpawnNewDebris(debrisIndex, pos, worldVelocity, radius, color, lifetimeSeconds);
+			debrisCount++;
+		}
+		if (debrisCount == count)
+		{
+			return;
+		}
+		if (debrisIndex == MAX_DEBRIS - 1 && debris != nullptr)
+		{
+			ERROR_RECOVERABLE("Cannot spawn a new debris; all slots are full!");
+			return;
+		}
 	}
+	
+	
 }
 
 
