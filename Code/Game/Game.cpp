@@ -941,8 +941,6 @@ bool Game::isReadyToStartNextWave() const
 
 void Game::StartNextWave()
 {
-	
-
 	int numAsteroidsPerWave [NUM_WAVES]		= { 3, 5, 7, 6, 10 };
 	int numBeetlesPerWave[NUM_WAVES]		= { 2, 3, 4, 6, 8 };
 	int numWaspsPerWave [NUM_WAVES]			= { 0, 1, 2, 4, 5 };
@@ -1031,7 +1029,7 @@ void Game::KillAllEnemies()
 
 void Game::UpdateWaves()
 {
-	if (isReadyToStartNextWave())
+q	if (isReadyToStartNextWave())
 	{
 		if (m_waveNumber < 5)
 		{

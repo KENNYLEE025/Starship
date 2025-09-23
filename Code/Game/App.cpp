@@ -2,6 +2,7 @@
 #include "Game/Game.hpp"
 #include "Engine/Core/Time.hpp"
 #include "Engine/Input/InputSystem.hpp"
+#include "Engine/Math/MathUtils.hpp"
 App* g_app = nullptr;
 RandomNumberGenerator* g_rng = new RandomNumberGenerator;
 bool g_debugDraw = false;
@@ -34,6 +35,7 @@ void App::RunFrame()
 {
 	float timeNow = (float)GetCurrentTimeSeconds();
 	float deltaSeconds = timeNow - m_timeLastFrame;
+	deltaSeconds = GetClamped(deltaSeconds, timeNow - m_timeLastFrame, 0.1f);
 	m_timeLastFrame = timeNow;
 
 	if (m_isPaused)
@@ -53,7 +55,6 @@ void App::RunFrame()
 	}
 	
 	g_engine->BeginFrame();
-	m_timer += deltaSeconds;
 	Update(deltaSeconds);
 	Render();
 	g_engine->EndFrame();
