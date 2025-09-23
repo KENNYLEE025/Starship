@@ -51,7 +51,9 @@ void App::RunFrame()
 		m_isPaused = true;
 		m_pauseAfterNextUpdate = false;
 	}
+	
 	g_engine->BeginFrame();
+	m_timer += deltaSeconds;
 	Update(deltaSeconds);
 	Render();
 	g_engine->EndFrame();

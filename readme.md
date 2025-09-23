@@ -2,9 +2,11 @@ Kenny Lee - Starship Readme
 
 
 ToDo: 
+
 if last life, wait 3 seconds (2 seconds from player debris + 1 more second) and then return to attract screen
 if last wave and if killed all entities, wait until all debris are gone before returning to attract screen
-Render attract icon
+fix spawning offscreen
+Render pulsing attract icon
 
 
 Controls - Player Ship

@@ -38,4 +38,5 @@ public:
 	bool m_pauseAfterNextUpdate = false;
 
 	float m_timeLastFrame = 0;
+	float m_timer = 0.f;
 };

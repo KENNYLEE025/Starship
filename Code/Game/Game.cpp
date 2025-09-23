@@ -161,7 +161,7 @@ Beetle* Game::SpawnNewBeetle()
 		Beetle* beetle = m_beetles[beetleIndex];
 		if (!beetle)
 		{
-			Vec2 pos = RandomSpawnOffScreen();
+			Vec2 pos = RandomSpawnOffScreen(BEETLE_COSMETIC_RADIUS);
 			beetle = new Beetle(this, pos);
 			Vec2 toPlayer = m_playerShip->m_position - beetle->m_position;
 			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
@@ -183,7 +183,7 @@ Wasp* Game::SpawnNewWasp()
 		Wasp* wasp = m_wasps[waspIndex];
 		if (!wasp)
 		{
-			Vec2 pos = RandomSpawnOffScreen();
+			Vec2 pos = RandomSpawnOffScreen(BEETLE_COSMETIC_RADIUS);
 			wasp = new Wasp(this, pos);
 			Vec2 toPlayer = m_playerShip->m_position - wasp->m_position;
 			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
@@ -247,7 +247,7 @@ Asteroid* Game::SpawnRandomAsteroid()
 		Asteroid* asteroid = m_asteroids[asteroidIndex];
 		if (!asteroid)
 		{
-			Vec2 pos = RandomSpawnOffScreen();
+			Vec2 pos = RandomSpawnOffScreen(ASTEROID_COSMETIC_RADIUS);
 			asteroid = new Asteroid(this, pos);
 			float angle = g_rng->RollRandomFloatInRange(0.f, 360.f);
 			asteroid->m_velocity.x = ASTEROID_SPEED * CosDegrees(angle);
@@ -280,32 +280,32 @@ int Game::findEmptyBulletSlot()
 	return -1;
 }
 
-Vec2 Game::RandomSpawnOffScreen()
+Vec2 Game::RandomSpawnOffScreen(float radius)
 {
-	
+	float cosmicRadius = radius;
 	int direction = g_rng->RollRandomIntInRange(0, 3);
 	float x, y;
 
 	switch (direction)
 	{
 	case 0: // Left
-		x = 0.f;
+		x = 0.f - radius;
 		y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
 		return Vec2(x, y);
 
 	case 1: // Right
-		x = WORLD_SIZE_X;
+		x = WORLD_SIZE_X + radius;
 		y = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y);
 		return Vec2(x, y);
 
 	case 2: // Top
 		x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
-		y = WORLD_SIZE_Y;
+		y = WORLD_SIZE_Y + radius;
 		return Vec2(x, y);
 
 	case 3: // Bottom
 		x = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X);
-		y = 0.f;
+		y = 0.f - radius;
 		return Vec2(x, y);
 	}
 	return Vec2(0.f, 0.f);
@@ -941,13 +941,7 @@ bool Game::isReadyToStartNextWave() const
 
 void Game::StartNextWave()
 {
-	m_waveNumber++;
-
-	if (m_waveNumber >= NUM_WAVES)
-	{
-		m_isAttractMode = true;
-		return;
-	}
+	
 
 	int numAsteroidsPerWave [NUM_WAVES]		= { 3, 5, 7, 6, 10 };
 	int numBeetlesPerWave[NUM_WAVES]		= { 2, 3, 4, 6, 8 };
@@ -1039,10 +1033,35 @@ void Game::UpdateWaves()
 {
 	if (isReadyToStartNextWave())
 	{
+		if (m_waveNumber < 5)
+		{
+			m_waveNumber++;
+		}
+
 		//TODO: Add support for final wave goes back to Attract Mode
 		// If waves completed is in range of 1-4, immediately start the next wave
 		// If wave 5 is completed, wait until all of the debris of the last enemy is gone before going back to Attract Mode
-		StartNextWave();
+		if (m_waveNumber >= 0 && m_waveNumber < 5)
+		{
+			StartNextWave();
+		}
+		else
+		{
+			bool emptyDebrisArray = true;
+			for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+			{
+				Debris* debris = m_debris[debrisIndex];
+				if (debris)
+				{
+					emptyDebrisArray = false;
+				}
+			}
+			if (emptyDebrisArray)
+			{
+				m_isAttractMode = true;
+			}
+		}
+		
 	}
 }
 

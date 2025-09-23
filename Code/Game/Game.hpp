@@ -34,7 +34,7 @@ public:
 	void UpdateInputFromKeyboard();
 	void DeleteEntities();
 	void UpdateWaves();
-	Vec2 RandomSpawnOffScreen();
+	Vec2 RandomSpawnOffScreen(float radius);
 
 	bool isAlive(Entity* entity) const;
 
@@ -91,8 +91,6 @@ protected:
 	float getAsteroidCosmeticRadius() const;
 	float getWaspCosmeticRadius() const;
 	float getBeetleCosmeticRadius() const;
-
-
 	
 private:
 	void KillAllEnemies();
