@@ -4,8 +4,8 @@ Kenny Lee - Starship Readme
 ToDo: 
 
 if last life, wait 3 seconds (2 seconds from player debris + 1 more second) and then return to attract screen
-clamp deltaseconds to be (deltaSeconds to 0.1f)
 Render pulsing attract icon
+fix debris debug circle (find cosmetic radius + randomize physics radius by 50-75% of cosmetic, fix orientation)
 
 
 Controls - Player Ship
@@ -29,4 +29,3 @@ F8		- Hard reset the game (app shuts down, deletes, re-creates, and starts up m_
 P		- Pause/Unpause the game
 T		- Slows the game when held down (reduces the game speed to 10% of normal speed)
 O		- Unpauses the game and advances one frame
-Q		- Quits the game

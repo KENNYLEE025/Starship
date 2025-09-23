@@ -53,7 +53,6 @@ void PlayerShip::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, tempShipWorldVerts);
 }
 
-
 void PlayerShip::InitializeLocalPlayerVerts(Vertex* vertexArray)
 {
 	// Nose of Ship: D

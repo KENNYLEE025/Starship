@@ -17,6 +17,8 @@ public:
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
 	virtual void Die() override { m_isDead = true; m_isGarbage = true; };
+
+	float getCosmeticRadius();
 public:
 	float m_lifespanSeconds = 2.f;
 

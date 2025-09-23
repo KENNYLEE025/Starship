@@ -29,6 +29,11 @@ Debris::Debris(Game* owner, Vec2 const& startPos, Vec2 const& velocity, float ra
 	m_isGarbage = false;
 	m_isDead = false;
 
+	m_cosmeticRadius = getCosmeticRadius();
+	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
+	m_angularVelocityDegrees = g_rng->RollRandomFloatInRange(-200.f, 200.f);
+
+
 	InitializeLocalVerts();
 }
 
@@ -60,6 +65,21 @@ void Debris::Render() const
 	}
 	TransformVertexArrayXY3D(DEBRIS_NUM_VERTS, tempDebrisVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(DEBRIS_NUM_VERTS, tempDebrisVerts);
+}
+
+float Debris::getCosmeticRadius()
+{
+	float cosmeticRadius = 0.f;
+	float currentVertexRadius;
+	for (int debrisIndex = 0; debrisIndex < DEBRIS_NUM_VERTS; debrisIndex++)
+	{
+		currentVertexRadius = GetDistance2D(Vec2(0.f, 0.f), Vec2(m_localVerts[debrisIndex].m_position.x, m_localVerts[debrisIndex].m_position.y));
+		if ( currentVertexRadius > cosmeticRadius)
+		{
+			cosmeticRadius = currentVertexRadius;
+		}
+	}
+	return cosmeticRadius;
 }
 
 void Debris::InitializeLocalVerts()

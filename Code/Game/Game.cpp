@@ -282,7 +282,6 @@ int Game::findEmptyBulletSlot()
 
 Vec2 Game::RandomSpawnOffScreen(float radius)
 {
-	float cosmicRadius = radius;
 	int direction = g_rng->RollRandomIntInRange(0, 3);
 	float x, y;
 
@@ -734,6 +733,15 @@ void Game::Render() const
 			}
 		}
 
+		for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+		{
+			Debris const* debris = m_debris[debrisIndex];
+			if (debris)
+			{
+				DebugDrawLine(m_playerShip->m_position, debris->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+			}
+		}
+
 		// ---------------------------------------------------------
 		// Render debug info for each entity
 		// ---------------------------------------------------------
@@ -775,6 +783,16 @@ void Game::Render() const
 			}
 		}
 
+		for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+		{
+			Debris const* debris = m_debris[debrisIndex];
+			if (debris)
+			{
+				debris->DebugRender();
+			}
+		}
+
+
 		// ---------------------------------------------------------
 		// Draw velocity lines for each entity on screen
 		// ---------------------------------------------------------
@@ -811,6 +829,15 @@ void Game::Render() const
 			if (wasp)
 			{
 				DebugDrawLine(wasp->m_position, wasp->m_position + wasp->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+			}
+		}
+
+		for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+		{
+			Debris const* debris = m_debris[debrisIndex];
+			if (debris)
+			{
+				DebugDrawLine(debris->m_position, debris->m_position + debris->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
 
