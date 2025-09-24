@@ -530,7 +530,7 @@ void Game::Update(float deltaSeconds)
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
 	{
 		m_isAttractMode = true;
-		m_pulsingIcon = new PulsingIcon();
+		m_isFirstFrameAttractionScreen = true;
 	}
 	
 	UpdateWaves();
@@ -644,6 +644,12 @@ void Game::UpdateInputFromKeyboard()
 
 void Game::UpdateAttractMode(float deltaSeconds)
 {
+	if (m_isFirstFrameAttractionScreen)
+	{
+		m_pulsingIcon = new PulsingIcon();
+		m_isFirstFrameAttractionScreen = false;
+
+	}
 	if ((g_engine->m_input->wasKeyJustPressed(' ') || g_engine->m_input->wasKeyJustPressed('N')) && m_isAttractMode == true)
 	{
 		m_tempPauseInput = true;
@@ -660,7 +666,7 @@ void Game::UpdateAttractMode(float deltaSeconds)
 	{
 		g_app->m_isQuitting = true;
 	}
-	//m_pulsingIcon->UpdatePulse();
+	m_pulsingIcon->UpdatePulse();
 	deltaSeconds = deltaSeconds;
 
 }
@@ -838,6 +844,7 @@ void Game::Render() const
 void Game::RenderEntities() const
 {
 
+
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 	{
 		Bullet const* bullet = m_bullets[bulletIndex];
@@ -924,19 +931,17 @@ void Game::RenderAttractMode() const
 
 	Vertex fakePlayerShipVerts[NUM_SHIP_VERTS];
 	Vertex fakePlayerShipVertsTwo[NUM_SHIP_VERTS];
-	//TODO: Create pulsing triangle (maybe add a class for it called PulsingIcon.cpp/hpp) 
-	//Vertex pulsingPlayButton[3];
+	
 
 	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVerts);
 	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVertsTwo);
-	//PulsingIcon::InitializeLocalPulsingIconVerts(pulsingPlayButton);
 
 	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 0.75f, 0.f, Vec2(5.f, 5.f));
 	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVertsTwo, 0.75f, 180.f, Vec2(15.f, 5.f));
 
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVertsTwo);
-	//g_engine->m_renderer->DrawVertexArray(3, m_pulsingIcon->m_localVerts);
+	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);
 
 	g_engine->m_renderer->EndCamera(attractCamera);
 
@@ -1066,6 +1071,7 @@ void Game::isLastLifeLost()
 			// Add one more second;
 			m_tempPauseInput = true;
 			m_isAttractMode = true;
+			m_isFirstFrameAttractionScreen = true;
 			m_playerShip->m_deltaSecondsSinceLastLifeDeath = 0.f;
 		}
 	}
@@ -1098,9 +1104,9 @@ void Game::UpdateWaves()
 			if (emptyDebrisArray)
 			{
 				m_isAttractMode = true;
+				m_isFirstFrameAttractionScreen = true;
 			}
 		}
-		
 	}
 }
 

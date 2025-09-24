@@ -3,7 +3,7 @@
 PulsingIcon::PulsingIcon()
 {
 	m_playColor = Rgba8(0, 255, 0, 255);
-	InitializeLocalPulsingIconVerts();
+	InitializeLocalPulsingIconVerts(m_localVerts);
 }
 
 PulsingIcon::~PulsingIcon()
@@ -11,15 +11,15 @@ PulsingIcon::~PulsingIcon()
 
 }
 
-void PulsingIcon::InitializeLocalPulsingIconVerts()
+void PulsingIcon::InitializeLocalPulsingIconVerts(Vertex* vertexArray)
 {
-	m_localVerts[0].m_position = Vec3(-1.f, -1.f, 0.f);
-	m_localVerts[1].m_position = Vec3(0.f, 1.f, 0.f);
-	m_localVerts[2].m_position = Vec3(-1.f, 1.f, 0.f);
+	vertexArray[0].m_position = Vec3(9.f, 4.f, 0.f);
+	vertexArray[1].m_position = Vec3(11.f, 5.f, 0.f);
+	vertexArray[2].m_position = Vec3(9.f, 6.f, 0.f);
 
-	m_localVerts[0].m_color = m_playColor;
-	m_localVerts[1].m_color = m_playColor;
-	m_localVerts[2].m_color = m_playColor;
+	vertexArray[0].m_color = m_playColor;
+	vertexArray[1].m_color = m_playColor;
+	vertexArray[2].m_color = m_playColor;
 }
 
 void PulsingIcon::UpdatePulse()

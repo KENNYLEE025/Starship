@@ -25,7 +25,7 @@ public:
 	Asteroid* SpawnRandomAsteroid();
 	Beetle*  SpawnNewBeetle();
 	Wasp* SpawnNewWasp();
-	
+
 	int findEmptyAsteroidSlot();
 	int findEmptyBulletSlot();
 
@@ -57,6 +57,8 @@ public:
 	bool m_isAttractMode = true;
 	int m_waveNumber = -1;
 	int m_livesIcons = 1;
+
+	bool m_isFirstFrameAttractionScreen = true;
 
 	bool m_tempPauseInput = false;
 	bool m_disableRespawn = false;
