@@ -21,6 +21,7 @@ public:
 	float getCosmeticRadius();
 public:
 	float m_lifespanSeconds = 2.f;
+	Rgba8 m_color;
 
 private:
 	void InitializeLocalVerts();
@@ -28,7 +29,7 @@ private:
 protected:
 	Vertex m_localVerts[DEBRIS_NUM_VERTS];
 	float m_radius = 1.f;
-	Rgba8 m_color;
+	
 	float m_lifetimeSeconds = 2.0f;
 
 };

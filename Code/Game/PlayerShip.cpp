@@ -18,6 +18,7 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	m_lives = 4;
 	InitializeLocalPlayerVerts(m_localVerts);
 	
+	
 }
 
 PlayerShip::~PlayerShip()
@@ -28,7 +29,11 @@ PlayerShip::~PlayerShip()
 void PlayerShip::Update(float deltaSeconds)
 {
 	// Entity::Update(deltaSeconds);
-	m_position += m_velocity * deltaSeconds;		
+	m_position += m_velocity * deltaSeconds;
+	if (m_lives == 0)
+	{
+		m_deltaSecondsSinceLastLifeDeath += deltaSeconds;
+	}
 	if (!m_game->m_tempPauseInput)
 	{
 		UpdateFromKeyboard();
@@ -176,6 +181,5 @@ void PlayerShip::Die()
 	m_lives--;
 	int debrisCount = g_rng->RollRandomIntInRange(5, 30);
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, PLAYER_SHIP_PHYSICS_RADIUS * 0.8f, m_color, 2.f);
-
 	
 }

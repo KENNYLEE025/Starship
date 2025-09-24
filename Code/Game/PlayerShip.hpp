@@ -11,6 +11,9 @@ class PlayerShip : public Entity
 {
 public:
 	int		m_lives = 4;
+	float	m_deltaSecondsSinceLastLifeDeath = 0.f;
+	Rgba8	m_color = Rgba8(102, 153, 204, 255);
+
 public:
 	PlayerShip(Game* owner, Vec2 const& startPos);
 	~PlayerShip();
@@ -39,6 +42,6 @@ protected:
 	bool	m_isTurningRight	= false;
 	bool	m_isThrusting		= false;
 
-	Rgba8  m_color = Rgba8(102, 153, 204, 255);
+	
 
 };

@@ -2,10 +2,7 @@ Kenny Lee - Starship Readme
 
 
 ToDo: 
-
-if last life, wait 3 seconds (2 seconds from player debris + 1 more second) and then return to attract screen
 Render pulsing attract icon
-fix debris debug circle (find cosmetic radius + randomize physics radius by 50-75% of cosmetic, fix orientation)
 
 
 Controls - Player Ship

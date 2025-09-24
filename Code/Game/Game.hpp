@@ -29,6 +29,8 @@ public:
 	int findEmptyAsteroidSlot();
 	int findEmptyBulletSlot();
 
+	void isLastLifeLost();
+
 	void Update(float deltaSeconds);
 	void Render() const;
 	void UpdateInputFromKeyboard();
@@ -57,7 +59,7 @@ public:
 	int m_livesIcons = 1;
 
 	bool m_tempPauseInput = false;
-
+	bool m_disableRespawn = false;
 	
 
 
@@ -91,6 +93,8 @@ protected:
 	float getAsteroidCosmeticRadius() const;
 	float getWaspCosmeticRadius() const;
 	float getBeetleCosmeticRadius() const;
+
+	
 	
 private:
 	void KillAllEnemies();

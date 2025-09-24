@@ -527,7 +527,7 @@ void Game::Update(float deltaSeconds)
 	}
 
 	//TODO Add XBox controller support
-	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC) || m_playerShip->m_lives == 0)
+	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
 	{
 		m_isAttractMode = true;
 		m_pulsingIcon = new PulsingIcon();
@@ -538,7 +538,7 @@ void Game::Update(float deltaSeconds)
 	g_app->m_gameCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(200.f, 100.f));
 
 	CollisionCheck();
-	
+ 
 	m_tempPauseInput = false;
 }
 
@@ -610,23 +610,13 @@ void Game::UpdateEntities(float deltaSeconds)
 			}		
 		}		
 	}
+	isLastLifeLost();
 }
 
 void Game::UpdateInputFromKeyboard()
 {
-	if (g_engine->m_input->wasKeyJustPressed('I'))
-	{
-		int newSlot = findEmptyAsteroidSlot();
-		if (newSlot != -1)
-		{
-			m_asteroids[newSlot] = SpawnRandomAsteroid();
-		}
-		else
-		{
-			ERROR_RECOVERABLE("Cannot spawn a new asteroid; all slots are full!");
-		}
-	}
-	if (g_engine->m_input->wasKeyJustPressed('N') && !m_isAttractMode)
+	//TODO
+	if (g_engine->m_input->wasKeyJustPressed('N') && !m_isAttractMode && !m_disableRespawn)
 	{
 		if (m_playerShip->m_isDead)
 		{
@@ -1054,6 +1044,33 @@ void Game::KillAllEnemies()
 	}
 }
 
+void Game::isLastLifeLost()
+{
+	if (m_playerShip->m_lives == 0)
+	{
+		m_disableRespawn = true;
+		bool emptyPlayerDebrisArray = true;
+		for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+		{
+			Debris* debris = m_debris[debrisIndex];
+			if (debris && debris->m_color.r == m_playerShip->m_color.r
+			&& debris->m_color.g == m_playerShip->m_color.g
+			&& debris->m_color.b == m_playerShip->m_color.b)
+			{
+				emptyPlayerDebrisArray = false;
+			}
+		}
+		if (emptyPlayerDebrisArray && m_playerShip->m_deltaSecondsSinceLastLifeDeath > 3.0f)
+		{
+			
+			// Add one more second;
+			m_tempPauseInput = true;
+			m_isAttractMode = true;
+			m_playerShip->m_deltaSecondsSinceLastLifeDeath = 0.f;
+		}
+	}
+}
+
 void Game::UpdateWaves()
 {
 	if (isReadyToStartNextWave())
@@ -1063,9 +1080,6 @@ void Game::UpdateWaves()
 			m_waveNumber++;
 		}
 
-		//TODO: Add support for final wave goes back to Attract Mode
-		// If waves completed is in range of 1-4, immediately start the next wave
-		// If wave 5 is completed, wait until all of the debris of the last enemy is gone before going back to Attract Mode
 		if (m_waveNumber >= 0 && m_waveNumber < 5)
 		{
 			StartNextWave();
