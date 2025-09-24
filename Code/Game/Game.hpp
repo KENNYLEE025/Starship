@@ -62,7 +62,7 @@ public:
 
 	bool m_tempPauseInput = false;
 	bool m_disableRespawn = false;
-	
+	bool m_isLastFrameWave = false;
 
 
 protected:

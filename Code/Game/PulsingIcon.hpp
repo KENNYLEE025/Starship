@@ -9,6 +9,7 @@ class PulsingIcon
 public:
 	Vertex m_localVerts[NUM_VERTS];
 	Rgba8 m_playColor;
+	bool m_isColorFading;
 
 public:
 	PulsingIcon();
