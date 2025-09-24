@@ -24,13 +24,13 @@ void PulsingIcon::InitializeLocalPulsingIconVerts(Vertex* vertexArray)
 
 void PulsingIcon::UpdatePulse()
 {
-	if (m_playColor.g >= 255)
+	if (m_localVerts->m_color.g >= 255)
 	{
-		m_playColor.g += static_cast<unsigned char>(-3);
+		m_localVerts->m_color.g -= static_cast<unsigned char>(10);
 	}
-	else if (m_playColor.g <= 127)
+	else if (m_localVerts->m_color.g <= 127)
 	{
-		m_playColor.g += 3;
+		m_localVerts->m_color.g += static_cast<unsigned char>(10);
 	}
 }
 

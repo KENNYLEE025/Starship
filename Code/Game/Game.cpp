@@ -666,7 +666,11 @@ void Game::UpdateAttractMode(float deltaSeconds)
 	{
 		g_app->m_isQuitting = true;
 	}
-	m_pulsingIcon->UpdatePulse();
+	if (m_pulsingIcon != nullptr)
+	{
+		m_pulsingIcon->UpdatePulse();
+	}
+	
 	deltaSeconds = deltaSeconds;
 
 }
@@ -940,8 +944,12 @@ void Game::RenderAttractMode() const
 	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVertsTwo, 0.75f, 180.f, Vec2(15.f, 5.f));
 
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
-	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVertsTwo);
-	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVertsTwo);\
+
+	if (m_pulsingIcon != nullptr)
+	{
+		g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);
+	}
 
 	g_engine->m_renderer->EndCamera(attractCamera);
 
