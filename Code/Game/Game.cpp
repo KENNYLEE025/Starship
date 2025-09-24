@@ -531,6 +531,7 @@ void Game::Update(float deltaSeconds)
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
 	{
 		m_isAttractMode = true;
+		m_isLastFrameWave = true;
 		m_isFirstFrameAttractionScreen = true;
 	}
 	
