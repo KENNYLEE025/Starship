@@ -46,6 +46,12 @@
     <ClCompile Include="Debris.cpp">
       <Filter>Gameplay</Filter>
     </ClCompile>
+    <ClCompile Include="Revolver.cpp">
+      <Filter>Gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyBullet.cpp">
+      <Filter>Gameplay</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="PlayerShip.hpp">
@@ -79,6 +85,12 @@
       <Filter>Gameplay</Filter>
     </ClInclude>
     <ClInclude Include="Debris.hpp">
+      <Filter>Gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyBullet.hpp">
+      <Filter>Gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="Revolver.hpp">
       <Filter>Gameplay</Filter>
     </ClInclude>
   </ItemGroup>

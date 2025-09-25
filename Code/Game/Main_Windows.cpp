@@ -204,7 +204,6 @@ int WINAPI WinMain( HINSTANCE applicationInstanceHandle, HINSTANCE, LPSTR comman
 		SwapBuffers(g_displayDeviceContext);
 	}
 
-	
 	delete g_app;
 	g_app = nullptr;
 

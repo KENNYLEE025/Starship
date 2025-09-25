@@ -83,14 +83,50 @@ void Wasp::Render() const
 
 void Wasp::InitializeLocalVerts()
 {
-	m_localVerts[0].m_position = Vec3(0.f, -2.f, 0.f);
-	m_localVerts[1].m_position = Vec3(2.f, 0.f, 0.f);
-	m_localVerts[2].m_position = Vec3(0.f, 2.f, 0.f);
+	// Head
+	m_localVerts[0].m_position = Vec3(1.5f, -0.5f, 0.0f);
+	m_localVerts[1].m_position = Vec3(2.0f, 0.0f, 0.0f);
+	m_localVerts[2].m_position = Vec3(1.5f, 0.5f, 0.0f);
 
-	m_localVerts[3].m_position = Vec3(0.f, 1.f, 0.f);
-	m_localVerts[4].m_position = Vec3(-2.f, 0.f, 0.f);
-	m_localVerts[5].m_position = Vec3(0.f, -1.f, 0.f);
-	
+	m_localVerts[3].m_position = Vec3(1.5f, -0.5f, 0.0f);
+	m_localVerts[4].m_position = Vec3(1.5f, 0.5f, 0.0f);
+	m_localVerts[5].m_position = Vec3(1.0f, 0.0f, 0.0f);
+
+	// Abdomen
+	m_localVerts[6].m_position = Vec3(0.0f, 1.0f, 0.0f);
+	m_localVerts[7].m_position = Vec3(0.0f, -1.0f, 0.0f);
+	m_localVerts[8].m_position = Vec3(1.0f, 0.0f, 0.0f);
+
+	m_localVerts[9].m_position = Vec3(0.0f, -1.0f, 0.0f);
+	m_localVerts[10].m_position = Vec3(0.0f, 1.0f, 0.0f);
+	m_localVerts[11].m_position = Vec3(-2.0f, 0.0f, 0.0f);
+
+	// Left Wing
+	m_localVerts[21].m_position = Vec3(0.0f, 1.0f, 0.0f);
+	m_localVerts[22].m_position = Vec3(0.75f, 1.75f, 0.0f);
+	m_localVerts[23].m_position = Vec3(0.0f, 1.75f, 0.0f);
+
+	m_localVerts[24].m_position = Vec3(0.25f, 1.25f, 0.0f);
+	m_localVerts[25].m_position = Vec3(0.75f, 1.25f, 0.0f);
+	m_localVerts[26].m_position = Vec3(0.5f, 1.5f, 0.0f);
+
+	m_localVerts[27].m_position = Vec3(0.0f, 1.0f, 0.0f);
+	m_localVerts[28].m_position = Vec3(0.0f, 1.5f, 0.0f);
+	m_localVerts[29].m_position = Vec3(-1.5f, 1.0f, 0.0f);
+
+	// Right Wing
+	m_localVerts[12].m_position = Vec3(0.0f, -1.0f, 0.0f);
+	m_localVerts[13].m_position = Vec3(0.0f, -1.75f, 0.0f);
+	m_localVerts[14].m_position = Vec3(0.75f, -1.75f, 0.0f);
+
+	m_localVerts[15].m_position = Vec3(0.25f, -1.25f, 0.0f);
+	m_localVerts[16].m_position = Vec3(0.5f, -1.5f, 0.0f);
+	m_localVerts[17].m_position = Vec3(0.75f, -1.25f, 0.0f);
+
+	m_localVerts[18].m_position = Vec3(0.0f, -1.0f, 0.0f);
+	m_localVerts[19].m_position = Vec3(-1.5f, -1.0f, 0.0f);
+	m_localVerts[20].m_position = Vec3(0.0f, -1.5f, 0.0f);
+
 	for (int vertIndex = 0; vertIndex < NUM_WASP_VERTS; vertIndex++)
 	{
 		m_localVerts[vertIndex].m_color = Rgba8(255, 255, 0, 255);
