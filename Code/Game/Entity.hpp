@@ -19,7 +19,7 @@ public:
 	Vec2 GetForwardNormal() const;
 
 public:
-	Game*	m_game;
+	Game*	m_game						= nullptr;
 	Vec2	m_position;
 	Vec2	m_velocity;
 	
