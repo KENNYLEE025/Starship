@@ -7,9 +7,9 @@ constexpr int NUM_VERTS = NUM_TRIS * 3;
 class PulsingIcon
 {
 public:
-	Vertex m_localVerts[NUM_VERTS];
-	Rgba8 m_playColor;
-	bool m_isColorFading;
+	Vertex	m_localVerts[NUM_VERTS];
+	Rgba8	m_playColor;
+	bool	m_isColorFading;
 
 public:
 	PulsingIcon();

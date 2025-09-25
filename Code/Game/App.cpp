@@ -3,10 +3,13 @@
 #include "Engine/Core/Time.hpp"
 #include "Engine/Input/InputSystem.hpp"
 #include "Engine/Math/MathUtils.hpp"
+
+//-------------------------------------------------------------------------
 App* g_app = nullptr;
 RandomNumberGenerator* g_rng = new RandomNumberGenerator;
 bool g_debugDraw = false;
 
+//-------------------------------------------------------------------------
 App::App()
 {
 	g_engine = new Engine();
@@ -14,6 +17,7 @@ App::App()
 	m_gameCamera = new Camera();
 }
 
+//-------------------------------------------------------------------------
 App::~App()
 {
 	delete m_gameCamera;
@@ -26,11 +30,13 @@ App::~App()
 	g_engine = nullptr;
 }
 
+//-------------------------------------------------------------------------
 void App::SetIsQuitting()
 {
 	m_isQuitting = true;
 }
 
+//-------------------------------------------------------------------------
 void App::RunFrame()
 {
 	float timeNow = (float)GetCurrentTimeSeconds();
@@ -60,19 +66,20 @@ void App::RunFrame()
 	g_engine->EndFrame();
 }
 
+//-------------------------------------------------------------------------
 bool App::IsQuitting() const
 {
 	return m_isQuitting;
 }
 
-
+//-------------------------------------------------------------------------
 void App::Update(float deltaSeconds)
 {
-	
 	UpdateInputFromKeyboard();
 	m_game->Update(deltaSeconds);
 }
 
+//-------------------------------------------------------------------------
 void App::Render() const
 {
 	Rgba8 clearColor{ 0 , 0 , 0, 255 };				// Black background
@@ -84,12 +91,10 @@ void App::Render() const
 	g_engine->m_renderer->EndCamera(*m_gameCamera);
 }
 
+//-------------------------------------------------------------------------
 void App::UpdateInputFromKeyboard()
 {
-	
-		
 	m_isSlowMo = g_engine->m_input->isKeyDown('T');
-
 
 	if (g_engine->m_input->wasKeyJustPressed('P'))			 // P key - Pause/unpause
 	{

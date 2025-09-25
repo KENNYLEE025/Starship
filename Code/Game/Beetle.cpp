@@ -6,7 +6,7 @@
 #include "Game/PlayerShip.hpp"
 #include "App.hpp"
 
-
+//-------------------------------------------------------------------------
 Beetle::Beetle(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
@@ -17,11 +17,13 @@ Beetle::Beetle(Game* owner, Vec2 const& startPos)
 	InitializeLocalVerts();
 }
 
+//-------------------------------------------------------------------------
 Beetle::~Beetle()
 {
 
 }
 
+//-------------------------------------------------------------------------
 void Beetle::Update(float deltaSeconds)
 {
 	//Keep locking orienting to player ship
@@ -38,6 +40,7 @@ void Beetle::Update(float deltaSeconds)
 	m_position += m_velocity * deltaSeconds;
 }
 
+//-------------------------------------------------------------------------
 void Beetle::Render() const
 {
 	Vertex tempWorldVerts[NUM_BEETLE_VERTS];
@@ -49,6 +52,7 @@ void Beetle::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_BEETLE_VERTS, tempWorldVerts);
 }
 
+//-------------------------------------------------------------------------
 void Beetle::TakeDamage(int m_damage)
 {
 	m_health -= m_damage;
@@ -58,6 +62,7 @@ void Beetle::TakeDamage(int m_damage)
 	}
 }
 
+//-------------------------------------------------------------------------
 void Beetle::InitializeLocalVerts()
 {
 	// Front body
@@ -130,6 +135,7 @@ void Beetle::InitializeLocalVerts()
 	}
 }
 
+//-------------------------------------------------------------------------
 void Beetle::Die()
 {
 	m_isDead = true;

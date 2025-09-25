@@ -36,6 +36,4 @@ private:
 
 private:
 	Vertex m_localVerts[NUM_ASTEROID_VERTS];
-	
-	
 };

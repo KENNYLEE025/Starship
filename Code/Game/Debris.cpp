@@ -10,7 +10,7 @@
 #include "Engine/Core/Rgba8.hpp"
 #include "Game/App.hpp"
 
-
+//-------------------------------------------------------------------------
 Debris::Debris(Game* owner, Vec2 const& startPos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds)
 	: Entity(owner, startPos, velocity)
 	, m_lifespanSeconds(lifetimeSeconds)
@@ -29,30 +29,30 @@ Debris::Debris(Game* owner, Vec2 const& startPos, Vec2 const& velocity, float ra
 	m_isGarbage = false;
 	m_isDead = false;
 
-	m_cosmeticRadius = getCosmeticRadius();
+	m_cosmeticRadius = CalculateCosmeticRadius();
 	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
 	m_angularVelocityDegrees = g_rng->RollRandomFloatInRange(-200.f, 200.f);
-
 
 	InitializeLocalVerts();
 }
 
+//-------------------------------------------------------------------------
 Debris::~Debris()
 {
 
 }
 
+//-------------------------------------------------------------------------
 void Debris::Update(float deltaSeconds)
 {
 	Entity::Update(deltaSeconds);
-	m_position += m_velocity * deltaSeconds;
-	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
  	if (m_ageSeconds > 2.0f)
 	{
 		Die();
 	}
 }
 
+//-------------------------------------------------------------------------
 void Debris::Render() const
 {
 	Vertex tempDebrisVerts[DEBRIS_NUM_VERTS];
@@ -67,7 +67,8 @@ void Debris::Render() const
 	g_engine->m_renderer->DrawVertexArray(DEBRIS_NUM_VERTS, tempDebrisVerts);
 }
 
-float Debris::getCosmeticRadius()
+//-------------------------------------------------------------------------
+float Debris::CalculateCosmeticRadius()
 {
 	float cosmeticRadius = 0.f;
 	float currentVertexRadius;
@@ -82,6 +83,7 @@ float Debris::getCosmeticRadius()
 	return cosmeticRadius;
 }
 
+//-------------------------------------------------------------------------
 void Debris::InitializeLocalVerts()
 {
 	// Get random radii for each point of debris

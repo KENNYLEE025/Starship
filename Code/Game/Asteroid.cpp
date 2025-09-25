@@ -1,6 +1,7 @@
 #include "Game/Asteroid.hpp"
 #include "Game/GameCommon.hpp"
 
+//-------------------------------------------------------------------------
 Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
@@ -12,10 +13,12 @@ Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	InitializeLocalVerts();
 }
 
+//-------------------------------------------------------------------------
 Asteroid::~Asteroid()
 {
 }
 
+//-------------------------------------------------------------------------
 void Asteroid::Update(float deltaSeconds)
 {
 	m_position += m_velocity * deltaSeconds;
@@ -24,6 +27,8 @@ void Asteroid::Update(float deltaSeconds)
     WrapPositionWithinScreen(m_position);
 }
 
+//-------------------------------------------------------------------------
+//TODO REFACTOR TO ENTITY CLASS
 void Asteroid::WrapPositionWithinScreen(Vec2& position)
 {
 	if (position.x + ASTEROID_COSMETIC_RADIUS < 0.f)
@@ -44,6 +49,8 @@ void Asteroid::WrapPositionWithinScreen(Vec2& position)
 	}
 }
 
+//-------------------------------------------------------------------------
+//TODO: REFACTOR FOR ENTITY CLASS
 void Asteroid::TakeDamage(int m_damage)
 {
 	m_health -= m_damage;
@@ -53,6 +60,7 @@ void Asteroid::TakeDamage(int m_damage)
     }
 }
 
+//-------------------------------------------------------------------------
 void Asteroid::Render() const
 {
 	Vertex tempAsteroidWorldVerts[NUM_ASTEROID_VERTS];
@@ -66,6 +74,7 @@ void Asteroid::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_ASTEROID_VERTS, tempAsteroidWorldVerts);
 }
 
+//-------------------------------------------------------------------------
 void Asteroid::InitializeLocalVerts()
 {
  	//Pre-compute random radii along each triangle-seam (at each outer vertex)
@@ -107,9 +116,9 @@ void Asteroid::InitializeLocalVerts()
  	{
  		m_localVerts[vertIndex].m_color = Rgba8(100, 100, 100, 255);
  	}
-	
 }
 
+//-------------------------------------------------------------------------
 void Asteroid::Die()
 {
     m_isDead = true; 

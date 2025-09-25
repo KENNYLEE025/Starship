@@ -3,6 +3,7 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Game/GameCommon.hpp"
 
+//-------------------------------------------------------------------------
 Entity::Entity(Game* owner, Vec2 const& startPos, Vec2 const& velocity)
 	: m_game(owner)
 	, m_position(startPos)
@@ -10,11 +11,13 @@ Entity::Entity(Game* owner, Vec2 const& startPos, Vec2 const& velocity)
 {
 }
 
+//-------------------------------------------------------------------------
 Entity::~Entity()
 {
 
 }
 
+//-------------------------------------------------------------------------
 bool Entity::IsOffscreen() const
 {
 	if (m_position.x > WORLD_SIZE_X + m_cosmeticRadius)	// If it goes off right side of the screen
@@ -32,11 +35,13 @@ bool Entity::IsOffscreen() const
 	return false;
 }
 
+//-------------------------------------------------------------------------
 Vec2 Entity::GetForwardNormal() const
 {
 	return Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees));
 }
 
+//-------------------------------------------------------------------------
 void Entity::DebugRender() const
 {
 	// Draw physics radius in cyan, cosmetic radius in magenta
@@ -54,16 +59,16 @@ void Entity::DebugRender() const
 	DebugDrawLine(m_position, green_end, 0.2f, Rgba8(255, 0, 0, 255));
 }
 
-bool Entity::isAlive() const
+//-------------------------------------------------------------------------
+bool Entity::IsAlive() const
 {
 	return m_isDead;
 }
 
+//-------------------------------------------------------------------------
 void Entity::Update(float deltaSeconds)
 {
 	m_ageSeconds += deltaSeconds;
-
 	m_position += m_velocity * deltaSeconds;
 	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
-
 }

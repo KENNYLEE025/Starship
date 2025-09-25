@@ -14,7 +14,7 @@ public:
 	virtual void DebugRender() const;
 
 	bool IsOffscreen() const;
-	bool isAlive() const;
+	bool IsAlive() const;
 	
 	Vec2 GetForwardNormal() const;
 

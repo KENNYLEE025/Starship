@@ -2,7 +2,8 @@ Kenny Lee - Starship Readme
 
 
 ToDo: 
-Finish upgrading wasp icon
+Code Refactoring
+
 Implement XBox controls
 
 Controls - Player Ship

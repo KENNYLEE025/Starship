@@ -3,6 +3,7 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 
+//-------------------------------------------------------------------------
 void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color)
 {
 	// Draw a ring centered at 'center', with radius 'radius' and thickness 'thickness'
@@ -61,6 +62,7 @@ void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 cons
 	}
 }
 
+//-------------------------------------------------------------------------
 void DebugDrawLine(Vec2 const& start, Vec2 const& end, float thickness, Rgba8 const& color)
 {
 	constexpr int NUM_TRIS = 2;

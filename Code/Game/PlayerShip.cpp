@@ -9,6 +9,7 @@
 #include "Game/Debris.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 
+//-------------------------------------------------------------------------
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
@@ -16,33 +17,36 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	m_cosmeticRadius = PLAYER_SHIP_COSMETIC_RADIUS;
 	m_position = startPos;
 	m_lives = 4;
+
 	InitializeLocalPlayerVerts(m_localVerts);
-	
-	
 }
 
+//-------------------------------------------------------------------------
 PlayerShip::~PlayerShip()
 {
 
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::Update(float deltaSeconds)
 {
-	// Entity::Update(deltaSeconds);
-	m_position += m_velocity * deltaSeconds;
+	Entity::Update(deltaSeconds);
+
 	if (m_lives == 0)
 	{
 		m_deltaSecondsSinceLastLifeDeath += deltaSeconds;
 	}
+
 	if (!m_game->m_tempPauseInput)
 	{
 		UpdateFromKeyboard();
 	}
-	ThrustAndTurn(deltaSeconds);
 
+	ThrustAndTurn(deltaSeconds);
 	BounceOffWalls();
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::Render() const
 {
 	if (m_isDead)
@@ -58,6 +62,7 @@ void PlayerShip::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, tempShipWorldVerts);
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::InitializeLocalPlayerVerts(Vertex* vertexArray)
 {
 	// Nose of Ship: D
@@ -91,6 +96,7 @@ void PlayerShip::InitializeLocalPlayerVerts(Vertex* vertexArray)
 	}
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::UpdateFromKeyboard()
 {
 	m_isTurningRight = g_engine->m_input->isKeyDown('F');
@@ -102,22 +108,26 @@ void PlayerShip::UpdateFromKeyboard()
 	}
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::Thrust(float deltaSeconds)
 {
 	Vec2 forwardNormal = GetForwardNormal();
 	m_velocity += forwardNormal * PLAYER_SHIP_ACCELERATION * deltaSeconds;
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::TurnLeft(float deltaSeconds)
 {
 	m_orientationDegrees += PLAYER_SHIP_TURN_SPEED * deltaSeconds;
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::TurnRight(float deltaSeconds)
 {
 	m_orientationDegrees -= PLAYER_SHIP_TURN_SPEED * deltaSeconds;
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::BounceOffWalls()
 {
 	if (m_position.x > WORLD_SIZE_X - m_physicsRadius)
@@ -142,6 +152,7 @@ void PlayerShip::BounceOffWalls()
 	}
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::Respawn()
 {
 	m_isDead = false;
@@ -150,6 +161,7 @@ void PlayerShip::Respawn()
 	m_orientationDegrees = 0.f;
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::ThrustAndTurn(float deltaSeconds)
 {
 	if (m_isTurningLeft)
@@ -166,6 +178,7 @@ void PlayerShip::ThrustAndTurn(float deltaSeconds)
 	}
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::FireBullet()
 {
 	Vec2 nosePos(1.f, 0.f);
@@ -175,6 +188,7 @@ void PlayerShip::FireBullet()
 	g_app->m_game->SpawnBullet(noseWorldPos, m_orientationDegrees);
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::Die()
 {
 	m_isDead = true;

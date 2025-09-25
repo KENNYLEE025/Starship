@@ -6,6 +6,7 @@
 #include "Game/PlayerShip.hpp"
 #include "App.hpp"
 
+//-------------------------------------------------------------------------
 Wasp::Wasp(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
@@ -15,11 +16,13 @@ Wasp::Wasp(Game* owner, Vec2 const& startPos)
 	InitializeLocalVerts();
 }
 
+//-------------------------------------------------------------------------
 Wasp::~Wasp()
 {
 
 }
 
+//-------------------------------------------------------------------------
 void Wasp::Die()
 {
 	m_isDead = true; 
@@ -28,6 +31,7 @@ void Wasp::Die()
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, WASP_PHYSICS_RADIUS * 0.8f, m_color, DEBRIS_LIFETIME_SECONDS);
 }
 
+//-------------------------------------------------------------------------
 void Wasp::TakeDamage(int m_damage)
 {
 	m_health -= m_damage;
@@ -37,6 +41,7 @@ void Wasp::TakeDamage(int m_damage)
 	}
 }
 
+//-------------------------------------------------------------------------
 void Wasp::Update(float deltaSeconds)
 {
 
@@ -69,6 +74,7 @@ void Wasp::Update(float deltaSeconds)
 	m_position += m_velocity * deltaSeconds;
 }
 
+//-------------------------------------------------------------------------
 void Wasp::Render() const 
 {
 	Vertex tempWorldVerts[NUM_WASP_VERTS];
@@ -81,6 +87,7 @@ void Wasp::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_WASP_VERTS, tempWorldVerts);
 }
 
+//-------------------------------------------------------------------------
 void Wasp::InitializeLocalVerts()
 {
 	// Head

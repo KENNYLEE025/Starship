@@ -1,5 +1,6 @@
 #include "Game/PulsingIcon.hpp"
 
+//-------------------------------------------------------------------------
 PulsingIcon::PulsingIcon()
 {
 	m_playColor = Rgba8(0, 255, 0, 255);
@@ -7,11 +8,13 @@ PulsingIcon::PulsingIcon()
 	m_isColorFading = true;
 }
 
+//-------------------------------------------------------------------------
 PulsingIcon::~PulsingIcon()
 {
 
 }
 
+//-------------------------------------------------------------------------
 void PulsingIcon::InitializeLocalPulsingIconVerts(Vertex* vertexArray)
 {
 	vertexArray[0].m_position = Vec3(9.f, 4.f, 0.f);
@@ -23,6 +26,7 @@ void PulsingIcon::InitializeLocalPulsingIconVerts(Vertex* vertexArray)
 	vertexArray[2].m_color = m_playColor;
 }
 
+//-------------------------------------------------------------------------
 void PulsingIcon::UpdatePulse()
 {
 	if (m_localVerts->m_color.g <= 255 && m_localVerts->m_color.g > 125 && m_isColorFading)
@@ -44,7 +48,5 @@ void PulsingIcon::UpdatePulse()
 		{
 			m_isColorFading = true;
 		}
-
 	}
 }
-

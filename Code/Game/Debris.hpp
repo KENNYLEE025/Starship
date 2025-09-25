@@ -3,8 +3,6 @@
 #include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 
-
-
 constexpr int NUM_DEBRIS_TRIS = 8;
 constexpr int DEBRIS_NUM_VERTS = NUM_DEBRIS_TRIS * 3;
 
@@ -18,7 +16,7 @@ public:
 	virtual void Render() const override;
 	virtual void Die() override { m_isDead = true; m_isGarbage = true; };
 
-	float getCosmeticRadius();
+	float CalculateCosmeticRadius();
 public:
 	float m_lifespanSeconds = 2.f;
 	Rgba8 m_color;
@@ -28,8 +26,7 @@ private:
 
 protected:
 	Vertex m_localVerts[DEBRIS_NUM_VERTS];
-	float m_radius = 1.f;
 	
+	float m_radius = 1.f;
 	float m_lifetimeSeconds = 2.0f;
-
 };
