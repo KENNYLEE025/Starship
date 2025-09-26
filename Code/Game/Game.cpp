@@ -565,7 +565,7 @@ void Game::UpdateInputFromKeyboard()
 		g_debugDraw = !g_debugDraw;
 	}
 
-	if (g_engine->m_input->wasKeyJustPressed('K'))
+	if (g_engine->m_input->wasKeyJustPressed('K') && !g_app->m_isPaused)
 	{
 		KillAllEnemies();
 	}
