@@ -10,11 +10,12 @@
 Beetle::Beetle(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
-	m_physicsRadius = BEETLE_PHYSICS_RADIUS;	// BEETLE_PHYSICS_RADIUS
-	m_cosmeticRadius = BEETLE_COSMETIC_RADIUS;	// BEETLE_COSMETIC_RADIUS;
 	m_position = startPos;
 
 	InitializeLocalVerts();
+
+	m_cosmeticRadius = CalculateCosmeticRadius(NUM_BEETLE_VERTS, m_localVerts);
+	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
 }
 
 //-------------------------------------------------------------------------

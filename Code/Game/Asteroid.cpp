@@ -11,6 +11,9 @@ Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	m_angularVelocityDegrees = g_rng->RollRandomFloatInRange(-200.f, 200.f);
 
 	InitializeLocalVerts();
+
+	m_cosmeticRadius = CalculateCosmeticRadius(NUM_ASTEROID_VERTS, m_localVerts);
+	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
 }
 
 //-------------------------------------------------------------------------

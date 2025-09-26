@@ -72,3 +72,19 @@ void Entity::Update(float deltaSeconds)
 	m_position += m_velocity * deltaSeconds;
 	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
 }
+
+//-------------------------------------------------------------------------
+float Entity::CalculateCosmeticRadius(int numVerts, Vertex* m_localVerts)
+{
+	float cosmeticRadius = 0.f;
+	float currentVertexRadius;
+	for (int debrisIndex = 0; debrisIndex < numVerts; debrisIndex++)
+	{
+		currentVertexRadius = GetDistance2D(Vec2(0.f, 0.f), Vec2(m_localVerts[debrisIndex].m_position.x, m_localVerts[debrisIndex].m_position.y));
+		if (currentVertexRadius > cosmeticRadius)
+		{
+			cosmeticRadius = currentVertexRadius;
+		}
+	}
+	return cosmeticRadius;
+}

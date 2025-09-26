@@ -8,11 +8,12 @@
 Bullet::Bullet(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
-	m_physicsRadius = BULLET_PHYSICS_RADIUS;
-	m_cosmeticRadius = BULLET_COSMETIC_RADIUS;
 	m_velocity = GetForwardNormal() * BULLET_SPEED;
 
 	InitializeLocalVerts();
+
+	m_cosmeticRadius = CalculateCosmeticRadius(NUM_BULLET_VERTS, m_localVerts);
+	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
 }
 
 Bullet::~Bullet()

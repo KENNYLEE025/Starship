@@ -10,10 +10,11 @@
 Wasp::Wasp(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
-	m_physicsRadius = WASP_PHYSICS_RADIUS;
-	m_cosmeticRadius = WASP_COSMETIC_RADIUS;
 	m_position = startPos;
 	InitializeLocalVerts();
+
+	m_cosmeticRadius = CalculateCosmeticRadius(NUM_WASP_VERTS, m_localVerts);
+	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
 }
 
 //-------------------------------------------------------------------------

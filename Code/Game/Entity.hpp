@@ -2,6 +2,7 @@
 
 #include "Game/Game.hpp"
 #include "Engine/Math/Vec2.hpp"
+
 class Entity
 {
 public:
@@ -13,6 +14,8 @@ public:
 	virtual void Die() = 0;
 	virtual void DebugRender() const;
 
+	float CalculateCosmeticRadius(int numVerts, Vertex* m_localVerts);
+	
 	bool IsOffscreen() const;
 	bool IsAlive() const;
 	

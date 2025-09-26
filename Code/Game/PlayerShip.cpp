@@ -13,12 +13,14 @@
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
-	m_physicsRadius = PLAYER_SHIP_PHYSICS_RADIUS;
-	m_cosmeticRadius = PLAYER_SHIP_COSMETIC_RADIUS;
 	m_position = startPos;
 	m_lives = 4;
-
+	
 	InitializeLocalPlayerVerts(m_localVerts);
+
+	m_cosmeticRadius = CalculateCosmeticRadius(NUM_SHIP_VERTS, m_localVerts);
+	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
+
 }
 
 //-------------------------------------------------------------------------
