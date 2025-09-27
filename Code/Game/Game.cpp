@@ -299,13 +299,13 @@ void Game::CheckShipVsBeetlesCollision()
 		if (beetle && m_playerShip && !m_playerShip->m_isDead
 			&& DoDiscsOverlap(beetle->m_position, BEETLE_PHYSICS_RADIUS, m_playerShip->m_position, PLAYER_SHIP_PHYSICS_RADIUS))
 		{
-			BeetleShipCollision(*beetle, *m_playerShip);
+			HandleShipBeetleCollision(*beetle, *m_playerShip);
 		}
 	}
 }
 
 //-------------------------------------------------------------------------
-void Game::BeetleShipCollision([[maybe_unused]] Beetle& beetle, PlayerShip& ship)
+void Game::HandleShipBeetleCollision([[maybe_unused]] Beetle& beetle, PlayerShip& ship)
 {
 	//TODO : TAKE DAMAGE
 	ship.Die();
@@ -320,13 +320,13 @@ void Game::CheckShipVsWaspsCollision()
 		if (wasp && m_playerShip && !m_playerShip->m_isDead
 			&& DoDiscsOverlap(wasp->m_position, WASP_PHYSICS_RADIUS, m_playerShip->m_position, PLAYER_SHIP_PHYSICS_RADIUS))
 		{
-			WaspShipCollision(*wasp, *m_playerShip);
+			HandleShipWaspCollision(*wasp, *m_playerShip);
 		}
 	}
 }
 
 //-------------------------------------------------------------------------
-void Game::WaspShipCollision([[maybe_unused]] Wasp& wasp, PlayerShip& ship)
+void Game::HandleShipWaspCollision([[maybe_unused]] Wasp& wasp, PlayerShip& ship)
 {
 	//TODO : TAKE DAMAGE
 	ship.Die();
@@ -433,6 +433,14 @@ void Game::DeleteEntities()
 		{
 			delete m_debris[i];
 			m_debris[i] = nullptr;
+		}
+	}
+	for (int i = 0; i < MAX_WASPS; i++)
+	{
+		if (m_wasps[i])
+		{
+			delete m_wasps[i];
+			m_wasps[i] = nullptr;
 		}
 	}
 }

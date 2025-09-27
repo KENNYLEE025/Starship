@@ -67,20 +67,23 @@ public:
 	int m_livesIcons = 1;
 
 protected:
-	void CheckShipVsAsteroidsCollision();
-	void HandleShipAsteroidCollision(Asteroid& asteroid, PlayerShip& ship);
-	void CheckShipVsBeetlesCollision();
-	void BeetleShipCollision(Beetle& beetle, PlayerShip& ship);
-	void CheckShipVsWaspsCollision();
-	void WaspShipCollision(Wasp& wasp, PlayerShip& ship);
-	
 	void CollisionCheck();
+
 	void CheckBulletsVsAsteroidsCollision();
-	void HandleBulletAsteroidCollision(Bullet& bullet, Asteroid& asteroid);
 	void CheckBulletsVsBeetlesCollision();
-	void HandleBulletBeetleCollision(Bullet& bullet, Beetle& beetle);
 	void CheckBulletsVsWaspsCollision();
+
+	void HandleBulletAsteroidCollision(Bullet& bullet, Asteroid& asteroid);
+	void HandleBulletBeetleCollision(Bullet& bullet, Beetle& beetle);
 	void HandleBulletWaspCollision(Bullet& bullet, Wasp& wasp);
+
+	void CheckShipVsAsteroidsCollision();
+	void CheckShipVsBeetlesCollision();
+	void CheckShipVsWaspsCollision();
+
+	void HandleShipAsteroidCollision(Asteroid& asteroid, PlayerShip& ship);
+	void HandleShipBeetleCollision(Beetle& beetle, PlayerShip& ship);
+	void HandleShipWaspCollision(Wasp& wasp, PlayerShip& ship);
 
 	void UpdateEntities(float deltaSeconds);
 	void UpdateAttractMode(float deltaSeconds);
