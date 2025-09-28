@@ -27,7 +27,7 @@ public:
 
 	void TurnLeft(float deltaSeconds);
 	void TurnRight(float deltaSeconds);
-	void Thrust(float deltaSeconds);
+	void Thrust(float deltaSeconds, float acceleration);
 	void BounceOffWalls();
 	void Respawn();
 

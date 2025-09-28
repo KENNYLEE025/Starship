@@ -582,6 +582,7 @@ void Game::UpdateInputFromKeyboard()
 //-------------------------------------------------------------------------
 void Game::UpdateInputFromController(float deltaSeconds)
 {
+	deltaSeconds = deltaSeconds;
 	for (int controllerIndex = 0; controllerIndex < NUM_XBOX_CONTROLLERS; controllerIndex++)
 	{
 		XBoxController controller = g_engine->m_input->GetController(controllerIndex);
@@ -614,7 +615,12 @@ void Game::UpdateAttractMode(float deltaSeconds)
 		m_isFirstFrameAttractionScreen = false;
 	}
 
-	if ((g_engine->m_input->wasKeyJustPressed(' ') || g_engine->m_input->wasKeyJustPressed('N')) && m_isAttractMode == true)
+	XBoxController const& controller = g_engine->m_input->GetController(0);
+	if (((g_engine->m_input->wasKeyJustPressed(' ') 
+		|| g_engine->m_input->wasKeyJustPressed('N')
+		|| controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_START) 
+		|| controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_A)
+		&& m_isAttractMode == true)))
 	{
 		m_tempPauseInput = true;
 		if (m_pulsingIcon) 

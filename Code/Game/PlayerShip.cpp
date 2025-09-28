@@ -129,6 +129,7 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 		if (leftStickMagnitude > 0.f)
 		{
 			m_orientationDegrees = controller.GetLeftJoystick().GetOrientationDegrees();
+			Thrust(deltaSeconds, PLAYER_SHIP_ACCELERATION * leftStickMagnitude);
 		}
 
 		if (controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_A))
@@ -145,10 +146,10 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 }
 
 //-------------------------------------------------------------------------
-void PlayerShip::Thrust(float deltaSeconds)
+void PlayerShip::Thrust(float deltaSeconds, float acceleration)
 {
 	Vec2 forwardNormal = GetForwardNormal();
-	m_velocity += forwardNormal * PLAYER_SHIP_ACCELERATION * deltaSeconds;
+	m_velocity += forwardNormal * acceleration * deltaSeconds;
 }
 
 //-------------------------------------------------------------------------
@@ -200,6 +201,7 @@ void PlayerShip::Respawn()
 //-------------------------------------------------------------------------
 void PlayerShip::ThrustAndTurn(float deltaSeconds)
 {
+	float acceleration = PLAYER_SHIP_ACCELERATION;
 	if (m_isTurningLeft)
 	{
 		TurnLeft(deltaSeconds);
@@ -210,7 +212,7 @@ void PlayerShip::ThrustAndTurn(float deltaSeconds)
 	}
 	if (m_isThrusting)
 	{
-		Thrust(deltaSeconds);
+		Thrust(deltaSeconds, acceleration);
 	}
 }
 
