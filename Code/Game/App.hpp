@@ -27,7 +27,9 @@ public:
 	void SetIsQuitting();
 	bool IsQuitting() const;
 
+
 	void UpdateInputFromKeyboard();
+	void UpdateInputFromController(float deltaSeconds);
 
 public:
 	Game*	m_game = nullptr;

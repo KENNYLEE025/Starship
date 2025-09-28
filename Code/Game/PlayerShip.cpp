@@ -8,6 +8,8 @@
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Game/Debris.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
+#include "Engine/Input/XBoxController.hpp"
+#include "Engine/Input/XBoxButtonID.hpp"
 
 //-------------------------------------------------------------------------
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
@@ -42,6 +44,7 @@ void PlayerShip::Update(float deltaSeconds)
 	if (!m_game->m_tempPauseInput)
 	{
 		UpdateFromKeyboard();
+		UpdateFromController(deltaSeconds);
 	}
 
 	ThrustAndTurn(deltaSeconds);
@@ -107,6 +110,37 @@ void PlayerShip::UpdateFromKeyboard()
 	if (g_engine->m_input->wasKeyJustPressed(' ') && !m_isDead && !g_app->m_isPaused)
 	{
  		FireBullet();
+	}
+}
+
+//-------------------------------------------------------------------------
+void PlayerShip::UpdateFromController(float deltaSeconds)
+{
+	XBoxController const& controller = g_engine->m_input->GetController(0);
+	
+	if (!m_game->m_isAttractMode)
+	{
+		if (m_isDead && controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_START) && m_lives > 0)
+		{
+			Respawn();
+		}
+
+		float leftStickMagnitude = controller.GetLeftJoystick().GetMagnitude();
+		if (leftStickMagnitude > 0.f)
+		{
+			m_orientationDegrees = controller.GetLeftJoystick().GetOrientationDegrees();
+		}
+
+		if (controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_A))
+		{
+			Vec2 forwardNormal = GetForwardNormal();
+			Vec2 nosePosition = m_position + (forwardNormal * 1.f);
+			m_game->SpawnBullet(nosePosition, m_orientationDegrees);
+		}
+	}
+	else
+	{
+		return;
 	}
 }
 

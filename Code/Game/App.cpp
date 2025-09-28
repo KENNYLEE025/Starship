@@ -76,6 +76,7 @@ bool App::IsQuitting() const
 void App::Update(float deltaSeconds)
 {
 	UpdateInputFromKeyboard();
+	UpdateInputFromController(deltaSeconds);
 	m_game->Update(deltaSeconds);
 }
 
@@ -89,6 +90,12 @@ void App::Render() const
 
 	m_game->Render();
 	g_engine->m_renderer->EndCamera(*m_gameCamera);
+}
+
+//-------------------------------------------------------------------------
+void App::UpdateInputFromController(float deltaSeconds)
+{
+	m_game->UpdateInputFromController(deltaSeconds);
 }
 
 //-------------------------------------------------------------------------

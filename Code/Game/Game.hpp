@@ -32,8 +32,10 @@ public:
 	void CheckLastLifeLost();
 
 	void Update(float deltaSeconds);
-	void UpdateInputFromKeyboard();
 	void UpdateWaves();
+
+	void UpdateInputFromKeyboard();
+	void UpdateInputFromController(float deltaSeconds);
 
 	void DeleteEntities();
 	void Render() const;

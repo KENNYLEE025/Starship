@@ -580,6 +580,32 @@ void Game::UpdateInputFromKeyboard()
 }
 
 //-------------------------------------------------------------------------
+void Game::UpdateInputFromController(float deltaSeconds)
+{
+	for (int controllerIndex = 0; controllerIndex < NUM_XBOX_CONTROLLERS; controllerIndex++)
+	{
+		XBoxController controller = g_engine->m_input->GetController(controllerIndex);
+		if (controller.IsConnected())
+		{
+			if (controller.WasButtonJustPressed(XBOX_BUTTON_START) && !m_isAttractMode && !m_disableRespawn)
+			{
+				if (m_playerShip->m_isDead)
+				{
+					delete m_pulsingIcon;
+					m_pulsingIcon = nullptr;
+					Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
+					m_playerShip->m_isDead = false;
+					m_playerShip->m_position = worldCenter;
+					m_playerShip->m_velocity = Vec2(0.f, 0.f);
+					m_playerShip->m_orientationDegrees = 0.f;
+					m_livesIcons--;
+				}
+			}
+		}
+	}
+}
+
+//-------------------------------------------------------------------------
 void Game::UpdateAttractMode(float deltaSeconds)
 {
 	if (m_isFirstFrameAttractionScreen)

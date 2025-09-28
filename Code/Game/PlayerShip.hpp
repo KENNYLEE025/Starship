@@ -23,6 +23,7 @@ public:
 	virtual void Die() override;
 	
 	void UpdateFromKeyboard();
+	void UpdateFromController(float deltaSeconds);
 
 	void TurnLeft(float deltaSeconds);
 	void TurnRight(float deltaSeconds);
