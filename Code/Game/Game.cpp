@@ -423,8 +423,8 @@ void Game::DeleteEntities()
 	{
 		if (m_beetles[i])
 		{
-			delete m_bullets[i];
-			m_bullets[i] = nullptr;
+			delete m_beetles[i];
+			m_beetles[i] = nullptr;
 		}
 	}
 	for (int i = 0; i < MAX_DEBRIS; i++)
@@ -460,7 +460,6 @@ void Game::Update(float deltaSeconds)
 		return;
 	}
 
-	//TODO Add XBox controller support
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
 	{
 		m_isAttractMode = true;
