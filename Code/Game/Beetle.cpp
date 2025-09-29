@@ -1,11 +1,11 @@
 #include "Game/Beetle.hpp"
 
+#include "Game/App.hpp"
+#include "Game/PlayerShip.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/Vec2.hpp"
 #include "Engine/Renderer/Renderer.hpp"
-#include "Game/App.hpp"
-#include "Game/PlayerShip.hpp"
 
 //-------------------------------------------------------------------------
 Beetle::Beetle(Game* owner, Vec2 const& startPos)

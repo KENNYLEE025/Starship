@@ -1,9 +1,9 @@
 #include "Game/Bullet.hpp"
 
+#include "Game/App.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Renderer/Renderer.hpp"
-#include "Game/App.hpp"
 
 //TODO: UNCOMMENT AFTER FUNCTIONALITY WORKS
 Bullet::Bullet(Game* owner, Vec2 const& startPos)

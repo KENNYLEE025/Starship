@@ -1,5 +1,9 @@
 #include "Game/Debris.hpp"
 
+#include "Game/App.hpp"
+#include "Game/Entity.hpp"
+#include "Game/Game.hpp"
+#include "Game/GameCommon.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Core/Rgba8.hpp"
 #include "Engine/Core/Vertex.hpp"
@@ -7,10 +11,6 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Renderer/Renderer.hpp"
-#include "Game/App.hpp"
-#include "Game/Entity.hpp"
-#include "Game/Game.hpp"
-#include "Game/GameCommon.hpp"
 
 //-------------------------------------------------------------------------
 Debris::Debris(Game* owner, Vec2 const& startPos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds)

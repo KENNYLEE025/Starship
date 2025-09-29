@@ -1,6 +1,14 @@
 
 #include "Game/Game.hpp"
 
+#include "Game/App.hpp"
+#include "Game/Asteroid.hpp"
+#include "Game/Beetle.hpp"
+#include "Game/Bullet.hpp"
+#include "Game/Debris.hpp"
+#include "Game/PlayerShip.hpp"
+#include "Game/PulsingIcon.hpp"
+#include "Game/Wasp.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Core/Rgba8.hpp"
 #include "Engine/Core/VertexUtils.hpp"
@@ -10,14 +18,6 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Math/Vec2.hpp"
-#include "Game/App.hpp"
-#include "Game/Asteroid.hpp"
-#include "Game/Beetle.hpp"
-#include "Game/Bullet.hpp"
-#include "Game/Debris.hpp"
-#include "Game/PlayerShip.hpp"
-#include "Game/PulsingIcon.hpp"
-#include "Game/Wasp.hpp"
 
 //-------------------------------------------------------------------------
 Game::Game()
