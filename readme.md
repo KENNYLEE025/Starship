@@ -1,19 +1,17 @@
 Kenny Lee - Starship Readme
 
-
-ToDo: 
-Code Refactoring
-
-Implement XBox controls
-
-Controls - Player Ship
+Controls - Player Ship - Keyboard
 E		- Thrust Forward
 S		- Rotate Left
 F		- Rotate Right
-Space	- Fire Bullet (or print out error if there are more than 20 bullets in the screen)
+Space	- Fire Bullet (or print out error if there are more than 100 bullets in the screen)
 N		- Spawns new playership if there are more player lives
 
-Controls - System
+Controls - Player Ship - Xbox Controller
+Thumbstick Left - Orients and thrusts at the direction the thumbstick is pointing (the magnitude of the thumbstick determines the acceleration)
+A Button - Fire Bullet (or print out error if there are more than 100 bullets in the screen)
+
+Controls - System - Keyboard
 F1 		- Toggle debug mode 
 			Draws a gray line from Player ship to the other entities
 			For each entity,
@@ -30,6 +28,11 @@ N		- When in the Attraction screen, starts a new game
 Space   - When in the Attraction screen, starts a new game
 ESC		- If pressed in game, stops the game and goes to the Attraction screen.
 		  If pressed in Attraction screen, exits the game and terminates the program. 
+
+Controls - System - Xbox Controller
+Start Button - If pressed in game, respawns the player ship if there are more player lives.
+			   If pressed in Attraction screen, starts a new game.
+A Button - If pressed in attraction screen, starts a new game.
 
 Notes
 - You can fire up to 100 bullets at a time before an error pops up

@@ -1,4 +1,5 @@
 #include "Game/Entity.hpp"
+
 #include "Engine/Core/Rgba8.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Game/GameCommon.hpp"

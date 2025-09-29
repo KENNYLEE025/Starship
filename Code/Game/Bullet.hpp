@@ -1,7 +1,7 @@
 #pragma once
-#include "Game/GameCommon.hpp"
-#include "Game/Entity.hpp"
 #include "Engine/Core/Vertex.hpp"
+#include "Game/Entity.hpp"
+#include "Game/GameCommon.hpp"
 
 constexpr int NUM_BULLET_TRIS = 2;
 constexpr int NUM_BULLET_VERTS = NUM_BULLET_TRIS * 3;

@@ -1,6 +1,6 @@
 #pragma once
-#include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
+#include "Game/Entity.hpp"
 
 constexpr int NUM_WASP_TRIS = 10;
 constexpr int NUM_WASP_VERTS = NUM_WASP_TRIS * 3;

@@ -1,10 +1,11 @@
 #include "Game/Wasp.hpp"
+
 #include "Engine/Core/Engine.hpp"
-#include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Math/MathUtils.hpp"
+#include "Engine/Renderer/Renderer.hpp"
+#include "Game/App.hpp"
 #include "Game/GameCommon.hpp"
 #include "Game/PlayerShip.hpp"
-#include "App.hpp"
 
 //-------------------------------------------------------------------------
 Wasp::Wasp(Game* owner, Vec2 const& startPos)

@@ -1,8 +1,9 @@
 #pragma once
+
+#include "Engine/Core/Rgba8.hpp"
 #include "Engine/Core/Vertex.hpp"
 #include "Game/Entity.hpp"
 #include "Game/GameCommon.hpp"
-#include "Engine/Core/Rgba8.hpp"
 
 constexpr int NUM_SHIP_TRIS = 5;
 constexpr int NUM_SHIP_VERTS = NUM_SHIP_TRIS * 3;

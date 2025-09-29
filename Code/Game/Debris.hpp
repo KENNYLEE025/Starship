@@ -1,7 +1,7 @@
 #pragma once
-#include "Game/GameCommon.hpp"
-#include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
+#include "Game/Entity.hpp"
+#include "Game/GameCommon.hpp"
 
 constexpr int NUM_DEBRIS_TRIS = 8;
 constexpr int DEBRIS_NUM_VERTS = NUM_DEBRIS_TRIS * 3;

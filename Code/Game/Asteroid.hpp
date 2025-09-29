@@ -1,12 +1,11 @@
 #pragma once
-#include "Game/Entity.hpp"
-#include "Engine/Core/VertexUtils.hpp"
-#include "Game/GameCommon.hpp"
-#include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Core/Engine.hpp"
-#include "Game/App.hpp"
+#include "Engine/Core/VertexUtils.hpp"
 #include "Engine/Math/MathUtils.hpp"
-
+#include "Engine/Renderer/Renderer.hpp"
+#include "Game/App.hpp"
+#include "Game/Entity.hpp"
+#include "Game/GameCommon.hpp"
 
 constexpr int NUM_ASTEROID_SIDES = 16;						// How many sides (triangles) the asteroid has
 constexpr int NUM_ASTEROID_TRIS = NUM_ASTEROID_SIDES;

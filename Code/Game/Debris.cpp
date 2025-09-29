@@ -1,14 +1,15 @@
-#include "Game/Entity.hpp"
 #include "Game/Debris.hpp"
+
+#include "Engine/Core/Engine.hpp"
+#include "Engine/Core/Rgba8.hpp"
+#include "Engine/Core/Vertex.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 #include "Engine/Math/MathUtils.hpp"
-#include "Engine/Core/Vertex.hpp"
-#include "Engine/Core/Engine.hpp"
-#include "Engine/Renderer/Renderer.hpp"
-#include "Game/Game.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
-#include "Engine/Core/Rgba8.hpp"
+#include "Engine/Renderer/Renderer.hpp"
 #include "Game/App.hpp"
+#include "Game/Entity.hpp"
+#include "Game/Game.hpp"
 #include "Game/GameCommon.hpp"
 
 //-------------------------------------------------------------------------
