@@ -132,11 +132,9 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 			Thrust(deltaSeconds, PLAYER_SHIP_ACCELERATION * leftStickMagnitude);
 		}
 
-		if (controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_A))
+		if (controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_A) && !m_isDead)
 		{
-			Vec2 forwardNormal = GetForwardNormal();
-			Vec2 nosePosition = m_position + (forwardNormal * 1.f);
-			m_game->SpawnBullet(nosePosition, m_orientationDegrees);
+			FireBullet();
 		}
 	}
 	else
