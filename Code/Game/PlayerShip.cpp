@@ -201,7 +201,6 @@ void PlayerShip::Respawn()
 //-------------------------------------------------------------------------
 void PlayerShip::ThrustAndTurn(float deltaSeconds)
 {
-	float acceleration = PLAYER_SHIP_ACCELERATION;
 	if (m_isTurningLeft)
 	{
 		TurnLeft(deltaSeconds);
@@ -212,7 +211,7 @@ void PlayerShip::ThrustAndTurn(float deltaSeconds)
 	}
 	if (m_isThrusting)
 	{
-		Thrust(deltaSeconds, acceleration);
+		Thrust(deltaSeconds, PLAYER_SHIP_ACCELERATION);
 	}
 }
 
