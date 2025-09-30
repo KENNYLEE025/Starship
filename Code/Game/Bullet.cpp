@@ -36,7 +36,7 @@ void Bullet::Die()
 void Bullet::Update(float deltaSeconds)
 {
 	Entity::Update(deltaSeconds);
-	//m_position += m_velocity * deltaSeconds;
+
 	if (IsOffscreen())
 	{
 		m_willSpawnDebris = false;
