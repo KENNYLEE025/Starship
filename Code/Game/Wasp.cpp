@@ -13,7 +13,10 @@ Wasp::Wasp(Game* owner, Vec2 const& startPos)
 {
 	m_position = startPos;
 	InitializeLocalVerts();
+	
 	m_health = 2;
+	m_damage = 1;
+
 	m_cosmeticRadius = CalculateCosmeticRadius(NUM_WASP_VERTS, m_localVerts);
 	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
 }

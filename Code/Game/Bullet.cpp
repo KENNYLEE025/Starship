@@ -12,6 +12,7 @@ Bullet::Bullet(Game* owner, Vec2 const& startPos)
 	m_velocity = GetForwardNormal() * BULLET_SPEED;
 
 	m_health = 1;
+	m_damage = 1;
 
 	InitializeLocalVerts();
 

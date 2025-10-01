@@ -18,7 +18,8 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 {
 	m_position = startPos;
 	m_lives = 4;
-	
+	m_damage = 1;
+
 	InitializeLocalPlayerVerts(m_localVerts);
 
 	m_cosmeticRadius = CalculateCosmeticRadius(NUM_SHIP_VERTS, m_localVerts);

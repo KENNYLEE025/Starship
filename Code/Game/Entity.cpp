@@ -19,9 +19,9 @@ Entity::~Entity()
 }
 
 //-------------------------------------------------------------------------
-void Entity::TakeDamage(int m_damage)
+void Entity::TakeDamage(int damage)
 {
-	m_health -= m_damage;
+	m_health -= damage;
 	if (m_health <= 0)
 	{
 		Die();

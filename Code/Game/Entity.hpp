@@ -36,6 +36,7 @@ public:
 	float	m_cosmeticRadius			= 10.f;
 	
 	int		m_health					= 1;
+	int		m_damage					= 1;
 	bool	m_isDead					= false;
 	bool	m_isGarbage					= false;
 

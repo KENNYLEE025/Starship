@@ -13,6 +13,7 @@ Beetle::Beetle(Game* owner, Vec2 const& startPos)
 {
 	m_position = startPos;
 	m_health = 3;
+	m_damage = 1;
 
 	InitializeLocalVerts();
 
