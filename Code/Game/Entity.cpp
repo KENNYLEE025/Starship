@@ -18,6 +18,7 @@ Entity::~Entity()
 
 }
 
+//-------------------------------------------------------------------------
 void Entity::TakeDamage(int m_damage)
 {
 	m_health -= m_damage;
@@ -73,6 +74,27 @@ void Entity::DebugRender() const
 bool Entity::IsAlive() const
 {
 	return m_isDead;
+}
+
+//-------------------------------------------------------------------------
+void Entity::WrapPositionWithinScreen(Vec2& position, float cosmeticRadius)
+{
+	if (position.x + cosmeticRadius < 0.f)
+	{
+		position.x += WORLD_SIZE_X + (cosmeticRadius * 2.0f);
+	}
+	else if (position.x - cosmeticRadius > WORLD_SIZE_X)
+	{
+		position.x -= WORLD_SIZE_X + (cosmeticRadius * 2.0f);
+	}
+	if (position.y + cosmeticRadius < 0.f)
+	{
+		position.y += WORLD_SIZE_Y + (cosmeticRadius * 2.0f);
+	}
+	else if (position.y - cosmeticRadius > WORLD_SIZE_Y)
+	{
+		position.y -= WORLD_SIZE_Y + (cosmeticRadius * 2.0f);
+	}
 }
 
 //-------------------------------------------------------------------------

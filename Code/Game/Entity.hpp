@@ -20,6 +20,8 @@ public:
 	bool IsOffscreen() const;
 	bool IsAlive() const;
 	
+	void WrapPositionWithinScreen(Vec2& position, float cosmeticRadius);
+
 	Vec2 GetForwardNormal() const;
 
 public:
