@@ -21,11 +21,6 @@ public:
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
 
-	void TakeDamage(int m_damage);
-
-public:
-	int m_health = 3;
-
 protected:
 	Rgba8 m_color = Rgba8(100, 100, 100, 255);
 

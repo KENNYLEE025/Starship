@@ -13,7 +13,7 @@ Wasp::Wasp(Game* owner, Vec2 const& startPos)
 {
 	m_position = startPos;
 	InitializeLocalVerts();
-
+	m_health = 2;
 	m_cosmeticRadius = CalculateCosmeticRadius(NUM_WASP_VERTS, m_localVerts);
 	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
 }
@@ -31,16 +31,6 @@ void Wasp::Die()
 	m_isGarbage = true;
 	int debrisCount = g_rng->RollRandomIntInRange(3, 12);
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, WASP_PHYSICS_RADIUS * 0.8f, m_color, DEBRIS_LIFETIME_SECONDS);
-}
-
-//-------------------------------------------------------------------------
-void Wasp::TakeDamage(int m_damage)
-{
-	m_health -= m_damage;
-	if (m_health <= 0)
-	{
-		Die();
-	}
 }
 
 //-------------------------------------------------------------------------

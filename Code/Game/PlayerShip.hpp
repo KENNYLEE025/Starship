@@ -43,7 +43,4 @@ protected:
 	bool	m_isTurningLeft		= false;
 	bool	m_isTurningRight	= false;
 	bool	m_isThrusting		= false;
-
-	
-
 };

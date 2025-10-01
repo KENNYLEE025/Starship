@@ -12,6 +12,7 @@ Beetle::Beetle(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
 	m_position = startPos;
+	m_health = 3;
 
 	InitializeLocalVerts();
 
@@ -54,15 +55,6 @@ void Beetle::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_BEETLE_VERTS, tempWorldVerts);
 }
 
-//-------------------------------------------------------------------------
-void Beetle::TakeDamage(int m_damage)
-{
-	m_health -= m_damage;
-	if (m_health == 0)
-	{
-		Die();
-	}
-}
 
 //-------------------------------------------------------------------------
 void Beetle::InitializeLocalVerts()

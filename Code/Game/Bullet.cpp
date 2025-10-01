@@ -44,6 +44,7 @@ void Bullet::Update(float deltaSeconds)
 	}
 	if (m_ageSeconds > 2.0f)
 	{
+		m_willSpawnDebris = false;
 		Die();
 	}
 }

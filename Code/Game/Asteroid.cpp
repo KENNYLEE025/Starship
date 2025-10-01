@@ -9,6 +9,7 @@ Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	m_cosmeticRadius = ASTEROID_COSMETIC_RADIUS;
 	m_position = startPos;
 	m_angularVelocityDegrees = g_rng->RollRandomFloatInRange(-200.f, 200.f);
+    m_health = 3;
 
 	InitializeLocalVerts();
 
@@ -24,9 +25,7 @@ Asteroid::~Asteroid()
 //-------------------------------------------------------------------------
 void Asteroid::Update(float deltaSeconds)
 {
-	m_position += m_velocity * deltaSeconds;
-	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
-
+    Entity::Update(deltaSeconds);
     WrapPositionWithinScreen(m_position);
 }
 
@@ -50,17 +49,6 @@ void Asteroid::WrapPositionWithinScreen(Vec2& position)
 	{
 		position.y -= WORLD_SIZE_Y + (ASTEROID_COSMETIC_RADIUS * 2);
 	}
-}
-
-//-------------------------------------------------------------------------
-//TODO: REFACTOR FOR ENTITY CLASS
-void Asteroid::TakeDamage(int m_damage)
-{
-	m_health -= m_damage;
-    if (m_health <= 0)
-    {
-        Die();
-    }
 }
 
 //-------------------------------------------------------------------------

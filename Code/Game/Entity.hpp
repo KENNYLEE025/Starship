@@ -12,6 +12,7 @@ public:
 	virtual void Update(float deltaSeconds);
 	virtual void Render() const = 0;
 	virtual void Die() = 0;
+	virtual void TakeDamage(int m_damage);
 	virtual void DebugRender() const;
 
 	float CalculateCosmeticRadius(int numVerts, Vertex* m_localVerts);

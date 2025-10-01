@@ -8,78 +8,87 @@
     <Filter Include="Gameplay">
       <UniqueIdentifier>{83368451-46cf-4881-b6de-0278c99caf93}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Gameplay\GameHandler">
+      <UniqueIdentifier>{63d4efea-42fe-425a-b3f5-1df93b2407ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\MenuSprites">
+      <UniqueIdentifier>{7981907b-a3bc-4068-b66c-b89bee2ef4ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\GameSprites">
+      <UniqueIdentifier>{9b4c961d-1760-46cb-9a3c-543dbf640fa7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main_Windows.cpp">
       <Filter>Framework</Filter>
     </ClCompile>
-    <ClCompile Include="PlayerShip.cpp">
-      <Filter>Gameplay</Filter>
-    </ClCompile>
-    <ClCompile Include="App.cpp">
-      <Filter>Gameplay</Filter>
-    </ClCompile>
-    <ClCompile Include="Asteroid.cpp">
-      <Filter>Gameplay</Filter>
-    </ClCompile>
-    <ClCompile Include="Bullet.cpp">
-      <Filter>Gameplay</Filter>
-    </ClCompile>
-    <ClCompile Include="Entity.cpp">
-      <Filter>Gameplay</Filter>
-    </ClCompile>
-    <ClCompile Include="Game.cpp">
-      <Filter>Gameplay</Filter>
-    </ClCompile>
-    <ClCompile Include="GameCommon.cpp">
-      <Filter>Gameplay</Filter>
+    <ClCompile Include="Beetle.cpp">
+      <Filter>Gameplay\GameSprites</Filter>
     </ClCompile>
     <ClCompile Include="Wasp.cpp">
-      <Filter>Gameplay</Filter>
+      <Filter>Gameplay\GameSprites</Filter>
     </ClCompile>
-    <ClCompile Include="Beetle.cpp">
-      <Filter>Gameplay</Filter>
+    <ClCompile Include="App.cpp">
+      <Filter>Gameplay\GameHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="Game.cpp">
+      <Filter>Gameplay\GameHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="GameCommon.cpp">
+      <Filter>Gameplay\GameHandler</Filter>
     </ClCompile>
     <ClCompile Include="PulsingIcon.cpp">
-      <Filter>Gameplay</Filter>
+      <Filter>Gameplay\MenuSprites</Filter>
+    </ClCompile>
+    <ClCompile Include="Asteroid.cpp">
+      <Filter>Gameplay\GameSprites</Filter>
+    </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>Gameplay\GameSprites</Filter>
     </ClCompile>
     <ClCompile Include="Debris.cpp">
-      <Filter>Gameplay</Filter>
+      <Filter>Gameplay\GameSprites</Filter>
+    </ClCompile>
+    <ClCompile Include="Entity.cpp">
+      <Filter>Gameplay\GameSprites</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerShip.cpp">
+      <Filter>Gameplay\GameSprites</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="PlayerShip.hpp">
-      <Filter>Gameplay</Filter>
-    </ClInclude>
-    <ClInclude Include="App.hpp">
-      <Filter>Gameplay</Filter>
-    </ClInclude>
-    <ClInclude Include="Asteroid.hpp">
-      <Filter>Gameplay</Filter>
-    </ClInclude>
-    <ClInclude Include="Bullet.hpp">
-      <Filter>Gameplay</Filter>
-    </ClInclude>
-    <ClInclude Include="Entity.hpp">
-      <Filter>Gameplay</Filter>
-    </ClInclude>
-    <ClInclude Include="Game.hpp">
-      <Filter>Gameplay</Filter>
-    </ClInclude>
-    <ClInclude Include="GameCommon.hpp">
-      <Filter>Gameplay</Filter>
-    </ClInclude>
     <ClInclude Include="Beetle.hpp">
-      <Filter>Gameplay</Filter>
+      <Filter>Gameplay\GameSprites</Filter>
     </ClInclude>
     <ClInclude Include="Wasp.hpp">
-      <Filter>Gameplay</Filter>
+      <Filter>Gameplay\GameSprites</Filter>
+    </ClInclude>
+    <ClInclude Include="App.hpp">
+      <Filter>Gameplay\GameHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="Game.hpp">
+      <Filter>Gameplay\GameHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="GameCommon.hpp">
+      <Filter>Gameplay\GameHandler</Filter>
     </ClInclude>
     <ClInclude Include="PulsingIcon.hpp">
-      <Filter>Gameplay</Filter>
+      <Filter>Gameplay\MenuSprites</Filter>
+    </ClInclude>
+    <ClInclude Include="Asteroid.hpp">
+      <Filter>Gameplay\GameSprites</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.hpp">
+      <Filter>Gameplay\GameSprites</Filter>
     </ClInclude>
     <ClInclude Include="Debris.hpp">
-      <Filter>Gameplay</Filter>
+      <Filter>Gameplay\GameSprites</Filter>
+    </ClInclude>
+    <ClInclude Include="Entity.hpp">
+      <Filter>Gameplay\GameSprites</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerShip.hpp">
+      <Filter>Gameplay\GameSprites</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
