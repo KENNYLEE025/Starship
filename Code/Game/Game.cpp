@@ -264,7 +264,7 @@ void Game::CheckBulletsVsBeetlesCollision()
 void Game::HandleBulletBeetleCollision(Bullet& bullet, Beetle& beetle)
 {
 	bullet.m_willSpawnDebris = true;
-	bullet.Die();
+	bullet.TakeDamage(bullet.m_damage);
 
 	beetle.TakeDamage(bullet.m_damage);
 }

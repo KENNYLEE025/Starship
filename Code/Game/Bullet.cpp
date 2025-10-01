@@ -11,6 +11,8 @@ Bullet::Bullet(Game* owner, Vec2 const& startPos)
 {
 	m_velocity = GetForwardNormal() * BULLET_SPEED;
 
+	m_health = 1;
+
 	InitializeLocalVerts();
 
 	m_cosmeticRadius = CalculateCosmeticRadius(NUM_BULLET_VERTS, m_localVerts);
