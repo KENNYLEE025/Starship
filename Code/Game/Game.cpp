@@ -1,4 +1,3 @@
-
 #include "Game/Game.hpp"
 
 #include "Game/App.hpp"
@@ -552,7 +551,7 @@ void Game::UpdateEntities(float deltaSeconds)
 //-------------------------------------------------------------------------
 void Game::UpdateInputFromKeyboard()
 {
-	if (g_engine->m_input->wasKeyJustPressed('N') && !m_isAttractMode && !m_disableRespawn)
+	if (g_engine->m_input->wasKeyJustPressed('N') && !m_isAttractMode && !m_disableRespawn && !g_app->m_isPaused)
 	{
 		if (m_playerShip->m_isDead)
 		{
