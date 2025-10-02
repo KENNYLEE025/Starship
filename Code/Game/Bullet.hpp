@@ -9,7 +9,7 @@ constexpr int NUM_BULLET_VERTS = NUM_BULLET_TRIS * 3;
 class Bullet : public Entity
 {
 public:
-	bool m_willSpawnDebris = false;
+	bool m_willSpawnDebris = true;
 
 public:
 

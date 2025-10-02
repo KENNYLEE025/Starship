@@ -230,7 +230,7 @@ Vec2 Game::RandomSpawnOffScreen(float radius)
 }
 
 //-------------------------------------------------------------------------
-void Game::CollisionCheck()
+void Game::CheckForCollisions()
 {
 	CheckShipVsBeetlesCollision();
 	CheckShipVsWaspsCollision();
@@ -242,95 +242,30 @@ void Game::CollisionCheck()
 }
 
 //-------------------------------------------------------------------------
+void Game::CheckForEntityCollision(Entity* entityA, Entity* entityB)
+{
+	if (!IsAlive(entityA) || !IsAlive(entityB))
+	{
+		return;
+	}
+	if (!DoDiscsOverlap(entityA->m_position, entityA->m_physicsRadius, entityB->m_position, entityB->m_physicsRadius))
+	{
+		return;
+	}
+	entityA->TakeDamage(entityB->m_damage);
+	entityB->TakeDamage(entityA->m_damage);
+}
+
+//-------------------------------------------------------------------------
 void Game::CheckBulletsVsBeetlesCollision()
 {
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 	{
-		Bullet* bullet = m_bullets[bulletIndex];
-		if (bullet)
+		for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
 		{
-			for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
-			{
-				Beetle* beetle = m_beetles[beetleIndex];
-				if (beetle && DoDiscsOverlap(bullet->m_position, BULLET_PHYSICS_RADIUS, beetle->m_position, BEETLE_PHYSICS_RADIUS))
-				{
-					HandleBulletBeetleCollision(*bullet, *beetle);
-				}
-			}
+			CheckForEntityCollision(m_bullets[bulletIndex], m_beetles[beetleIndex]);
 		}
 	}
-}
-
-//-------------------------------------------------------------------------
-void Game::HandleBulletBeetleCollision(Bullet& bullet, Beetle& beetle)
-{
-	bullet.m_willSpawnDebris = true;
-	bullet.TakeDamage(bullet.m_damage);
-
-	beetle.TakeDamage(bullet.m_damage);
-}
-
-//-------------------------------------------------------------------------
-void Game::CheckShipVsAsteroidsCollision()
-{
-	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
-	{
-		Asteroid* asteroid = m_asteroids[asteroidIndex];
-		if (asteroid && m_playerShip && !m_playerShip->m_isDead 
-			&& DoDiscsOverlap(asteroid->m_position, ASTEROID_PHYSICS_RADIUS, m_playerShip->m_position, PLAYER_SHIP_PHYSICS_RADIUS))
-		{
-			HandleShipAsteroidCollision(*asteroid, *m_playerShip);
-		}
-	}
-}
-
-//-------------------------------------------------------------------------
-void Game::HandleShipAsteroidCollision([[maybe_unused]] Asteroid& asteroid, PlayerShip& ship)
-{
-	ship.Die();
-	//asteroid.Die();
-}
-
-//-------------------------------------------------------------------------
-void Game::CheckShipVsBeetlesCollision()
-{
-	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
-	{
-		Beetle* beetle = m_beetles[beetleIndex];
-		if (beetle && m_playerShip && !m_playerShip->m_isDead
-			&& DoDiscsOverlap(beetle->m_position, BEETLE_PHYSICS_RADIUS, m_playerShip->m_position, PLAYER_SHIP_PHYSICS_RADIUS))
-		{
-			HandleShipBeetleCollision(*beetle, *m_playerShip);
-		}
-	}
-}
-
-//-------------------------------------------------------------------------
-void Game::HandleShipBeetleCollision([[maybe_unused]] Beetle& beetle, PlayerShip& ship)
-{
-	//TODO : TAKE DAMAGE
-	ship.Die();
-}
-
-//-------------------------------------------------------------------------
-void Game::CheckShipVsWaspsCollision()
-{
-	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
-	{
-		Wasp* wasp = m_wasps[waspIndex];
-		if (wasp && m_playerShip && !m_playerShip->m_isDead
-			&& DoDiscsOverlap(wasp->m_position, WASP_PHYSICS_RADIUS, m_playerShip->m_position, PLAYER_SHIP_PHYSICS_RADIUS))
-		{
-			HandleShipWaspCollision(*wasp, *m_playerShip);
-		}
-	}
-}
-
-//-------------------------------------------------------------------------
-void Game::HandleShipWaspCollision([[maybe_unused]] Wasp& wasp, PlayerShip& ship)
-{
-	//TODO : TAKE DAMAGE
-	ship.Die();
 }
 
 //-------------------------------------------------------------------------
@@ -338,30 +273,11 @@ void Game::CheckBulletsVsWaspsCollision()
 {
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 	{
-		Bullet* bullet = m_bullets[bulletIndex];
-		if (bullet && !bullet->m_isDead)
+		for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
 		{
-			for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
-			{
-				Wasp* wasp = m_wasps[waspIndex];
-				if (wasp && !wasp->m_isDead 
-					&& DoDiscsOverlap(bullet->m_position, BULLET_PHYSICS_RADIUS, wasp->m_position, WASP_PHYSICS_RADIUS))
-				{
-					HandleBulletWaspCollision(*bullet, *wasp);
-				}
-			}
+			CheckForEntityCollision(m_bullets[bulletIndex], m_wasps[waspIndex]);
 		}
 	}
-}
-
-//-------------------------------------------------------------------------
-void Game::HandleBulletWaspCollision(Bullet& bullet, Wasp& wasp)
-{
-	//TODO : TAKE DAMAGE - BULLET
-	bullet.m_willSpawnDebris = true;
-	bullet.Die();
-
-	wasp.TakeDamage(bullet.m_damage);
 }
 
 //-------------------------------------------------------------------------
@@ -369,30 +285,37 @@ void Game::CheckBulletsVsAsteroidsCollision()
 {
 	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 	{
-		Bullet* bullet = m_bullets[bulletIndex];
-		if (bullet && !bullet->m_isDead)
+		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
-			for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
-			{
-				Asteroid* asteroid = m_asteroids[asteroidIndex];
-				if (asteroid && !asteroid->m_isDead)
-				{
-					HandleBulletAsteroidCollision(*bullet, *asteroid);
-				}
-			}
+			CheckForEntityCollision(m_bullets[bulletIndex], m_asteroids[asteroidIndex]);
 		}
 	}
-} 
+}
 
 //-------------------------------------------------------------------------
-void Game::HandleBulletAsteroidCollision(Bullet& bullet, Asteroid& asteroid)
+void Game::CheckShipVsAsteroidsCollision()
 {
-	if (bullet.m_physicsRadius + asteroid.m_physicsRadius >= (bullet.m_position - asteroid.m_position).GetLength())
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
-		bullet.m_willSpawnDebris = true;
-		bullet.Die();
+		CheckForEntityCollision(m_playerShip, m_asteroids[asteroidIndex]);
+	}
+}
 
-		asteroid.TakeDamage(bullet.m_damage);
+//-------------------------------------------------------------------------
+void Game::CheckShipVsBeetlesCollision()
+{
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+	{
+		CheckForEntityCollision(m_playerShip, m_beetles[beetleIndex]);
+	}
+}
+
+//-------------------------------------------------------------------------
+void Game::CheckShipVsWaspsCollision()
+{
+	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+	{
+		CheckForEntityCollision(m_playerShip, m_wasps[waspIndex]);
 	}
 }
 
@@ -472,7 +395,7 @@ void Game::Update(float deltaSeconds)
 	UpdateEntities(deltaSeconds);
 	g_app->m_gameCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(200.f, 100.f));
 
-	CollisionCheck();
+	CheckForCollisions();
  
 	m_tempPauseInput = false;
 }
@@ -948,7 +871,7 @@ int Game::GetNumLivingEntities() const
 	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
 		Asteroid* asteroid = m_asteroids[asteroidIndex];
-		if (isAlive(asteroid))
+		if (IsAlive(asteroid))
 		{
 			++numLivingEntities;
 		}
@@ -957,7 +880,7 @@ int Game::GetNumLivingEntities() const
 	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
 	{
 		Wasp* wasp = m_wasps[waspIndex];
-		if (isAlive(wasp))
+		if (IsAlive(wasp))
 		{
 			++numLivingEntities;
 		}
@@ -966,7 +889,7 @@ int Game::GetNumLivingEntities() const
 	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
 	{
 		Beetle* beetle = m_beetles[beetleIndex];
-		if (isAlive(beetle))
+		if (IsAlive(beetle))
 		{
 			++numLivingEntities;
 		}
@@ -981,7 +904,7 @@ void Game::KillAllEnemies()
 	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
 		Asteroid* asteroid = m_asteroids[asteroidIndex];
-		if (isAlive(asteroid))
+		if (IsAlive(asteroid))
 		{
 			asteroid->Die();
 		}
@@ -990,7 +913,7 @@ void Game::KillAllEnemies()
 	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
 	{
 		Wasp* wasp = m_wasps[waspIndex];
-		if (isAlive(wasp))
+		if (IsAlive(wasp))
 		{
 			wasp->Die();
 		}
@@ -999,7 +922,7 @@ void Game::KillAllEnemies()
 	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
 	{
 		Beetle* beetle = m_beetles[beetleIndex];
-		if (isAlive(beetle))
+		if (IsAlive(beetle))
 		{
 			beetle->Die();
 		}
@@ -1072,7 +995,7 @@ void Game::UpdateWaves()
 }
 
 //-------------------------------------------------------------------------
-bool Game::isAlive(Entity* entity) const
+bool Game::IsAlive(Entity* entity) const
 {
 	if (entity && !entity->m_isDead)
 	{
