@@ -41,6 +41,7 @@ void Game::StartGame()
 	m_playerShip->m_lives = 4;
 	m_livesIcons = m_playerShip->m_lives - 1;
 	m_tempPauseInput = true;
+	m_disableRespawn = false;
 }
 
 //-------------------------------------------------------------------------
@@ -551,22 +552,6 @@ void Game::UpdateEntities(float deltaSeconds)
 //-------------------------------------------------------------------------
 void Game::UpdateInputFromKeyboard()
 {
-	if (g_engine->m_input->wasKeyJustPressed('N') && !m_isAttractMode && !m_disableRespawn && !g_app->m_isPaused)
-	{
-		if (m_playerShip->m_isDead)
-		{
-			delete m_pulsingIcon;
-			m_pulsingIcon = nullptr;
-
-			Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
-			m_playerShip->m_isDead = false;
-			m_playerShip->m_position = worldCenter;
-			m_playerShip->m_velocity = Vec2(0.f, 0.f);
-			m_playerShip->m_orientationDegrees = 0.f;
-			m_livesIcons--;
-		}
-	}
-
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_F1))
 	{
 		g_debugDraw = !g_debugDraw;

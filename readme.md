@@ -1,9 +1,15 @@
 Kenny Lee - Starship Readme
 
+ToDo
+Set playership fire color
+Invincibility mode (m_isInvincible + m_isInvincibleCooldown) => 1 second
+Thrust Backwards - Cannot go back past acceleartion of -20 units per second (?)
+
+
 Controls - Player Ship - Keyboard
-E		- Thrust Forward
-S		- Rotate Left
-F		- Rotate Right
+W		- Thrust Forward
+A		- Rotate Left
+D		- Rotate Right
 Space	- Fire Bullet (or print out error if there are more than 100 bullets in the screen)
 N		- Spawns new playership if there are more player lives
 

@@ -35,6 +35,7 @@ PlayerShip::~PlayerShip()
 void PlayerShip::Update(float deltaSeconds)
 {
 	Entity::Update(deltaSeconds);
+	m_fireTimer += deltaSeconds;
 
 	if (m_lives == 0)
 	{
@@ -106,12 +107,25 @@ void PlayerShip::InitializeLocalPlayerVerts(Vertex* vertexArray)
 //-------------------------------------------------------------------------
 void PlayerShip::UpdateFromKeyboard()
 {
-	m_isTurningRight = g_engine->m_input->isKeyDown('F');
-	m_isTurningLeft = g_engine->m_input->isKeyDown('S');
-	m_isThrusting = g_engine->m_input->isKeyDown('E');
-	if (g_engine->m_input->wasKeyJustPressed(' ') && !m_isDead && !g_app->m_isPaused)
+	m_isTurningRight = g_engine->m_input->isKeyDown('D');
+	m_isTurningLeft = g_engine->m_input->isKeyDown('A');
+	m_isThrusting = g_engine->m_input->isKeyDown('W');
+
+	if (g_engine->m_input->wasKeyJustPressed('N') && m_isDead && !m_game->m_isAttractMode && !m_game->m_disableRespawn && !g_app->m_isPaused)
+	{
+		Respawn();
+		m_game->m_livesIcons--;
+	}
+
+	//OLD CODE FOR FIRE ONE TIME IF SPACE IS HELD/PRESSED
+	/*if (g_engine->m_input->wasKeyJustPressed(' ') && !m_isDead && !g_app->m_isPaused)
 	{
   		FireBullet();
+	}*/
+	if (g_engine->m_input->isKeyDown(' ') && !m_isDead && !g_app->m_isPaused && m_fireTimer > m_fireCoolDown)
+	{
+		FireBullet();
+		m_fireTimer = 0.0f;
 	}
 }
 
@@ -125,6 +139,7 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 		if (m_isDead && controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_START) && m_lives > 0)
 		{
 			Respawn();
+			m_game->m_livesIcons--;
 		}
 
 		float leftStickMagnitude = controller.GetLeftJoystick().GetMagnitude();
@@ -134,9 +149,10 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 			Thrust(deltaSeconds, PLAYER_SHIP_ACCELERATION * leftStickMagnitude);
 		}
 
-		if (controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_A) && !m_isDead)
+		if (controller.IsButtonDown(XBoxButtonID::XBOX_BUTTON_A) && !m_isDead && !g_app->m_isPaused && m_fireTimer > m_fireCoolDown)
 		{
 			FireBullet();
+			m_fireTimer = 0.0f;
 		}
 	}
 	else

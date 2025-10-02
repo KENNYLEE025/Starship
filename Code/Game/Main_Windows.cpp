@@ -52,7 +52,6 @@ LRESULT CALLBACK WindowsMessageHandlingProcedure( HWND windowHandle, UINT wmMess
 		// Raw physical keyboard "key-was-just-depressed" event (case-insensitive, not translated)
 		case WM_KEYDOWN:
 		{
-			
 			unsigned char keyCode = (unsigned char)wParam;
 			DebuggerPrintf("key pressed, = %i\n", keyCode);
 			g_engine->m_input->HandleKeyPressed(keyCode);

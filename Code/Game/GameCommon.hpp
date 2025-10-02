@@ -39,7 +39,7 @@ constexpr float BEETLE_SPEED = 10.f;
 constexpr float WASP_COSMETIC_RADIUS = 2.25f;
 constexpr float WASP_PHYSICS_RADIUS = 1.75f;
 constexpr float WASP_ACCELERATION = 40.f;
-constexpr float WASP_MAX_SPEED = 100.f;
+constexpr float WASP_MAX_SPEED = 40.f;
 
 
 void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color);

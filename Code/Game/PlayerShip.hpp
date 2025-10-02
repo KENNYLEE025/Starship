@@ -40,7 +40,13 @@ public:
 protected:
 	Vertex m_localVerts[NUM_SHIP_VERTS];
 
+	//TODO: Set fire color
+	Rgba8 m_thrustColor;
+
 	bool	m_isTurningLeft		= false;
 	bool	m_isTurningRight	= false;
 	bool	m_isThrusting		= false;
+
+	float	m_fireTimer			= 0.0f;
+	float	m_fireCoolDown		= 0.1f;
 };
