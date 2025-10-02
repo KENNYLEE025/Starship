@@ -17,8 +17,7 @@ Beetle::Beetle(Game* owner, Vec2 const& startPos)
 
 	InitializeLocalVerts();
 
-	m_cosmeticRadius = CalculateCosmeticRadius(NUM_BEETLE_VERTS, m_localVerts);
-	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
+	CalculateCosmeticPhysicsRadii(NUM_BEETLE_VERTS, m_localVerts);
 }
 
 //-------------------------------------------------------------------------

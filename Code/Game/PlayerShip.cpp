@@ -22,8 +22,7 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 
 	InitializeLocalPlayerVerts(m_localVerts);
 
-	m_cosmeticRadius = CalculateCosmeticRadius(NUM_SHIP_VERTS, m_localVerts);
-	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
+	CalculateCosmeticPhysicsRadii(NUM_SHIP_VERTS, m_localVerts);
 }
 
 //-------------------------------------------------------------------------
@@ -112,7 +111,7 @@ void PlayerShip::UpdateFromKeyboard()
 	m_isThrusting = g_engine->m_input->isKeyDown('E');
 	if (g_engine->m_input->wasKeyJustPressed(' ') && !m_isDead && !g_app->m_isPaused)
 	{
- 		FireBullet();
+  		FireBullet();
 	}
 }
 

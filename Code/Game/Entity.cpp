@@ -106,7 +106,7 @@ void Entity::Update(float deltaSeconds)
 }
 
 //-------------------------------------------------------------------------
-float Entity::CalculateCosmeticRadius(int numVerts, Vertex* m_localVerts)
+void Entity::CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts)
 {
 	float cosmeticRadius = 0.f;
 	float currentVertexRadius;
@@ -118,5 +118,6 @@ float Entity::CalculateCosmeticRadius(int numVerts, Vertex* m_localVerts)
 			cosmeticRadius = currentVertexRadius;
 		}
 	}
-	return cosmeticRadius;
+	m_cosmeticRadius = cosmeticRadius;
+	m_physicsRadius = cosmeticRadius * 0.7f;
 }

@@ -35,8 +35,7 @@ Debris::Debris(Game* owner, Vec2 const& startPos, Vec2 const& velocity, float ra
 
 	InitializeLocalVerts();
 
-	m_cosmeticRadius = CalculateCosmeticRadius(DEBRIS_NUM_VERTS, m_localVerts);
-	m_physicsRadius = g_rng->RollRandomFloatInRange(m_cosmeticRadius * 0.5f, m_cosmeticRadius * 0.75f);
+	CalculateCosmeticPhysicsRadii(DEBRIS_NUM_VERTS, m_localVerts);
 }
 
 //-------------------------------------------------------------------------

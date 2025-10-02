@@ -15,7 +15,7 @@ public:
 	virtual void TakeDamage(int m_damage);
 	virtual void DebugRender() const;
 
-	float CalculateCosmeticRadius(int numVerts, Vertex* m_localVerts);
+	void CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts);
 	
 	bool IsOffscreen() const;
 	bool IsAlive() const;
