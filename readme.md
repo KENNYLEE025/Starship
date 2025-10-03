@@ -1,8 +1,11 @@
 Kenny Lee - Starship Readme
 
 ToDo
+Add ALL audio files for its respective engine folder(s)
+For every m_input, add m_audio
+Beetle pushdisc other beetles function
+Update wave count logic
 Set playership fire color
-Invincibility mode (m_isInvincible + m_isInvincibleCooldown) => 1 second
 Thrust Backwards - Cannot go back past acceleartion of -20 units per second (?)
 
 
