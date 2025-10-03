@@ -3,6 +3,7 @@ Kenny Lee - Starship Readme
 ToDo
 Add ALL audio files for its respective engine folder(s)
 For every m_input, add m_audio
+Integrate audio for starship game
 Beetle pushdisc other beetles function
 Update wave count logic
 Set playership fire color
@@ -45,5 +46,6 @@ A Button - If pressed in attraction screen, starts a new game.
 
 Notes
 - You can fire up to 100 bullets at a time before an error pops up
-- Debris spawn count is capped at 500
+- Debris spawn count is capped at 1000
+- GameCommon.hpp is the home of configuration
 - Q key is no longer the way to quit the program

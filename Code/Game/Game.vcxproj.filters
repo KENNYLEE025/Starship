@@ -90,6 +90,9 @@
     <ClInclude Include="PlayerShip.hpp">
       <Filter>Gameplay\GameSprites</Filter>
     </ClInclude>
+    <ClInclude Include="EngineBuildPreferences.hpp">
+      <Filter>Gameplay\GameHandler</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\readme.md" />
