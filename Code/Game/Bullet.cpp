@@ -27,7 +27,7 @@ void Bullet::Die()
 {
 	m_isDead = true; 
 	m_isGarbage = true;
-	int debrisCount = g_rng->RollRandomIntInRange(1, 3);
+	int debrisCount = g_rng->RollRandomIntInRange(MIN_BULLET_DEBRIS_COUNT, MAX_BULLET_DEBRIS_COUNT);
 
 	if (m_willSpawnDebris)
 	{

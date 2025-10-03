@@ -8,7 +8,7 @@ Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	m_physicsRadius = ASTEROID_PHYSICS_RADIUS;
 	m_cosmeticRadius = ASTEROID_COSMETIC_RADIUS;
 	m_position = startPos;
-	m_angularVelocityDegrees = g_rng->RollRandomFloatInRange(-200.f, 200.f);
+	m_angularVelocityDegrees = g_rng->RollRandomFloatInRange(MIN_ANGULAR_VELOCITY_DEGREES, MAX_ANGULAR_VELOCITY_DEGREES);
     
     m_health = 3;
     m_damage = 1;
@@ -93,6 +93,6 @@ void Asteroid::Die()
 {
     m_isDead = true; 
     m_isGarbage = true;
-	int debrisCount = g_rng->RollRandomIntInRange(3, 12);
+	int debrisCount = g_rng->RollRandomIntInRange(MIN_ENTITY_DEBRIS_COUNT, MAX_ENTITY_DEBRIS_COUNT);
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, ASTEROID_PHYSICS_RADIUS * 0.8f, m_color, DEBRIS_LIFETIME_SECONDS);
 }

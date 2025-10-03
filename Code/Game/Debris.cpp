@@ -48,7 +48,7 @@ Debris::~Debris()
 void Debris::Update(float deltaSeconds)
 {
 	Entity::Update(deltaSeconds);
- 	if (m_ageSeconds > 2.0f)
+ 	if (m_ageSeconds > DEBRIS_LIFETIME_SECONDS)
 	{
 		Die();
 	}

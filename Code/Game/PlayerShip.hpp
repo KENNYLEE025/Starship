@@ -16,7 +16,7 @@ public:
 	Rgba8	m_color = Rgba8(102, 153, 204, 255);
 
 	bool	m_isInvincible = false;
-	float	m_invincibleDuration = 1.0f;
+	float	m_invincibleDuration = PLAYER_SHIP_INVINCIBILITY_SECONDS;
 	float	m_invincibleTimer = 0.0f;
 
 public:

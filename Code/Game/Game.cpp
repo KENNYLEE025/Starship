@@ -38,7 +38,6 @@ void Game::StartGame()
 	
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this, worldCenter);
-	m_playerShip->m_lives = 4;
 	m_livesIcons = m_playerShip->m_lives - 1;
 	m_tempPauseInput = true;
 	m_disableRespawn = false;

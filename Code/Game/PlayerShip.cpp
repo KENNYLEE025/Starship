@@ -271,7 +271,7 @@ void PlayerShip::Die()
 {
 	m_isDead = true;
 	m_lives--;
-	int debrisCount = g_rng->RollRandomIntInRange(5, 30);
+	int debrisCount = g_rng->RollRandomIntInRange(MIN_PLAYERSHIP_DEBRIS_COUNT, MAX_PLAYERSHIP_DEBRIS_COUNT);
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, PLAYER_SHIP_PHYSICS_RADIUS * 0.8f, m_color, 2.f);
 	
 }

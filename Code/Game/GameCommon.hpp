@@ -11,6 +11,11 @@ constexpr float WORLD_CENTER_Y = WORLD_SIZE_Y / 2.f;
 // Wave Count Configuration
 constexpr int NUM_WAVES = 5;
 
+// Asteroid Angular Velocity Configuration
+constexpr float MIN_ANGULAR_VELOCITY_DEGREES = -200.0f;
+constexpr float MAX_ANGULAR_VELOCITY_DEGREES = 200.0f;
+
+
 // Max Entities Configuration
 constexpr int MAX_ASTEROIDS = 12;
 constexpr int MAX_BEETLES = 12;
@@ -25,13 +30,23 @@ constexpr float BULLET_SPEED = 50.f;
 constexpr float WASP_ACCELERATION = 40.f;
 constexpr float WASP_MAX_SPEED = 40.f;
 
-// Player Movement Configuration
+// Player Ship Configuration
 constexpr float PLAYER_SHIP_ACCELERATION = 30.f;
 constexpr float PLAYER_SHIP_TURN_SPEED = 300.f;
+constexpr float PLAYER_SHIP_INVINCIBILITY_SECONDS = 2.0f;
+
 
 // Entity Lifetime Configuration
 constexpr float BULLET_LIFETIME_SECONDS = 2.0f;
 constexpr float DEBRIS_LIFETIME_SECONDS = 2.0f;
+
+constexpr float MIN_ENTITY_DEBRIS_COUNT = 3.0f;
+constexpr float MAX_ENTITY_DEBRIS_COUNT = 12.0f;
+constexpr float MIN_PLAYERSHIP_DEBRIS_COUNT = 5.0f;
+constexpr float MAX_PLAYERSHIP_DEBRIS_COUNT = 30.0f;
+constexpr float MIN_BULLET_DEBRIS_COUNT = 1.0f;
+constexpr float MAX_BULLET_DEBRIS_COUNT = 3.0f;
+
 
 // Entity Debug Radii Configuration
 constexpr float ASTEROID_PHYSICS_RADIUS = 1.6f;
