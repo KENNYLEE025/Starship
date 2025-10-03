@@ -232,9 +232,12 @@ Vec2 Game::RandomSpawnOffScreen(float radius)
 //-------------------------------------------------------------------------
 void Game::CheckForCollisions()
 {
-	CheckShipVsBeetlesCollision();
-	CheckShipVsWaspsCollision();
-	CheckShipVsAsteroidsCollision();
+	if (!m_playerShip->m_isInvincible)
+	{
+		CheckShipVsBeetlesCollision();
+		CheckShipVsWaspsCollision();
+		CheckShipVsAsteroidsCollision();
+	}
 
 	CheckBulletsVsAsteroidsCollision();
 	CheckBulletsVsBeetlesCollision();
@@ -393,6 +396,7 @@ void Game::Update(float deltaSeconds)
 	
 	UpdateWaves();
 	UpdateEntities(deltaSeconds);
+
 	g_app->m_gameCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(200.f, 100.f));
 
 	CheckForCollisions();

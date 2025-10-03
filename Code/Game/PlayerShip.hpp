@@ -15,9 +15,15 @@ public:
 	float	m_deltaSecondsSinceLastLifeDeath = 0.f;
 	Rgba8	m_color = Rgba8(102, 153, 204, 255);
 
+	bool	m_isInvincible = false;
+	float	m_invincibleDuration = 1.0f;
+	float	m_invincibleTimer = 0.0f;
+
 public:
 	PlayerShip(Game* owner, Vec2 const& startPos);
 	~PlayerShip();
+
+	void CheckInvincibilityTimer(float deltaSeconds);
 
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
@@ -49,4 +55,6 @@ protected:
 
 	float	m_fireTimer			= 0.0f;
 	float	m_fireCoolDown		= 0.1f;
+
+	
 };

@@ -81,10 +81,6 @@ protected:
 	void CheckShipVsBeetlesCollision();
 	void CheckShipVsWaspsCollision();
 
-	void HandleShipAsteroidCollision(Asteroid& asteroid, PlayerShip& ship);
-	void HandleShipBeetleCollision(Beetle& beetle, PlayerShip& ship);
-	void HandleShipWaspCollision(Wasp& wasp, PlayerShip& ship);
-
 	void UpdateEntities(float deltaSeconds);
 	void UpdateAttractMode(float deltaSeconds);
 	

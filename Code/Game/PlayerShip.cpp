@@ -19,6 +19,8 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	m_position = startPos;
 	m_lives = 4;
 	m_damage = 1;
+	m_isInvincible = true;
+	m_invincibleTimer = 0.0f;
 
 	InitializeLocalPlayerVerts(m_localVerts);
 
@@ -32,9 +34,20 @@ PlayerShip::~PlayerShip()
 }
 
 //-------------------------------------------------------------------------
+void PlayerShip::CheckInvincibilityTimer(float deltaSeconds)
+{
+	m_invincibleTimer += deltaSeconds;
+	if (m_invincibleTimer >= m_invincibleDuration)
+	{
+		m_isInvincible = false;
+	}
+}
+
+//-------------------------------------------------------------------------
 void PlayerShip::Update(float deltaSeconds)
 {
 	Entity::Update(deltaSeconds);
+	CheckInvincibilityTimer(deltaSeconds);
 	m_fireTimer += deltaSeconds;
 
 	if (m_lives == 0)
@@ -60,10 +73,20 @@ void PlayerShip::Render() const
 		return;
 	}
 
+	//TODO CONFIRM
+	Rgba8 renderColor = m_color;
+	if (m_isInvincible && m_invincibleTimer < m_invincibleDuration) {
+		renderColor.a = 127; // 50% translucent
+	}
+	else {
+		renderColor.a = 255; // fully opaque
+	}
+
 	Vertex tempShipWorldVerts[NUM_SHIP_VERTS];
 	for (int vertIndex = 0; vertIndex < NUM_SHIP_VERTS; vertIndex++)
 	{
 		tempShipWorldVerts[vertIndex] = m_localVerts[vertIndex];
+		tempShipWorldVerts[vertIndex].m_color = renderColor;
 	}
 
 	TransformVertexArrayXY3D(NUM_SHIP_VERTS, tempShipWorldVerts, 1.f, m_orientationDegrees, m_position);
@@ -212,6 +235,8 @@ void PlayerShip::Respawn()
 	m_position = Vec2(WORLD_CENTER_X, WORLD_CENTER_Y);
 	m_velocity = Vec2(0.f, 0.f);
 	m_orientationDegrees = 0.f;
+	m_invincibleTimer = 0.0f;
+	m_isInvincible = true;
 }
 
 //-------------------------------------------------------------------------
