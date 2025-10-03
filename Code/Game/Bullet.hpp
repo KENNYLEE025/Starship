@@ -25,5 +25,7 @@ private:
 
 private:
 	Vertex m_localVerts[NUM_BULLET_VERTS];
-	Rgba8 m_color = Rgba8(255, 255, 0, 255);
+	//Rgba8 m_color = Rgba8(255, 255, 0, 255);		// Bullet debris color
+	Rgba8 m_bulletColor = Rgba8(0, 255, 255, 255);
+	Rgba8 m_bulletTrailColor = Rgba8(0, 0, 255, 255);
 };
