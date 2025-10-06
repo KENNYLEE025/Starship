@@ -12,6 +12,7 @@
 #include "Engine/Core/Rgba8.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 #include "Engine/Input/InputSystem.hpp"
+#include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Renderer/Camera.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Math/MathUtils.hpp"
@@ -33,7 +34,7 @@ Game::~Game()
 //-------------------------------------------------------------------------
 void Game::StartGame()
 {
-	m_waveNumber = -1;
+	m_waveNumber = 0;
 	DeleteEntities();
 	
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
@@ -833,41 +834,6 @@ void Game::RenderAttractMode() const
 }
 
 //-------------------------------------------------------------------------
-bool Game::isReadyToStartNextWave() const
-{
-	int numLivingEnemies = GetNumLivingEntities();
-	if (numLivingEnemies == 0)
-	{
-		return true;
-	}
-	return false;
-}
-
-//-------------------------------------------------------------------------
-void Game::StartNextWave()
-{
-	int numAsteroidsPerWave [NUM_WAVES]		= { 3, 5, 7, 6, 10 };
-	int numBeetlesPerWave[NUM_WAVES]		= { 2, 3, 4, 6, 8 };
-	int numWaspsPerWave [NUM_WAVES]			= { 0, 1, 2, 4, 5 };
-
-	int numAsteroidsToSpawn = numAsteroidsPerWave[m_waveNumber];
-	for (int i = 0; i < numAsteroidsToSpawn; i++)
-	{
-		m_asteroids[i] = SpawnRandomAsteroid();
-	}
-	
-	for (int i = 0; i < numBeetlesPerWave[m_waveNumber]; i++)
-	{
-		m_beetles[i] = SpawnNewBeetle();
-	}
-	
-	for (int i = 0; i < numWaspsPerWave[m_waveNumber]; i++)
-	{
-		m_wasps[i] = SpawnNewWasp();
-	}
-}
-
-//-------------------------------------------------------------------------
 int Game::GetNumLivingEntities() const
 {
 	int numLivingEntities = 0;
@@ -962,16 +928,50 @@ void Game::CheckLastLifeLost()
 }
 
 //-------------------------------------------------------------------------
+void Game::StartNextWave()
+{
+	int numAsteroidsPerWave[NUM_WAVES]		= { 3, 5, 7, 6, 10 };
+	int numBeetlesPerWave[NUM_WAVES]		= { 2, 3, 4, 6, 8 };
+	int numWaspsPerWave [NUM_WAVES]			= { 0, 1, 2, 4, 5 };
+
+	for (int i = 0; i < numAsteroidsPerWave[m_waveNumber - 1]; i++)
+	{
+		m_asteroids[i] = SpawnRandomAsteroid();
+	}
+	
+	for (int i = 0; i < numBeetlesPerWave[m_waveNumber - 1]; i++)
+	{
+		m_beetles[i] = SpawnNewBeetle();
+	}
+	
+	for (int i = 0; i < numWaspsPerWave[m_waveNumber - 1]; i++)
+	{
+		m_wasps[i] = SpawnNewWasp();
+	}
+}
+
+//-------------------------------------------------------------------------
+bool Game::isReadyToStartNextWave() const
+{
+	int numLivingEnemies = GetNumLivingEntities();
+	if (numLivingEnemies == 0)
+	{
+		return true;
+	}
+	return false;
+}
+
+//-------------------------------------------------------------------------
 void Game::UpdateWaves()
 {
 	if (isReadyToStartNextWave())
 	{
-		if (m_waveNumber < 5)
+		if (m_waveNumber < NUM_WAVES)
 		{
 			m_waveNumber++;
 		}
 
-		if (m_waveNumber >= 0 && m_waveNumber < 5)
+		if (m_waveNumber >= 0 && m_waveNumber < NUM_WAVES)
 		{
 			StartNextWave();
 		}

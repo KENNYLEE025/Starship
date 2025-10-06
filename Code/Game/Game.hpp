@@ -19,79 +19,79 @@ public:
 	Game();
 	~Game();
 
-	void StartGame();
+	void			StartGame();
 
-	Bullet*		SpawnBullet(Vec2 const& pos, float forwardDegrees);
-	Asteroid*	SpawnRandomAsteroid();
-	Beetle*		SpawnNewBeetle();
-	Wasp*		SpawnNewWasp();
+	Bullet*			SpawnBullet(Vec2 const& pos, float forwardDegrees);
+	Asteroid*		SpawnRandomAsteroid();
+	Beetle*			SpawnNewBeetle();
+	Wasp*			SpawnNewWasp();
 
-	int FindEmptyAsteroidSlot();
-	int FindEmptyBulletSlot();
+	int				FindEmptyAsteroidSlot();
+	int				FindEmptyBulletSlot();
 
-	void CheckLastLifeLost();
+	void			CheckLastLifeLost();
 
-	void Update(float deltaSeconds);
-	void UpdateWaves();
+	void			Update(float deltaSeconds);
+	void			UpdateWaves();
 
-	void UpdateInputFromKeyboard();
-	void UpdateInputFromController(float deltaSeconds);
+	void			UpdateInputFromKeyboard();
+	void			UpdateInputFromController(float deltaSeconds);
 
-	void DeleteEntities();
-	void Render() const;
-	Vec2 RandomSpawnOffScreen(float radius);
+	void			DeleteEntities();
+	void			Render() const;
+	Vec2			RandomSpawnOffScreen(float radius);
 
-	bool IsAlive(Entity* entity) const;
+	bool			IsAlive(Entity* entity) const;
 
-	Debris* SpawnNewDebris(int index, Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds);
-	void	SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds);
+	Debris*			SpawnNewDebris(int index, Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds);
+	void			SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds);
 
 public:
-	Game* m_game = nullptr;
+	Game*			m_game = nullptr;
 	
-	Asteroid*	m_asteroids[MAX_ASTEROIDS] = {};
-	Beetle*		m_beetles[MAX_BEETLES] = {};
-	Bullet*		m_bullets[MAX_BULLETS] = {};
-	Debris*		m_debris[MAX_DEBRIS] = {};
-	Wasp*		m_wasps[MAX_WASPS] = {};
+	Asteroid*		m_asteroids[MAX_ASTEROIDS] = {};
+	Beetle*			m_beetles[MAX_BEETLES] = {};
+	Bullet*			m_bullets[MAX_BULLETS] = {};
+	Debris*			m_debris[MAX_DEBRIS] = {};
+	Wasp*			m_wasps[MAX_WASPS] = {};
 
-	PlayerShip* m_playerShip = nullptr;
-	PulsingIcon* m_pulsingIcon = nullptr;
+	PlayerShip*		m_playerShip = nullptr;
+	PulsingIcon*	m_pulsingIcon = nullptr;
 
-	bool m_isAttractMode = true;
-	bool m_isFirstFrameAttractionScreen = true;
+	bool			m_isAttractMode = true;
+	bool			m_isFirstFrameAttractionScreen = true;
 
-	bool m_tempPauseInput = false;
-	bool m_disableRespawn = false;
-	bool m_isLastFrameWave = false;
+	bool			m_tempPauseInput = false;
+	bool			m_disableRespawn = false;
+	bool			m_isLastFrameWave = false;
 
-	int m_waveNumber = -1;
-	int m_livesIcons = 1;
+	int				m_waveNumber = -1;
+	int				m_livesIcons = 1;
 
 protected:
-	void CheckForCollisions();
 
-	void CheckForEntityCollision(Entity* entityA, Entity* entityB);
+	void			CheckForCollisions();
+	void			CheckForEntityCollision(Entity* entityA, Entity* entityB);
 
-	void CheckBulletsVsAsteroidsCollision();
-	void CheckBulletsVsBeetlesCollision();
-	void CheckBulletsVsWaspsCollision();
+	void			CheckBulletsVsAsteroidsCollision();
+	void			CheckBulletsVsBeetlesCollision();
+	void			CheckBulletsVsWaspsCollision();
 
-	void CheckShipVsAsteroidsCollision();
-	void CheckShipVsBeetlesCollision();
-	void CheckShipVsWaspsCollision();
+	void			CheckShipVsAsteroidsCollision();
+	void			CheckShipVsBeetlesCollision();
+	void			CheckShipVsWaspsCollision();
 
-	void UpdateEntities(float deltaSeconds);
-	void UpdateAttractMode(float deltaSeconds);
+	void			UpdateEntities(float deltaSeconds);
+	void			UpdateAttractMode(float deltaSeconds);
 	
-	void RenderEntities() const;
-	void RenderAttractMode() const;
-	void RenderUI() const;
+	void			RenderEntities() const;
+	void			RenderAttractMode() const;
+	void			RenderUI() const;
 	
-	bool isReadyToStartNextWave() const;
-	void StartNextWave();
-	int  GetNumLivingEntities() const;
+	bool			isReadyToStartNextWave() const;
+	void			StartNextWave();
+	int				GetNumLivingEntities() const;
 
 private:
-	void KillAllEnemies();
+	void			KillAllEnemies();
 };
