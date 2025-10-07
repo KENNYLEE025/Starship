@@ -1,10 +1,11 @@
 Kenny Lee - Starship Readme
 
 ToDo
-Add audio for waves and win/lose sound effects
+Add audio for win/lose sound effects
+Add ship fire trail (the length of the flame is dependent on the left thumbstick for thrust)
 Beetle pushdisc other beetles function
-Thrust Backwards - Cannot go back past acceleartion of -20 units per second (?)
-
+Thrust Backwards - Cannot go back past velocity of -20 units per second (?)
+Render Starship Text Format 
 
 Controls - Player Ship - Keyboard
 W		- Thrust Forward

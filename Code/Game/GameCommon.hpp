@@ -12,8 +12,6 @@ constexpr float		SCREEN_SIZE_Y = 800.f;
 constexpr float		WORLD_CENTER_X = WORLD_SIZE_X / 2.f;
 constexpr float		WORLD_CENTER_Y = WORLD_SIZE_Y / 2.f;
 
-
-
 //-----------------------------------------------------------------------------
 // Wave Count Configuration
 constexpr int		NUM_WAVES = 5;
@@ -63,6 +61,11 @@ constexpr int		MAX_PLAYERSHIP_DEBRIS_COUNT = 30;
 		  
 constexpr int		MIN_BULLET_DEBRIS_COUNT = 1;
 constexpr int		MAX_BULLET_DEBRIS_COUNT = 3;
+
+//-----------------------------------------------------------------------------
+// Screen Shake Configuration
+constexpr float		SCREEN_SHAKE_AMOUNT = 0.5f;
+constexpr float		SCREEN_SHAKE_DURATION = 1.0f;
 
 //-----------------------------------------------------------------------------
 // Entity Debug Radii Configuration

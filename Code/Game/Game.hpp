@@ -36,6 +36,7 @@ public:
 
 	void			Update(float deltaSeconds);
 	void			UpdateCameras(float deltaSeconds);
+	void			ScreenShake(float deltaSeconds, float screenShakeDuration, float& screenShakeScale);
 	void			UpdateWaves();
 
 	void			UpdateInputFromKeyboard();
@@ -72,8 +73,15 @@ public:
 	bool			m_disableRespawn = false;
 	bool			m_isLastFrameWave = false;
 
+	bool			m_isScreenShaking = false;
+	float			m_screenShakeScaleOverTime = 0.f;
+
 	int				m_waveNumber = -1;
 	int				m_livesIcons = 1;
+
+	float			m_shakeTimer = 0.f;
+	float			m_screenShakeAmount = SCREEN_SHAKE_AMOUNT;
+	float			m_screenShakeDuration = SCREEN_SHAKE_DURATION;
 
 	SoundID			m_menuMusicLoop = MISSING_SOUND_ID;
 	SoundID			m_gameMusicLoop = MISSING_SOUND_ID;
@@ -85,7 +93,8 @@ public:
 	SoundID			m_enemyDeathSound = MISSING_SOUND_ID;
 	SoundID			m_playerDeathSound = MISSING_SOUND_ID;
 	SoundID			m_playerRespawnSound = MISSING_SOUND_ID;
-	
+
+
 	SoundPlaybackID m_musicChannel = MISSING_SOUND_ID;
 	SoundPlaybackID m_playerShipFireChannel = MISSING_SOUND_ID;
 	SoundPlaybackID m_playerRespawnChannel = MISSING_SOUND_ID;
@@ -120,4 +129,5 @@ private:
 	void			InitializeSounds();
 	void			InitializeCameras();
 	void			ShutdownCameras();
+
 };

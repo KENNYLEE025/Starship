@@ -440,7 +440,32 @@ void Game::Update(float deltaSeconds)
 void Game::UpdateCameras(float deltaSeconds)
 {
 	m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y));
-	deltaSeconds = deltaSeconds;
+	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
+	if (m_isScreenShaking)
+	{
+		m_shakeTimer += deltaSeconds;
+
+		float shakeProgress = m_shakeTimer / m_screenShakeDuration;
+		shakeProgress = GetClamped(shakeProgress, 0.f, 1.f);
+
+		m_screenShakeScaleOverTime = SCREEN_SHAKE_AMOUNT * (1.f - shakeProgress);
+
+		ScreenShake(deltaSeconds, m_screenShakeDuration, m_screenShakeScaleOverTime);
+
+		if (m_shakeTimer >= m_screenShakeDuration)
+		{
+			m_isScreenShaking = false;
+			m_shakeTimer = 0.f;
+			m_screenShakeScaleOverTime = 0.f;
+		}
+	}
+}
+
+void Game::ScreenShake(float deltaSeconds, float screenShakeDuration, float& screenShakeScale)
+{
+	float shakeX = g_rng->RollRandomFloatInRange(-m_screenShakeAmount, m_screenShakeAmount);
+	float shakeY = g_rng->RollRandomFloatInRange(-m_screenShakeAmount, m_screenShakeAmount);
+	m_worldCamera->Translate2D(Vec2(shakeX, shakeY));
 }
 
 //-------------------------------------------------------------------------
@@ -607,7 +632,10 @@ void Game::Render() const
 	}
 
 	RenderEntities();
+
+	g_engine->m_renderer->BeginCamera(*m_screenCamera);
 	RenderUI();
+	g_engine->m_renderer->EndCamera(*m_screenCamera);
 
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
@@ -825,9 +853,9 @@ void Game::RenderUI() const
 	PlayerShip::InitializeLocalPlayerVerts(PlayerLifeThree);
 
 	// Transform vertex array to top left corner of the screen
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, PlayerLifeOne, 0.9f, 90.f, Vec2(3.f, 98.f));
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, PlayerLifeTwo, 0.9f, 90.f, Vec2(7.f, 98.f));
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, PlayerLifeThree, 0.9f, 90.f, Vec2(11.f, 98.f));
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, PlayerLifeOne, 8.f, 90.f, Vec2(24.f, 784.f));
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, PlayerLifeTwo, 8.f, 90.f, Vec2(60.f, 784.f));
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, PlayerLifeThree, 8.f, 90.f, Vec2(96.f, 784.f));
 
 	if (m_livesIcons >= 1)
 	{
@@ -939,6 +967,7 @@ void Game::InitializeSounds()
 	m_playerDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
 	m_enemyDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
 	m_playerRespawnSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.mp3");
+	m_newWaveSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/nextWave.mp3");
 }
 
 //-------------------------------------------------------------------------
@@ -991,6 +1020,10 @@ void Game::StartNextWave()
 	for (int i = 0; i < numWaspsPerWave[m_waveNumber - 1]; i++)
 	{
 		m_wasps[i] = SpawnNewWasp();
+	}
+	if (m_waveNumber >= 2)
+	{
+		g_engine->m_audio->StartSound(m_newWaveSound, false, 2.0f, 1.0f, 1.0f, false);
 	}
 }
 
