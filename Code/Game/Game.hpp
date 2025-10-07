@@ -3,6 +3,7 @@
 #include "Game/GameCommon.hpp"
 #include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Core/Engine.hpp"
+#include "Engine/Renderer/Camera.hpp"
 
 class App;
 class PlayerShip;
@@ -50,6 +51,9 @@ public:
 	void			SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds);
 
 public:
+	Camera*			m_worldCamera = nullptr;
+	Camera*			m_screenCamera = nullptr;
+
 	Game*			m_game = nullptr;
 	
 	Asteroid*		m_asteroids[MAX_ASTEROIDS] = {};
@@ -113,5 +117,7 @@ protected:
 
 private:
 	void			KillAllEnemies();
-	void InitializeSounds();
+	void			InitializeSounds();
+	void			InitializeCameras();
+	void			ShutdownCameras();
 };

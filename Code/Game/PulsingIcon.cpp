@@ -17,9 +17,9 @@ PulsingIcon::~PulsingIcon()
 //-------------------------------------------------------------------------
 void PulsingIcon::InitializeLocalPulsingIconVerts(Vertex* vertexArray)
 {
-	vertexArray[0].m_position = Vec3(9.f, 4.f, 0.f);
-	vertexArray[1].m_position = Vec3(11.f, 5.f, 0.f);
-	vertexArray[2].m_position = Vec3(9.f, 6.f, 0.f);
+	vertexArray[0].m_position = Vec3(90.f, 40.f, 0.f);
+	vertexArray[1].m_position = Vec3(110.f, 50.f, 0.f);
+	vertexArray[2].m_position = Vec3(90.f, 60.f, 0.f);
 
 	vertexArray[0].m_color = m_playColor;
 	vertexArray[1].m_color = m_playColor;

@@ -24,7 +24,7 @@
 Game::Game()
 {
 	InitializeSounds();
-
+	InitializeCameras();
 	m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop);
 }
 
@@ -34,10 +34,28 @@ Game::~Game()
 	if (m_musicChannel != MISSING_SOUND_ID)
 	{
 		g_engine->m_audio->StopSound(m_musicChannel);
-		
 	}
 	
+	ShutdownCameras();
 	DeleteEntities();
+}
+
+void Game::InitializeCameras()
+{
+	m_worldCamera = new Camera();
+	m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y));
+
+	m_screenCamera = new Camera();
+	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
+}
+
+void Game::ShutdownCameras()
+{
+	delete m_screenCamera;
+	m_screenCamera = nullptr;
+
+	delete m_worldCamera;
+	m_worldCamera = nullptr;
 }
 
 //-------------------------------------------------------------------------
@@ -421,7 +439,7 @@ void Game::Update(float deltaSeconds)
 
 void Game::UpdateCameras(float deltaSeconds)
 {
-	g_app->m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y));
+	m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y));
 	deltaSeconds = deltaSeconds;
 }
 
@@ -833,25 +851,18 @@ void Game::RenderAttractMode() const
 		return;
 	}
 
-	Camera attractCamera;
-	attractCamera.SetOrthoView(Vec2(0.f, 0.f), Vec2(20.f, 10.f));
-
-	g_engine->m_renderer->BeginCamera(attractCamera);
-
 	Vertex fakePlayerShipVerts[NUM_SHIP_VERTS];
 	Vertex fakePlayerShipVertsTwo[NUM_SHIP_VERTS];
 
 	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVerts);
 	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVertsTwo);
 
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 0.75f, 0.f, Vec2(5.f, 5.f));
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVertsTwo, 0.75f, 180.f, Vec2(15.f, 5.f));
-
-	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
-	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVertsTwo);\
-	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 8.f, 0.f, Vec2(50.f, 50.f));
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVertsTwo, 8.f, 180.f, Vec2(150.f, 50.f));
 	
-	g_engine->m_renderer->EndCamera(attractCamera);
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVertsTwo);
+	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);
 }
 
 //-------------------------------------------------------------------------

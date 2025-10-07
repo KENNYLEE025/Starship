@@ -16,15 +16,11 @@ App::App()
 {
 	g_engine = new Engine();
 	m_game = new Game();
-	m_worldCamera = new Camera();
 }
 
 //-------------------------------------------------------------------------
 App::~App()
 {
-	delete m_worldCamera;
-	m_worldCamera = nullptr;
-
 	delete m_game;
 	m_game = nullptr;
 
@@ -85,13 +81,17 @@ void App::Update(float deltaSeconds)
 //-------------------------------------------------------------------------
 void App::Render() const
 {
+	//TODO
 	Rgba8 clearColor{ 0 , 0 , 0, 255 };				// Black background
 	g_engine->m_renderer->ClearScreen(clearColor);
 	
-	g_engine->m_renderer->BeginCamera(*m_worldCamera);
-
+	g_engine->m_renderer->BeginCamera(*m_game->m_worldCamera);
+	//g_engine->m_renderer->BeginCamera(*m_game->m_screenCamera);
+	
 	m_game->Render();
-	g_engine->m_renderer->EndCamera(*m_worldCamera);
+	
+	//g_engine->m_renderer->EndCamera(*m_game->m_screenCamera);
+	g_engine->m_renderer->EndCamera(*m_game->m_worldCamera);
 }
 
 //-------------------------------------------------------------------------
@@ -105,7 +105,7 @@ void App::UpdateInputFromKeyboard()
 {
 	m_isSlowMo = g_engine->m_input->isKeyDown('T');
 
-	if (g_engine->m_input->wasKeyJustPressed('P'))			 // P key - Pause/unpause
+	if (g_engine->m_input->wasKeyJustPressed('P'))			 // P key - Pause/un-pause
 	{
 		m_isPaused = !m_isPaused;
 	}
@@ -114,7 +114,7 @@ void App::UpdateInputFromKeyboard()
 		m_isPaused = false;
 		m_pauseAfterNextUpdate = true;
 	}
-	if (g_engine->m_input->wasKeyJustPressed(119))	// F8 key - Restart the game 
+	if (g_engine->m_input->wasKeyJustPressed(119))			// F8 key - Restart the game 
 	{
 		delete m_game;
 		m_game = nullptr;
