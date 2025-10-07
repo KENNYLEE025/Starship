@@ -622,7 +622,9 @@ void Game::Render() const
 {
 	if (m_isAttractMode)
 	{
+		g_engine->m_renderer->BeginCamera(*m_screenCamera);
 		RenderAttractMode();
+		g_engine->m_renderer->EndCamera(*m_screenCamera);
 		return;
 	}
 
@@ -885,8 +887,8 @@ void Game::RenderAttractMode() const
 	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVerts);
 	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVertsTwo);
 
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 8.f, 0.f, Vec2(50.f, 50.f));
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVertsTwo, 8.f, 180.f, Vec2(150.f, 50.f));
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 64.f, 0.f, Vec2(400.f, 400.f));
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVertsTwo, 64.f, 180.f, Vec2(1200.f, 400.f));
 	
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVertsTwo);

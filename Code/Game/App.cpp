@@ -86,11 +86,7 @@ void App::Render() const
 	g_engine->m_renderer->ClearScreen(clearColor);
 	
 	g_engine->m_renderer->BeginCamera(*m_game->m_worldCamera);
-
-	
 	m_game->Render();
-	
-	
 	g_engine->m_renderer->EndCamera(*m_game->m_worldCamera);
 }
 
