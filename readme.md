@@ -5,8 +5,6 @@ Add ALL audio files for its respective engine folder(s)
 For every m_input, add m_audio
 Integrate audio for starship game
 Beetle pushdisc other beetles function
-Update wave count logic
-Set playership fire color
 Thrust Backwards - Cannot go back past acceleartion of -20 units per second (?)
 
 

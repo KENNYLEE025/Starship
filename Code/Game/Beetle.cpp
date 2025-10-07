@@ -136,4 +136,5 @@ void Beetle::Die()
 	m_isGarbage = true;
 	int debrisCount = g_rng->RollRandomIntInRange(MIN_ENTITY_DEBRIS_COUNT, MAX_ENTITY_DEBRIS_COUNT);
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, BEETLE_PHYSICS_RADIUS * 0.8f, m_color, DEBRIS_LIFETIME_SECONDS);
+	g_engine->m_audio->StartSound(m_game->m_enemyDeathSound);
 }

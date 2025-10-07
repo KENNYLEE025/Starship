@@ -11,6 +11,7 @@
 #include "Engine/Renderer/Renderer.hpp"
 #include "Game/App.hpp"
 #include "Game/Debris.hpp"
+#include "Engine/Audio/AudioSystem.hpp"
 
 //-------------------------------------------------------------------------
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
@@ -137,6 +138,7 @@ void PlayerShip::UpdateFromKeyboard()
 	if (g_engine->m_input->wasKeyJustPressed('N') && m_isDead && !m_game->m_isAttractMode && !m_game->m_disableRespawn && !g_app->m_isPaused)
 	{
 		Respawn();
+		g_engine->m_audio->StartSound(m_game->m_playerRespawnSound, false, 2.f, 0.0f, 0.75f, false);
 		m_game->m_livesIcons--;
 	}
 
@@ -264,6 +266,7 @@ void PlayerShip::FireBullet()
 	TransformPosition2D(noseWorldPos, 1.f, m_orientationDegrees, m_position);
 
 	g_app->m_game->SpawnBullet(noseWorldPos, m_orientationDegrees);
+	m_game->m_playerShipFireChannel = g_engine->m_audio->StartSound(m_game->m_playerFireSound, false, .25f, 0.0f, 1.0f, false);
 }
 
 //-------------------------------------------------------------------------
@@ -273,5 +276,5 @@ void PlayerShip::Die()
 	m_lives--;
 	int debrisCount = g_rng->RollRandomIntInRange(MIN_PLAYERSHIP_DEBRIS_COUNT, MAX_PLAYERSHIP_DEBRIS_COUNT);
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, PLAYER_SHIP_PHYSICS_RADIUS * 0.8f, m_color, 2.f);
-	
+	g_engine->m_audio->StartSound(m_game->m_playerDeathSound);
 }

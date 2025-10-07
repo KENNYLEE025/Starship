@@ -18,16 +18,25 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Math/Vec2.hpp"
+#include "Engine/Audio/AudioSystem.hpp"
 
 //-------------------------------------------------------------------------
 Game::Game()
 {
-	
+	InitializeSounds();
+
+	m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop);
 }
 
 //-------------------------------------------------------------------------
 Game::~Game()
 {
+	if (m_musicChannel != MISSING_SOUND_ID)
+	{
+		g_engine->m_audio->StopSound(m_musicChannel);
+		
+	}
+	
 	DeleteEntities();
 }
 
@@ -37,6 +46,9 @@ void Game::StartGame()
 	m_waveNumber = 0;
 	DeleteEntities();
 	
+	g_engine->m_audio->StopSound(m_musicChannel);
+	m_musicChannel = g_engine->m_audio->StartSound(m_gameMusicLoop, true, 1.f, 0.f, 1.0f, false);
+
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this, worldCenter);
 	m_livesIcons = m_playerShip->m_lives - 1;
@@ -389,6 +401,9 @@ void Game::Update(float deltaSeconds)
 
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
 	{
+		g_engine->m_audio->StopSound(m_musicChannel);
+		m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 1.f, 0.f, 1.0f, false);
+
 		m_isAttractMode = true;
 		m_isLastFrameWave = true;
 		m_isFirstFrameAttractionScreen = true;
@@ -899,6 +914,17 @@ void Game::KillAllEnemies()
 }
 
 //-------------------------------------------------------------------------
+void Game::InitializeSounds()
+{
+	m_menuMusicLoop = g_engine->m_audio->CreateOrGetSound("Data/Audio/menuLoop.mp3");
+	m_gameMusicLoop = g_engine->m_audio->CreateOrGetSound("Data/Audio/gameLoop.mp3");
+	m_playerFireSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipFire.mp3");
+	m_playerDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
+	m_enemyDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
+	m_playerRespawnSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.wav");
+}
+
+//-------------------------------------------------------------------------
 void Game::CheckLastLifeLost()
 {
 	if (m_playerShip->m_lives == 0)
@@ -917,7 +943,8 @@ void Game::CheckLastLifeLost()
 		}
 		if (emptyPlayerDebrisArray && m_playerShip->m_deltaSecondsSinceLastLifeDeath > 3.0f)
 		{
-			
+			g_engine->m_audio->StopSound(m_musicChannel);
+			m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 1.f, 0.f, 1.0f, false);
 			m_isLastFrameWave = true;
 			m_tempPauseInput = true;
 			m_isAttractMode = true;
@@ -989,6 +1016,8 @@ void Game::UpdateWaves()
 			}
 			if (emptyDebrisArray)
 			{
+				g_engine->m_audio->StopSound(m_musicChannel);
+				m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 1.f, 0.f, 1.0f, false);
 				m_isLastFrameWave = true;
 				m_isAttractMode = true;
 				m_isFirstFrameAttractionScreen = true;

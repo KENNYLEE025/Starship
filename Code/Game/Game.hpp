@@ -1,6 +1,8 @@
 #pragma once
 #include "Engine/Math/Vec2.hpp"
 #include "Game/GameCommon.hpp"
+#include "Engine/Audio/AudioSystem.hpp"
+#include "Engine/Core/Engine.hpp"
 
 class App;
 class PlayerShip;
@@ -68,6 +70,22 @@ public:
 	int				m_waveNumber = -1;
 	int				m_livesIcons = 1;
 
+	SoundID			m_menuMusicLoop = MISSING_SOUND_ID;
+	SoundID			m_gameMusicLoop = MISSING_SOUND_ID;
+	SoundID			m_victorySound = MISSING_SOUND_ID;
+	SoundID			m_defeatSound = MISSING_SOUND_ID;
+	SoundID			m_newWaveSound = MISSING_SOUND_ID;
+	SoundID			m_playerFireSound = MISSING_SOUND_ID;
+	SoundID			m_bulletEnemyDamageSound = MISSING_SOUND_ID;
+	SoundID			m_enemyDeathSound = MISSING_SOUND_ID;
+	SoundID			m_playerDeathSound = MISSING_SOUND_ID;
+	SoundID			m_playerRespawnSound = MISSING_SOUND_ID;
+	
+	SoundPlaybackID m_musicChannel = MISSING_SOUND_ID;
+	SoundPlaybackID m_playerShipFireChannel = MISSING_SOUND_ID;
+	SoundPlaybackID m_playerRespawnChannel = MISSING_SOUND_ID;
+
+
 protected:
 
 	void			CheckForCollisions();
@@ -94,4 +112,5 @@ protected:
 
 private:
 	void			KillAllEnemies();
+	void InitializeSounds();
 };
