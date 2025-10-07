@@ -138,7 +138,6 @@ void PlayerShip::UpdateFromKeyboard()
 	if (g_engine->m_input->wasKeyJustPressed('N') && m_isDead && !m_game->m_isAttractMode && !m_game->m_disableRespawn && !g_app->m_isPaused)
 	{
 		Respawn();
-		g_engine->m_audio->StartSound(m_game->m_playerRespawnSound, false, 2.f, 0.0f, 0.75f, false);
 		m_game->m_livesIcons--;
 	}
 
@@ -239,6 +238,7 @@ void PlayerShip::Respawn()
 	m_orientationDegrees = 0.f;
 	m_invincibleTimer = 0.0f;
 	m_isInvincible = true;
+	g_engine->m_audio->StartSound(m_game->m_playerRespawnSound, false, 1.f, 0.0f, 1.0f, false);
 }
 
 //-------------------------------------------------------------------------
@@ -266,7 +266,7 @@ void PlayerShip::FireBullet()
 	TransformPosition2D(noseWorldPos, 1.f, m_orientationDegrees, m_position);
 
 	g_app->m_game->SpawnBullet(noseWorldPos, m_orientationDegrees);
-	m_game->m_playerShipFireChannel = g_engine->m_audio->StartSound(m_game->m_playerFireSound, false, .25f, 0.0f, 1.0f, false);
+	m_game->m_playerShipFireChannel = g_engine->m_audio->StartSound(m_game->m_playerFireSound, false, .1f, 0.0f, 1.0f, false);
 }
 
 //-------------------------------------------------------------------------

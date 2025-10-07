@@ -1,9 +1,7 @@
 Kenny Lee - Starship Readme
 
 ToDo
-Add ALL audio files for its respective engine folder(s)
-For every m_input, add m_audio
-Integrate audio for starship game
+Add audio for waves and win/lose sound effects
 Beetle pushdisc other beetles function
 Thrust Backwards - Cannot go back past acceleartion of -20 units per second (?)
 

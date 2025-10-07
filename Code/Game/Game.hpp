@@ -34,6 +34,7 @@ public:
 	void			CheckLastLifeLost();
 
 	void			Update(float deltaSeconds);
+	void			UpdateCameras(float deltaSeconds);
 	void			UpdateWaves();
 
 	void			UpdateInputFromKeyboard();

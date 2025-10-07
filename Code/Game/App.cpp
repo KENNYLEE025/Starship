@@ -16,14 +16,14 @@ App::App()
 {
 	g_engine = new Engine();
 	m_game = new Game();
-	m_gameCamera = new Camera();
+	m_worldCamera = new Camera();
 }
 
 //-------------------------------------------------------------------------
 App::~App()
 {
-	delete m_gameCamera;
-	m_gameCamera = nullptr;
+	delete m_worldCamera;
+	m_worldCamera = nullptr;
 
 	delete m_game;
 	m_game = nullptr;
@@ -88,10 +88,10 @@ void App::Render() const
 	Rgba8 clearColor{ 0 , 0 , 0, 255 };				// Black background
 	g_engine->m_renderer->ClearScreen(clearColor);
 	
-	g_engine->m_renderer->BeginCamera(*m_gameCamera);
+	g_engine->m_renderer->BeginCamera(*m_worldCamera);
 
 	m_game->Render();
-	g_engine->m_renderer->EndCamera(*m_gameCamera);
+	g_engine->m_renderer->EndCamera(*m_worldCamera);
 }
 
 //-------------------------------------------------------------------------

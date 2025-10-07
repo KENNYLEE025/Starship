@@ -47,7 +47,7 @@ void Game::StartGame()
 	DeleteEntities();
 	
 	g_engine->m_audio->StopSound(m_musicChannel);
-	m_musicChannel = g_engine->m_audio->StartSound(m_gameMusicLoop, true, 1.f, 0.f, 1.0f, false);
+	m_musicChannel = g_engine->m_audio->StartSound(m_gameMusicLoop, true, 0.5f, 0.f, 1.0f, false);
 
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
 	m_playerShip = new PlayerShip(this, worldCenter);
@@ -402,7 +402,7 @@ void Game::Update(float deltaSeconds)
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
 	{
 		g_engine->m_audio->StopSound(m_musicChannel);
-		m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 1.f, 0.f, 1.0f, false);
+		m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 0.5f, 0.f, 1.0f, false);
 
 		m_isAttractMode = true;
 		m_isLastFrameWave = true;
@@ -411,12 +411,18 @@ void Game::Update(float deltaSeconds)
 	
 	UpdateWaves();
 	UpdateEntities(deltaSeconds);
-
-	g_app->m_gameCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(200.f, 100.f));
+	
+	UpdateCameras(deltaSeconds);
 
 	CheckForCollisions();
  
 	m_tempPauseInput = false;
+}
+
+void Game::UpdateCameras(float deltaSeconds)
+{
+	g_app->m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y));
+	deltaSeconds = deltaSeconds;
 }
 
 //-------------------------------------------------------------------------
@@ -921,7 +927,7 @@ void Game::InitializeSounds()
 	m_playerFireSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipFire.mp3");
 	m_playerDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
 	m_enemyDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
-	m_playerRespawnSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.wav");
+	m_playerRespawnSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.mp3");
 }
 
 //-------------------------------------------------------------------------
@@ -944,7 +950,7 @@ void Game::CheckLastLifeLost()
 		if (emptyPlayerDebrisArray && m_playerShip->m_deltaSecondsSinceLastLifeDeath > 3.0f)
 		{
 			g_engine->m_audio->StopSound(m_musicChannel);
-			m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 1.f, 0.f, 1.0f, false);
+			m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 0.5f, 0.f, 1.0f, false);
 			m_isLastFrameWave = true;
 			m_tempPauseInput = true;
 			m_isAttractMode = true;
@@ -1017,7 +1023,7 @@ void Game::UpdateWaves()
 			if (emptyDebrisArray)
 			{
 				g_engine->m_audio->StopSound(m_musicChannel);
-				m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 1.f, 0.f, 1.0f, false);
+				m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 0.5f, 0.f, 1.0f, false);
 				m_isLastFrameWave = true;
 				m_isAttractMode = true;
 				m_isFirstFrameAttractionScreen = true;

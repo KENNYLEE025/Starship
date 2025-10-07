@@ -33,7 +33,7 @@ public:
 
 public:
 	Game*	m_game = nullptr;
-	Camera* m_gameCamera = nullptr;
+	Camera* m_worldCamera = nullptr;
 
 	bool	m_isQuitting = false;
 	bool	m_isPaused = false;
