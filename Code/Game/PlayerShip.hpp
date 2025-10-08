@@ -8,6 +8,9 @@
 constexpr int NUM_SHIP_TRIS = 5;
 constexpr int NUM_SHIP_VERTS = NUM_SHIP_TRIS * 3;
 
+constexpr int NUM_FLAME_TRIS = 1;
+constexpr int NUM_FLAME_VERTS = NUM_FLAME_TRIS * 3;
+
 class PlayerShip : public Entity
 {
 public:
@@ -41,10 +44,12 @@ public:
 	void ThrustAndTurn(float deltaSeconds);
 	void FireBullet();
 
-	static void InitializeLocalPlayerVerts(Vertex* vertexArray);
+	static void		InitializeLocalPlayerVerts(Vertex* vertexArray);
+	void			InitializeLocalFlameVerts(Vertex* vertexArray);
 
 protected:
 	Vertex m_localVerts[NUM_SHIP_VERTS];
+	Vertex m_flameLocalVerts[NUM_FLAME_VERTS];
 
 	//TODO: Set fire color
 	Rgba8 m_thrustColor;
@@ -56,5 +61,6 @@ protected:
 	float	m_fireTimer			= 0.0f;
 	float	m_fireCoolDown		= 0.1f;
 
-	
+	float	m_flameLength = 1.0f;
+	float	m_flameLengthVariance = 0.3f;
 };

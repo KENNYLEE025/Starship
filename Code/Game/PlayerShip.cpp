@@ -24,6 +24,7 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 	m_invincibleTimer = 0.0f;
 
 	InitializeLocalPlayerVerts(m_localVerts);
+	InitializeLocalFlameVerts(m_flameLocalVerts);
 
 	CalculateCosmeticPhysicsRadii(NUM_SHIP_VERTS, m_localVerts);
 }
@@ -74,24 +75,36 @@ void PlayerShip::Render() const
 		return;
 	}
 
-	//TODO CONFIRM
 	Rgba8 renderColor = m_color;
 	if (m_isInvincible && m_invincibleTimer < m_invincibleDuration) {
-		renderColor.a = 127; // 50% translucent
+		renderColor.a = 127;
 	}
 	else {
-		renderColor.a = 255; // fully opaque
+		renderColor.a = 255;
 	}
 
-	Vertex tempShipWorldVerts[NUM_SHIP_VERTS];
+	// Player ship render
+	Vertex tempPlayerShipWorldVerts[NUM_SHIP_VERTS];
 	for (int vertIndex = 0; vertIndex < NUM_SHIP_VERTS; vertIndex++)
 	{
-		tempShipWorldVerts[vertIndex] = m_localVerts[vertIndex];
-		tempShipWorldVerts[vertIndex].m_color = renderColor;
+		tempPlayerShipWorldVerts[vertIndex] = m_localVerts[vertIndex];
+		tempPlayerShipWorldVerts[vertIndex].m_color = renderColor;
 	}
 
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, tempShipWorldVerts, 1.f, m_orientationDegrees, m_position);
-	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, tempShipWorldVerts);
+	TransformVertexArrayXY3D(NUM_SHIP_VERTS, tempPlayerShipWorldVerts, 1.f, m_orientationDegrees, m_position);
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, tempPlayerShipWorldVerts);
+
+	// Engine flame render
+	if (m_isThrusting)
+	{
+		Vertex tempFlameVerts[NUM_FLAME_VERTS];
+		for (int vertIndex = 0; vertIndex < NUM_FLAME_VERTS; vertIndex++)
+		{
+			tempFlameVerts[vertIndex] = m_flameLocalVerts[vertIndex];
+		}
+		TransformVertexArrayXY3D(NUM_FLAME_VERTS, tempFlameVerts, 1.f, m_orientationDegrees, m_position);
+		g_engine->m_renderer->DrawVertexArray(NUM_FLAME_VERTS, tempFlameVerts);
+	}
 }
 
 //-------------------------------------------------------------------------
@@ -126,6 +139,19 @@ void PlayerShip::InitializeLocalPlayerVerts(Vertex* vertexArray)
 	{
 		vertexArray[vertIndex].m_color = Rgba8(102, 153, 204, 255);
 	}
+
+
+}
+
+void PlayerShip::InitializeLocalFlameVerts(Vertex* vertexArray)
+{
+	vertexArray[0].m_position = Vec3(-2.0f, 1.0f, 0.0f);
+	vertexArray[1].m_position = Vec3(-5.0f, 0.0f, 0.0f);
+	vertexArray[2].m_position = Vec3(-2.0f, -1.0f, 0.0f);
+	
+	vertexArray[0].m_color = Rgba8(127, 255, 255, 255);
+	vertexArray[1].m_color = Rgba8(0, 0, 255, 0);
+	vertexArray[2].m_color = Rgba8(127, 255, 255, 255);
 }
 
 //-------------------------------------------------------------------------
@@ -238,7 +264,6 @@ void PlayerShip::Respawn()
 	{
 		m_game->m_canPlayDefeatSound = true;
 	}
-
 }
 
 //-------------------------------------------------------------------------
