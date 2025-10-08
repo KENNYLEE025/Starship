@@ -51,9 +51,6 @@ protected:
 	Vertex m_localVerts[NUM_SHIP_VERTS];
 	Vertex m_flameLocalVerts[NUM_FLAME_VERTS];
 
-	//TODO: Set fire color
-	Rgba8 m_thrustColor;
-
 	bool	m_isTurningLeft		= false;
 	bool	m_isTurningRight	= false;
 	bool	m_isThrusting		= false;
@@ -61,6 +58,6 @@ protected:
 	float	m_fireTimer			= 0.0f;
 	float	m_fireCoolDown		= 0.1f;
 
-	float	m_flameLength = 1.0f;
-	float	m_flameLengthVariance = 0.3f;
+	float	m_flameLength = 5.0f;
+	float	m_flameLengthVariance = 1.f;
 };

@@ -98,9 +98,29 @@ void PlayerShip::Render() const
 	if (m_isThrusting)
 	{
 		Vertex tempFlameVerts[NUM_FLAME_VERTS];
-		for (int vertIndex = 0; vertIndex < NUM_FLAME_VERTS; vertIndex++)
+
+		tempFlameVerts[0] = m_flameLocalVerts[0];
+		tempFlameVerts[1] = m_flameLocalVerts[1];
+		tempFlameVerts[2] = m_flameLocalVerts[2];
+		
+		//TODO: RNG Fire trail
+		float flameMagnitudeByInput = g_engine->m_input->GetController(0).GetLeftJoystick().GetMagnitude();
+		if (flameMagnitudeByInput != 0.f)
 		{
-			tempFlameVerts[vertIndex] = m_flameLocalVerts[vertIndex];
+			float flameLength = g_rng->RollRandomFloatInRange((flameMagnitudeByInput * -5.f) - m_flameLengthVariance, (flameMagnitudeByInput * -5.f) + m_flameLengthVariance);
+			if (flameLength > 0.f)
+			{
+				flameLength = 0;
+			}
+			tempFlameVerts[1].m_position.x = flameLength - 2.0f;
+		}
+		else
+		{
+			if (g_engine->m_input->isKeyDown('W'))
+			{
+				float flameLength = g_rng->RollRandomFloatInRange(-1.f * m_flameLength - m_flameLengthVariance, (-1.f * m_flameLength) + m_flameLengthVariance);
+				tempFlameVerts[1].m_position.x = flameLength - 2.0f;
+			}
 		}
 		TransformVertexArrayXY3D(NUM_FLAME_VERTS, tempFlameVerts, 1.f, m_orientationDegrees, m_position);
 		g_engine->m_renderer->DrawVertexArray(NUM_FLAME_VERTS, tempFlameVerts);
@@ -191,7 +211,12 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 		if (leftStickMagnitude > 0.f)
 		{
 			m_orientationDegrees = controller.GetLeftJoystick().GetOrientationDegrees();
+			m_isThrusting = true;
 			Thrust(deltaSeconds, PLAYER_SHIP_ACCELERATION * leftStickMagnitude);
+		}
+		else if (!g_engine->m_input->isKeyDown('W'))
+		{
+			m_isThrusting = false;
 		}
 
 		if (controller.IsButtonDown(XBoxButtonID::XBOX_BUTTON_A) && !m_isDead && !g_app->m_isPaused && m_fireTimer > m_fireCoolDown)
@@ -210,7 +235,8 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 void PlayerShip::Thrust(float deltaSeconds, float acceleration)
 {
 	Vec2 forwardNormal = GetForwardNormal();
-	m_velocity += forwardNormal * acceleration * deltaSeconds;
+	float clampedAcceleration = GetClamped(acceleration, 0.f, PLAYER_SHIP_ACCELERATION);
+	m_velocity += forwardNormal * clampedAcceleration * deltaSeconds;
 }
 
 //-------------------------------------------------------------------------
