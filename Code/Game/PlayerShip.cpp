@@ -234,6 +234,11 @@ void PlayerShip::Respawn()
 	m_invincibleTimer = 0.0f;
 	m_isInvincible = true;
 	g_engine->m_audio->StartSound(m_game->m_playerRespawnSound, false, 1.f, 0.0f, 1.0f, false);
+	if (m_lives == 1)
+	{
+		m_game->m_canPlayDefeatSound = true;
+	}
+
 }
 
 //-------------------------------------------------------------------------

@@ -83,6 +83,9 @@ public:
 	float			m_screenShakeAmount = SCREEN_SHAKE_AMOUNT;
 	float			m_screenShakeDuration = SCREEN_SHAKE_DURATION;
 
+	bool			m_canPlayVictorySound = false;
+	bool			m_canPlayDefeatSound = false;
+
 	SoundID			m_menuMusicLoop = MISSING_SOUND_ID;
 	SoundID			m_gameMusicLoop = MISSING_SOUND_ID;
 	SoundID			m_victorySound = MISSING_SOUND_ID;
@@ -98,7 +101,7 @@ public:
 	SoundPlaybackID m_musicChannel = MISSING_SOUND_ID;
 	SoundPlaybackID m_playerShipFireChannel = MISSING_SOUND_ID;
 	SoundPlaybackID m_playerRespawnChannel = MISSING_SOUND_ID;
-
+	SoundPlaybackID m_victorySoundChannel = MISSING_SOUND_ID;
 
 protected:
 

@@ -40,6 +40,7 @@ Game::~Game()
 	DeleteEntities();
 }
 
+//-------------------------------------------------------------------------
 void Game::InitializeCameras()
 {
 	m_worldCamera = new Camera();
@@ -49,6 +50,7 @@ void Game::InitializeCameras()
 	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
 }
 
+//-------------------------------------------------------------------------
 void Game::ShutdownCameras()
 {
 	delete m_screenCamera;
@@ -287,6 +289,7 @@ void Game::CheckForEntityCollision(Entity* entityA, Entity* entityB)
 	}
 	entityA->TakeDamage(entityB->m_damage);
 	entityB->TakeDamage(entityA->m_damage);
+	g_engine->m_audio->StartSound(m_bulletEnemyDamageSound, false, 0.25f, 0.0f, 1.0f, false);
 }
 
 //-------------------------------------------------------------------------
@@ -313,6 +316,7 @@ void Game::CheckBulletsVsWaspsCollision()
 	}
 }
 
+//-------------------------------------------------------------------------
 void Game::CheckBeetlesVsBeetlesCollision()
 {
 	for (int beetleIndexOne = 0; beetleIndexOne < MAX_BEETLES; beetleIndexOne++)
@@ -324,6 +328,7 @@ void Game::CheckBeetlesVsBeetlesCollision()
 	}
 }
 
+//-------------------------------------------------------------------------
 void Game::HandleEntityPushBack(Entity* entityA, Entity* entityB)
 {
 	if (!IsAlive(entityA) || !IsAlive(entityB))
@@ -462,6 +467,7 @@ void Game::Update(float deltaSeconds)
 	m_tempPauseInput = false;
 }
 
+//-------------------------------------------------------------------------
 void Game::UpdateCameras(float deltaSeconds)
 {
 	m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y));
@@ -486,6 +492,7 @@ void Game::UpdateCameras(float deltaSeconds)
 	}
 }
 
+//-------------------------------------------------------------------------
 void Game::ScreenShake(float& screenShakeScale)
 {
 	float shakeX = g_rng->RollRandomFloatInRange(-screenShakeScale, screenShakeScale);
@@ -988,13 +995,16 @@ void Game::KillAllEnemies()
 //-------------------------------------------------------------------------
 void Game::InitializeSounds()
 {
-	m_menuMusicLoop = g_engine->m_audio->CreateOrGetSound("Data/Audio/menuLoop.mp3");
-	m_gameMusicLoop = g_engine->m_audio->CreateOrGetSound("Data/Audio/gameLoop.mp3");
-	m_playerFireSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipFire.mp3");
-	m_playerDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
-	m_enemyDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
-	m_playerRespawnSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.mp3");
-	m_newWaveSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/nextWave.mp3");
+	m_menuMusicLoop =			g_engine->m_audio->CreateOrGetSound("Data/Audio/menuLoop.mp3");
+	m_gameMusicLoop =			g_engine->m_audio->CreateOrGetSound("Data/Audio/gameLoop.mp3");
+	m_playerFireSound =			g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipFire.mp3");
+	m_playerDeathSound =		g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
+	m_enemyDeathSound =			g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
+	m_playerRespawnSound =		g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.mp3");
+	m_newWaveSound =			g_engine->m_audio->CreateOrGetSound("Data/Audio/nextWave.mp3");
+	m_victorySound =			g_engine->m_audio->CreateOrGetSound("Data/Audio/victorySound.wav");
+	m_defeatSound =				g_engine->m_audio->CreateOrGetSound("Data/Audio/defeatSound.wav");
+	m_bulletEnemyDamageSound =	g_engine->m_audio->CreateOrGetSound("Data/Audio/entityHit.wav");
 }
 
 //-------------------------------------------------------------------------
@@ -1004,6 +1014,12 @@ void Game::CheckLastLifeLost()
 	{
 		m_disableRespawn = true;
 		bool emptyPlayerDebrisArray = true;
+		if (m_canPlayDefeatSound)
+		{
+			g_engine->m_audio->StartSound(m_defeatSound, false, 1.5f);
+			m_canPlayDefeatSound = false;
+		}
+
 		for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
 		{
 			Debris* debris = m_debris[debrisIndex];
@@ -1052,6 +1068,9 @@ void Game::StartNextWave()
 	{
 		g_engine->m_audio->StartSound(m_newWaveSound, false, 2.0f, 1.0f, 1.0f, false);
 	}
+
+	//TODO
+	m_canPlayVictorySound = true;
 }
 
 //-------------------------------------------------------------------------
@@ -1074,6 +1093,7 @@ void Game::UpdateWaves()
 		{
 			m_waveNumber++;
 		}
+		
 
 		if (m_waveNumber >= 0 && m_waveNumber < NUM_WAVES)
 		{
@@ -1082,6 +1102,11 @@ void Game::UpdateWaves()
 		else
 		{
 			// All 5 Waves done
+			if (m_canPlayVictorySound)
+			{
+				m_victorySoundChannel = g_engine->m_audio->StartSound(m_victorySound, false, 1.5f, 0.0f, 1.0f, false);
+				m_canPlayVictorySound = false;
+			}
 			bool emptyDebrisArray = true;
 			for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
 			{
@@ -1093,6 +1118,7 @@ void Game::UpdateWaves()
 			}
 			if (emptyDebrisArray)
 			{
+				g_engine->m_audio->StopSound(m_victorySoundChannel);
 				g_engine->m_audio->StopSound(m_musicChannel);
 				m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 0.5f, 0.f, 1.0f, false);
 				m_isLastFrameWave = true;
