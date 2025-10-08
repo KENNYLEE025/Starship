@@ -313,6 +313,30 @@ void Game::CheckBulletsVsWaspsCollision()
 	}
 }
 
+void Game::CheckBeetlesVsBeetlesCollision()
+{
+	for (int beetleIndexOne = 0; beetleIndexOne < MAX_BEETLES; beetleIndexOne++)
+	{
+		for (int beetleIndexTwo = beetleIndexOne; beetleIndexTwo < MAX_BEETLES; beetleIndexTwo++)
+		{
+			HandleEntityPushBack(m_beetles[beetleIndexOne], m_beetles[beetleIndexTwo]);
+		}
+	}
+}
+
+void Game::HandleEntityPushBack(Entity* entityA, Entity* entityB)
+{
+	if (!IsAlive(entityA) || !IsAlive(entityB))
+	{
+		return;
+	}
+	if (!DoDiscsOverlap(entityA->m_position, entityA->m_physicsRadius, entityB->m_position, entityB->m_physicsRadius))
+	{
+		return;
+	}
+	PushDiscsOutOfEachOther2D(entityA->m_position, entityA->m_cosmeticRadius, entityB->m_position, entityB->m_cosmeticRadius);
+}
+
 //-------------------------------------------------------------------------
 void Game::CheckBulletsVsAsteroidsCollision()
 {
@@ -432,6 +456,7 @@ void Game::Update(float deltaSeconds)
 	
 	UpdateCameras(deltaSeconds);
 
+	CheckBeetlesVsBeetlesCollision();
 	CheckForCollisions();
  
 	m_tempPauseInput = false;
@@ -450,7 +475,7 @@ void Game::UpdateCameras(float deltaSeconds)
 
 		m_screenShakeScaleOverTime = SCREEN_SHAKE_AMOUNT * (1.f - shakeProgress);
 
-		ScreenShake(deltaSeconds, m_screenShakeDuration, m_screenShakeScaleOverTime);
+		ScreenShake(m_screenShakeScaleOverTime);
 
 		if (m_shakeTimer >= m_screenShakeDuration)
 		{
@@ -461,10 +486,10 @@ void Game::UpdateCameras(float deltaSeconds)
 	}
 }
 
-void Game::ScreenShake(float deltaSeconds, float screenShakeDuration, float& screenShakeScale)
+void Game::ScreenShake(float& screenShakeScale)
 {
-	float shakeX = g_rng->RollRandomFloatInRange(-m_screenShakeAmount, m_screenShakeAmount);
-	float shakeY = g_rng->RollRandomFloatInRange(-m_screenShakeAmount, m_screenShakeAmount);
+	float shakeX = g_rng->RollRandomFloatInRange(-screenShakeScale, screenShakeScale);
+	float shakeY = g_rng->RollRandomFloatInRange(-screenShakeScale, screenShakeScale);
 	m_worldCamera->Translate2D(Vec2(shakeX, shakeY));
 }
 

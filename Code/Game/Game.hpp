@@ -36,7 +36,7 @@ public:
 
 	void			Update(float deltaSeconds);
 	void			UpdateCameras(float deltaSeconds);
-	void			ScreenShake(float deltaSeconds, float screenShakeDuration, float& screenShakeScale);
+	void			ScreenShake(float& screenShakeScale);
 	void			UpdateWaves();
 
 	void			UpdateInputFromKeyboard();
@@ -105,10 +105,12 @@ protected:
 	void			CheckForCollisions();
 	void			CheckForEntityCollision(Entity* entityA, Entity* entityB);
 
+	void			HandleEntityPushBack(Entity* entityA, Entity* entityB);
 	void			CheckBulletsVsAsteroidsCollision();
 	void			CheckBulletsVsBeetlesCollision();
 	void			CheckBulletsVsWaspsCollision();
 
+	void			CheckBeetlesVsBeetlesCollision();
 	void			CheckShipVsAsteroidsCollision();
 	void			CheckShipVsBeetlesCollision();
 	void			CheckShipVsWaspsCollision();
