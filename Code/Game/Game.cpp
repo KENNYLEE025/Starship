@@ -667,10 +667,6 @@ void Game::Render() const
 
 	RenderEntities();
 
-	g_engine->m_renderer->BeginCamera(*m_screenCamera);
-	RenderUI();
-	g_engine->m_renderer->EndCamera(*m_screenCamera);
-
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
 	{
@@ -822,6 +818,12 @@ void Game::Render() const
 
 		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 	}
+
+	//---------------
+	//UI DRAW
+	g_engine->m_renderer->BeginCamera(*m_screenCamera);
+	RenderUI();
+	g_engine->m_renderer->EndCamera(*m_screenCamera);
 }
 
 //-------------------------------------------------------------------------
