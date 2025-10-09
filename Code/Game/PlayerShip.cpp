@@ -107,7 +107,7 @@ void PlayerShip::Render() const
 		float flameMagnitudeByInput = g_engine->m_input->GetController(0).GetLeftJoystick().GetMagnitude();
 		if (flameMagnitudeByInput != 0.f)
 		{
-			float flameLength = g_rng->RollRandomFloatInRange((flameMagnitudeByInput * -5.f) - m_flameLengthVariance, (flameMagnitudeByInput * -5.f) + m_flameLengthVariance);
+			float flameLength = g_rng->RollRandomFloatInRange(0.0f, (flameMagnitudeByInput * -5.f) + m_flameLengthVariance);
 			if (flameLength > 0.f)
 			{
 				flameLength = 0;
@@ -118,7 +118,7 @@ void PlayerShip::Render() const
 		{
 			if (g_engine->m_input->isKeyDown('W'))
 			{
-				float flameLength = g_rng->RollRandomFloatInRange(-1.f * m_flameLength - m_flameLengthVariance, (-1.f * m_flameLength) + m_flameLengthVariance);
+				float flameLength = g_rng->RollRandomFloatInRange(0.0f, (-1.f * m_flameLength) + m_flameLengthVariance);
 				tempFlameVerts[1].m_position.x = flameLength - 2.0f;
 			}
 		}
@@ -161,6 +161,7 @@ void PlayerShip::InitializeLocalPlayerVerts(Vertex* vertexArray)
 	}
 }
 
+//-------------------------------------------------------------------------
 void PlayerShip::InitializeLocalFlameVerts(Vertex* vertexArray)
 {
 	vertexArray[0].m_position = Vec3(-2.0f, 1.0f, 0.0f);
@@ -179,7 +180,7 @@ void PlayerShip::UpdateFromKeyboard()
 	m_isTurningLeft = g_engine->m_input->isKeyDown('A');
 	m_isThrusting = g_engine->m_input->isKeyDown('W');
 
-	if (g_engine->m_input->wasKeyJustPressed('N') && m_isDead && !m_game->m_isAttractMode && !m_game->m_disableRespawn && !g_app->m_isPaused)
+	if (g_engine->m_input->wasKeyJustPressed('N') && m_isDead && !m_game->m_isAttractMode && !m_game->m_disableRespawn && !g_app->m_isPaused && m_lives > 0)
 	{
 		Respawn();
 		m_game->m_livesIcons--;
@@ -199,7 +200,8 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 	
 	if (!m_game->m_isAttractMode)
 	{
-		if (m_isDead && controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_START) && m_lives > 0)
+		if (m_isDead && controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_START)
+			&& m_isDead && !m_game->m_isAttractMode && !m_game->m_disableRespawn && !g_app->m_isPaused && m_lives > 0)
 		{
 			Respawn();
 			m_game->m_livesIcons--;

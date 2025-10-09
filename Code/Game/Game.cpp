@@ -673,8 +673,23 @@ void Game::UpdateAttractMode(float deltaSeconds)
 	}
 		
 	m_pulsingIcon->UpdatePulse();
-	
-	deltaSeconds = deltaSeconds;
+	if (m_leftShipIcon)
+	{
+		m_leftShipIcon->m_orientationDegrees += m_leftShipIcon->m_orientationScale * deltaSeconds;
+		if (m_leftShipIcon->m_orientationDegrees >= 360.f)
+		{
+			m_leftShipIcon->m_orientationDegrees -= 360.f;
+		}
+	}
+	if (m_rightShipIcon)
+	{
+		m_rightShipIcon->m_orientationDegrees += m_rightShipIcon->m_orientationScale * deltaSeconds;
+		if (m_rightShipIcon->m_orientationDegrees >= 360.f)
+		{
+			m_rightShipIcon->m_orientationDegrees -= 360.f;
+		}
+	}
+
 }
 
 //-------------------------------------------------------------------------
@@ -682,9 +697,8 @@ void Game::Render() const
 {
 	if (m_isAttractMode)
 	{
-		g_engine->m_renderer->BeginCamera(*m_screenCamera);
+
 		RenderAttractMode();
-		g_engine->m_renderer->EndCamera(*m_screenCamera);
 		return;
 	}
 
@@ -692,6 +706,8 @@ void Game::Render() const
 	{
 		return;
 	}
+
+
 	g_engine->m_renderer->BeginCamera(*m_worldCamera);
 	RenderEntities();
 
@@ -940,11 +956,15 @@ void Game::RenderUI() const
 //-------------------------------------------------------------------------
 void Game::RenderAttractMode() const
 {
+
+	g_engine->m_renderer->BeginCamera(*m_screenCamera);
+
+	// If we are at the last frame of the gameplay, do not render attraction mode just yet
 	if (m_isLastFrameWave)
 	{
 		return;
 	}
-
+	
 	Vertex tempLeftVerts[NUM_SHIP_ICON_VERTS];
 	Vertex tempRightVerts[NUM_SHIP_ICON_VERTS];
 
@@ -954,13 +974,14 @@ void Game::RenderAttractMode() const
 		tempRightVerts[vertexIndex] = m_rightShipIcon->m_localVerts[vertexIndex];
 	}
 
-	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempLeftVerts, 64.f, 0.f, Vec2(400.f, 400.f));
+	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempLeftVerts, 64.f, m_leftShipIcon->m_orientationDegrees, Vec2(400.f, 400.f));
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_ICON_VERTS, tempLeftVerts);
 	
-	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempRightVerts, 64.f, 180.f, Vec2(1200.f, 400.f));
+	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempRightVerts, 64.f, 180.f + m_rightShipIcon->m_orientationDegrees, Vec2(1200.f, 400.f));
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_ICON_VERTS, tempRightVerts);
 	
-	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);
+	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);	
+	g_engine->m_renderer->EndCamera(*m_screenCamera);
 }
 
 //-------------------------------------------------------------------------
@@ -1115,7 +1136,6 @@ void Game::UpdateWaves()
 			m_waveNumber++;
 		}
 		
-
 		if (m_waveNumber >= 0 && m_waveNumber < NUM_WAVES)
 		{
 			StartNextWave();
