@@ -85,9 +85,9 @@ void App::Render() const
 	Rgba8 clearColor{ 0 , 0 , 0, 255 };				// Black background
 	g_engine->m_renderer->ClearScreen(clearColor);
 	
-	g_engine->m_renderer->BeginCamera(*m_game->m_worldCamera);
+	//g_engine->m_renderer->BeginCamera(*m_game->m_worldCamera);
 	m_game->Render();
-	g_engine->m_renderer->EndCamera(*m_game->m_worldCamera);
+	//g_engine->m_renderer->EndCamera(*m_game->m_worldCamera);
 }
 
 //-------------------------------------------------------------------------

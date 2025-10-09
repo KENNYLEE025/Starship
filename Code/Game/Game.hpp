@@ -4,6 +4,7 @@
 #include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Renderer/Camera.hpp"
+#include "Game/ShipIcon.hpp"
 
 class App;
 class PlayerShip;
@@ -65,6 +66,8 @@ public:
 
 	PlayerShip*		m_playerShip = nullptr;
 	PulsingIcon*	m_pulsingIcon = nullptr;
+	ShipIcon*		m_leftShipIcon = nullptr;
+	ShipIcon*		m_rightShipIcon = nullptr;
 
 	bool			m_isAttractMode = true;
 	bool			m_isFirstFrameAttractionScreen = true;

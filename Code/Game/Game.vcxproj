@@ -196,6 +196,7 @@
     <ClCompile Include="Main_Windows.cpp" />
     <ClCompile Include="PlayerShip.cpp" />
     <ClCompile Include="PulsingIcon.cpp" />
+    <ClCompile Include="ShipIcon.cpp" />
     <ClCompile Include="Wasp.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -210,6 +211,7 @@
     <ClInclude Include="GameCommon.hpp" />
     <ClInclude Include="PlayerShip.hpp" />
     <ClInclude Include="PulsingIcon.hpp" />
+    <ClInclude Include="ShipIcon.hpp" />
     <ClInclude Include="Wasp.hpp" />
   </ItemGroup>
   <ItemGroup>

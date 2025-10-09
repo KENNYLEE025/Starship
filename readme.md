@@ -1,8 +1,8 @@
 Kenny Lee - Starship Readme
 
 ToDo
-Add audio for win/lose sound effects
-Add ship fire trail (the length of the flame is dependent on the left thumbstick for thrust)
+Fix acceleration for xbox controller
+Animate starship by going back and forth towards and away from the pulsing icon
 Render Starship Text Format 
 
 Controls - Player Ship - Keyboard
@@ -26,10 +26,11 @@ F1 		- Toggle debug mode
 				Draw the relative-left vector in green with the length from the center of the entity to the cosmic radius of the entity
 				Draw the current velocity vector in yellow
 F8		- Hard reset the game (app shuts down, deletes, re-creates, and starts up m_game from scratch)
+K		- Kill all asteroids
+N		- When in the Attraction screen, starts a new game
+O		- Unpauses the game and advances one frame
 P		- Pause/Unpause the game
 T		- Slows the game when held down (reduces the game speed to 10% of normal speed)
-O		- Unpauses the game and advances one frame
-N		- When in the Attraction screen, starts a new game
 Space   - When in the Attraction screen, starts a new game
 ESC		- If pressed in game, stops the game and goes to the Attraction screen.
 		  If pressed in Attraction screen, exits the game and terminates the program. 

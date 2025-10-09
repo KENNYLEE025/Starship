@@ -7,6 +7,7 @@
 #include "Game/Debris.hpp"
 #include "Game/PlayerShip.hpp"
 #include "Game/PulsingIcon.hpp"
+#include "Game/ShipIcon.hpp"
 #include "Game/Wasp.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Core/Rgba8.hpp"
@@ -48,6 +49,21 @@ void Game::InitializeCameras()
 
 	m_screenCamera = new Camera();
 	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
+}
+
+//-------------------------------------------------------------------------
+void Game::InitializeSounds()
+{
+	m_menuMusicLoop = g_engine->m_audio->CreateOrGetSound("Data/Audio/menuLoop.mp3");
+	m_gameMusicLoop = g_engine->m_audio->CreateOrGetSound("Data/Audio/gameLoop.mp3");
+	m_playerFireSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipFire.mp3");
+	m_playerDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
+	m_enemyDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
+	m_playerRespawnSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.mp3");
+	m_newWaveSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/nextWave.mp3");
+	m_victorySound = g_engine->m_audio->CreateOrGetSound("Data/Audio/victorySound.wav");
+	m_defeatSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/defeatSound.wav");
+	m_bulletEnemyDamageSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityHit.wav");
 }
 
 //-------------------------------------------------------------------------
@@ -619,6 +635,8 @@ void Game::UpdateAttractMode(float deltaSeconds)
 	if (m_isFirstFrameAttractionScreen)
 	{
 		m_pulsingIcon = new PulsingIcon();
+		m_leftShipIcon = new ShipIcon();
+		m_rightShipIcon = new ShipIcon();
 		m_isFirstFrameAttractionScreen = false;
 	}
 
@@ -634,6 +652,16 @@ void Game::UpdateAttractMode(float deltaSeconds)
 		{
 			delete m_pulsingIcon;
 			m_pulsingIcon = nullptr;
+		}
+		if (m_leftShipIcon)
+		{
+			delete m_leftShipIcon;
+			m_leftShipIcon = nullptr;
+		}
+		if (m_rightShipIcon)
+		{
+			delete m_rightShipIcon;
+			m_rightShipIcon = nullptr;
 		}
 		StartGame();
 		m_isAttractMode = false;
@@ -664,7 +692,7 @@ void Game::Render() const
 	{
 		return;
 	}
-
+	g_engine->m_renderer->BeginCamera(*m_worldCamera);
 	RenderEntities();
 
 	// Debug rendering (if enabled)
@@ -818,6 +846,8 @@ void Game::Render() const
 
 		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 	}
+	g_engine->m_renderer->EndCamera(*m_worldCamera);
+
 
 	//---------------
 	//UI DRAW
@@ -915,17 +945,21 @@ void Game::RenderAttractMode() const
 		return;
 	}
 
-	Vertex fakePlayerShipVerts[NUM_SHIP_VERTS];
-	Vertex fakePlayerShipVertsTwo[NUM_SHIP_VERTS];
+	Vertex tempLeftVerts[NUM_SHIP_ICON_VERTS];
+	Vertex tempRightVerts[NUM_SHIP_ICON_VERTS];
 
-	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVerts);
-	PlayerShip::InitializeLocalPlayerVerts(fakePlayerShipVertsTwo);
+	for (int vertexIndex = 0; vertexIndex < NUM_SHIP_ICON_VERTS; ++vertexIndex) 
+	{
+		tempLeftVerts[vertexIndex] = m_leftShipIcon->m_localVerts[vertexIndex];
+		tempRightVerts[vertexIndex] = m_rightShipIcon->m_localVerts[vertexIndex];
+	}
 
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVerts, 64.f, 0.f, Vec2(400.f, 400.f));
-	TransformVertexArrayXY3D(NUM_SHIP_VERTS, fakePlayerShipVertsTwo, 64.f, 180.f, Vec2(1200.f, 400.f));
+	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempLeftVerts, 64.f, 0.f, Vec2(400.f, 400.f));
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_ICON_VERTS, tempLeftVerts);
 	
-	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVerts);
-	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, fakePlayerShipVertsTwo);
+	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempRightVerts, 64.f, 180.f, Vec2(1200.f, 400.f));
+	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_ICON_VERTS, tempRightVerts);
+	
 	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);
 }
 
@@ -995,21 +1029,6 @@ void Game::KillAllEnemies()
 }
 
 //-------------------------------------------------------------------------
-void Game::InitializeSounds()
-{
-	m_menuMusicLoop =			g_engine->m_audio->CreateOrGetSound("Data/Audio/menuLoop.mp3");
-	m_gameMusicLoop =			g_engine->m_audio->CreateOrGetSound("Data/Audio/gameLoop.mp3");
-	m_playerFireSound =			g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipFire.mp3");
-	m_playerDeathSound =		g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
-	m_enemyDeathSound =			g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
-	m_playerRespawnSound =		g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.mp3");
-	m_newWaveSound =			g_engine->m_audio->CreateOrGetSound("Data/Audio/nextWave.mp3");
-	m_victorySound =			g_engine->m_audio->CreateOrGetSound("Data/Audio/victorySound.wav");
-	m_defeatSound =				g_engine->m_audio->CreateOrGetSound("Data/Audio/defeatSound.wav");
-	m_bulletEnemyDamageSound =	g_engine->m_audio->CreateOrGetSound("Data/Audio/entityHit.wav");
-}
-
-//-------------------------------------------------------------------------
 void Game::CheckLastLifeLost()
 {
 	if (m_playerShip->m_lives == 0)
@@ -1071,7 +1090,7 @@ void Game::StartNextWave()
 		g_engine->m_audio->StartSound(m_newWaveSound, false, 2.0f, 1.0f, 1.0f, false);
 	}
 
-	//TODO
+	//TODO - Move this to somewhere else
 	m_canPlayVictorySound = true;
 }
 

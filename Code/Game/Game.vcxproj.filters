@@ -55,6 +55,9 @@
     <ClCompile Include="PlayerShip.cpp">
       <Filter>Gameplay\GameSprites</Filter>
     </ClCompile>
+    <ClCompile Include="ShipIcon.cpp">
+      <Filter>Gameplay\MenuSprites</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Beetle.hpp">
@@ -92,6 +95,9 @@
     </ClInclude>
     <ClInclude Include="EngineBuildPreferences.hpp">
       <Filter>Gameplay\GameHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="ShipIcon.hpp">
+      <Filter>Gameplay\MenuSprites</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

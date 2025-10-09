@@ -159,8 +159,6 @@ void PlayerShip::InitializeLocalPlayerVerts(Vertex* vertexArray)
 	{
 		vertexArray[vertIndex].m_color = Rgba8(102, 153, 204, 255);
 	}
-
-
 }
 
 void PlayerShip::InitializeLocalFlameVerts(Vertex* vertexArray)
