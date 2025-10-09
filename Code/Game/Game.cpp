@@ -605,27 +605,9 @@ void Game::UpdateInputFromKeyboard()
 //-------------------------------------------------------------------------
 void Game::UpdateInputFromController(float deltaSeconds)
 {
-	deltaSeconds = deltaSeconds;
-	for (int controllerIndex = 0; controllerIndex < NUM_XBOX_CONTROLLERS; controllerIndex++)
+	if (m_playerShip)
 	{
-		XBoxController controller = g_engine->m_input->GetController(controllerIndex);
-		if (controller.IsConnected())
-		{
-			if (controller.WasButtonJustPressed(XBOX_BUTTON_START) && !m_isAttractMode && !m_disableRespawn)
-			{
-				if (m_playerShip->m_isDead)
-				{
-					delete m_pulsingIcon;
-					m_pulsingIcon = nullptr;
-					Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
-					m_playerShip->m_isDead = false;
-					m_playerShip->m_position = worldCenter;
-					m_playerShip->m_velocity = Vec2(0.f, 0.f);
-					m_playerShip->m_orientationDegrees = 0.f;
-					m_livesIcons--;
-				}
-			}
-		}
+		m_playerShip->UpdateFromController(deltaSeconds);
 	}
 }
 
@@ -959,7 +941,8 @@ void Game::RenderAttractMode() const
 
 	g_engine->m_renderer->BeginCamera(*m_screenCamera);
 
-	// If we are at the last frame of the gameplay, do not render attraction mode just yet
+	// If we are at the last frame of the gameplay, do not render attraction mode just yet;
+	// continue to render game scene before transitioning to attraction screen
 	if (m_isLastFrameWave)
 	{
 		return;
