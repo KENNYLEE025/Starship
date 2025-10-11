@@ -28,7 +28,7 @@ Game::Game()
 	InitializeTexts();
 	InitializeSounds();
 	InitializeCameras();
-	GenerateStarField();
+	GenerateStarFields();
 	m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop);
 }
 
@@ -53,8 +53,8 @@ void Game::InitializeTexts()
 //-------------------------------------------------------------------------
 void Game::InitializeCameras()
 {
-	m_worldCamera = new Camera();
-	m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(PLAYER_VIEW_SIZE_X, PLAYER_VIEW_SIZE_Y));
+	m_playerViewCamera = new Camera();
+	m_playerViewCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(PLAYER_VIEW_SIZE_X, PLAYER_VIEW_SIZE_Y));
 
 	m_screenCamera = new Camera();
 	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
@@ -81,26 +81,59 @@ void Game::ShutdownCameras()
 	delete m_screenCamera;
 	m_screenCamera = nullptr;
 
-	delete m_worldCamera;
-	m_worldCamera = nullptr;
+	delete m_playerViewCamera;
+	m_playerViewCamera = nullptr;
 }
 
 //-------------------------------------------------------------------------
-void Game::GenerateStarField()
+void Game::GenerateStarFields()
 {
-	for (int starNumber = 0; starNumber < MAX_ATTRACTION_STARS; starNumber++)
+
+	for (int attractStarNumber = 0; attractStarNumber < MAX_ATTRACTION_STARS; attractStarNumber++)
 	{
 
 		float starPosX = g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_X);
 		float starPosY = g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_Y);
 
-		Vertex& vertexOne   = m_attractStarVerts[3 * starNumber + 0];
-		Vertex& vertexTwo   = m_attractStarVerts[3 * starNumber + 1];
-		Vertex& vertexThree = m_attractStarVerts[3 * starNumber + 2];
+		Vertex& vertexOne   = m_attractStarVerts[3 * attractStarNumber + 0];
+		Vertex& vertexTwo   = m_attractStarVerts[3 * attractStarNumber + 1];
+		Vertex& vertexThree = m_attractStarVerts[3 * attractStarNumber + 2];
 
 		vertexOne.m_position = Vec3(starPosX + 0.f, starPosY + 0.f, 0.f);
 		vertexTwo.m_position = Vec3(starPosX + 3.f, starPosY + 0.f, 0.f);
 		vertexThree.m_position = Vec3(starPosX + 1.5f, starPosY + 1.5f, 0.f);
+	}
+
+	for (int inGameStarNumber = 0; inGameStarNumber < MAX_INGAME_BACKGROUND_STARS; inGameStarNumber++)
+	{
+		
+
+		// L1 / L2 = Layer one and two for star vertexes
+		float starPosXL1 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X + 200.f);
+		float starPosYL1 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y + 200.f);
+
+		float starPosXL2 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X + 100.f);
+		float starPosYL2 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y + 100.f);
+
+		Vertex& vertexOneL1 = m_inGameStarVertsLayerOne[3 * inGameStarNumber + 0];
+		Vertex& vertexTwoL1 = m_inGameStarVertsLayerOne[3 * inGameStarNumber + 1];
+		Vertex& vertexThreeL1 = m_inGameStarVertsLayerOne[3 * inGameStarNumber + 2];
+
+		Vertex& vertexOneL2 = m_inGameStarVertsLayerTwo[3 * inGameStarNumber + 0];
+		Vertex& vertexTwoL2 = m_inGameStarVertsLayerTwo[3 * inGameStarNumber + 1];
+		Vertex& vertexThreeL2 = m_inGameStarVertsLayerTwo[3 * inGameStarNumber + 2];
+
+		vertexOneL1.m_position = Vec3(starPosXL1 + 0.f, starPosYL1 + 0.f, 0.f);
+		vertexTwoL1.m_position = Vec3(starPosXL1 + 0.2f, starPosYL1 + 0.f, 0.f);
+		vertexThreeL1.m_position = Vec3(starPosXL1 + 0.1f, starPosYL1 + 0.1f, 0.f);
+
+		vertexOneL2.m_position = Vec3(starPosXL2 + 0.f, starPosYL2 + 0.f, 0.f);
+		vertexTwoL2.m_position = Vec3(starPosXL2 + 0.2f, starPosYL2 + 0.f, 0.f);
+		vertexThreeL2.m_position = Vec3(starPosXL2 + 0.1f, starPosYL2 + 0.1f, 0.f);
+
+		vertexOneL2.m_color = Rgba8(127, 127, 127, 255);
+		vertexTwoL2.m_color = Rgba8(127, 127, 127, 255);
+		vertexThreeL2.m_color = Rgba8(127, 127, 127, 255);
 	}
 }
 
@@ -540,7 +573,7 @@ void Game::UpdateCameras(float deltaSeconds)
 	}
 
 	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
-	m_worldCamera->SetOrthoView(viewMins, viewMaxs);
+	m_playerViewCamera->SetOrthoView(viewMins, viewMaxs);
 
 	if (m_isScreenShaking)
 	{
@@ -567,7 +600,7 @@ void Game::ScreenShake(float& screenShakeScale)
 {
 	float shakeX = g_rng->RollRandomFloatInRange(-screenShakeScale, screenShakeScale);
 	float shakeY = g_rng->RollRandomFloatInRange(-screenShakeScale, screenShakeScale);
-	m_worldCamera->Translate2D(Vec2(shakeX, shakeY));
+	m_playerViewCamera->Translate2D(Vec2(shakeX, shakeY));
 }
 
 //-------------------------------------------------------------------------
@@ -766,8 +799,9 @@ void Game::Render() const
 	}
 
 
-	g_engine->m_renderer->BeginCamera(*m_worldCamera);
+	g_engine->m_renderer->BeginCamera(*m_playerViewCamera);
 	RenderEntities();
+	RenderInGameStars();
 
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
@@ -928,7 +962,7 @@ void Game::Render() const
 
 		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 	}
-	g_engine->m_renderer->EndCamera(*m_worldCamera);
+	g_engine->m_renderer->EndCamera(*m_playerViewCamera);
 
 
 	//---------------
@@ -936,6 +970,46 @@ void Game::Render() const
 	g_engine->m_renderer->BeginCamera(*m_screenCamera);
 	RenderUI();
 	g_engine->m_renderer->EndCamera(*m_screenCamera);
+}
+
+void Game::RenderInGameStars() const
+{
+	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
+	Vec2 displacementCenterToPlayer(0.f, 0.f);
+
+	if (m_playerShip)
+	{
+		displacementCenterToPlayer = m_playerShip->m_position - worldCenter;
+	}
+
+	// Allocate tempStarVertsL1 on the heap to avoid large stack allocation
+	Vertex* tempStarVertsL1 = new Vertex[NUM_INGAME_STAR_VERTS];
+	Vertex* tempStarVertsL2 = new Vertex[NUM_INGAME_STAR_VERTS];
+
+	Vec2 nearStarDisplacement = -0.5f * displacementCenterToPlayer;
+	for (int starIndex = 0; starIndex < NUM_INGAME_STAR_VERTS; starIndex++)
+	{
+		Vertex& vert = tempStarVertsL1[starIndex];
+		vert = m_inGameStarVertsLayerOne[starIndex];
+		vert.m_position.x += nearStarDisplacement.x;
+		vert.m_position.y += nearStarDisplacement.y;
+		vert.m_color = m_inGameStarVertsLayerOne->m_color;
+	}
+	g_engine->m_renderer->DrawVertexArray(NUM_INGAME_STAR_VERTS, tempStarVertsL1);
+
+	Vec2 farStarDisplacement = -0.2f * displacementCenterToPlayer;
+	for (int starIndex = 0; starIndex < NUM_INGAME_STAR_VERTS; starIndex++)
+	{
+		Vertex& vert = tempStarVertsL2[starIndex];
+		vert = m_inGameStarVertsLayerTwo[starIndex];
+		vert.m_position.x += farStarDisplacement.x;
+		vert.m_position.y += farStarDisplacement.y;
+		vert.m_color = m_inGameStarVertsLayerTwo->m_color;
+	}
+	g_engine->m_renderer->DrawVertexArray(NUM_INGAME_STAR_VERTS, tempStarVertsL2);
+	
+	delete[] tempStarVertsL1;
+	delete[] tempStarVertsL2;
 }
 
 //-------------------------------------------------------------------------

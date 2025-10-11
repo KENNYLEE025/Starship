@@ -19,7 +19,6 @@ class Debris;
 class Game
 {
 public:
-
 	Game();
 	~Game();
 
@@ -45,6 +44,7 @@ public:
 
 	void			DeleteEntities();
 	void			Render() const;
+	void			RenderInGameStars() const;
 	Vec2			EntityRandomSpawnOffScreen(float radius);
 
 	bool			IsAlive(Entity* entity) const;
@@ -53,7 +53,7 @@ public:
 	void			SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds);
 
 public:
-	Camera*			m_worldCamera = nullptr;
+	Camera*			m_playerViewCamera = nullptr;
 	Camera*			m_screenCamera = nullptr;
 
 	Game*			m_game = nullptr;
@@ -88,6 +88,9 @@ public:
 
 	bool			m_canPlayVictorySound = false;
 	bool			m_canPlayDefeatSound = false;
+
+	Vertex			m_inGameStarVertsLayerOne[NUM_INGAME_STAR_VERTS];
+	Vertex			m_inGameStarVertsLayerTwo[NUM_INGAME_STAR_VERTS];
 
 
 	Vertex			m_attractStarVerts[NUM_ATTRACT_STAR_VERTS];
@@ -145,5 +148,5 @@ private:
 	
 	void			ShutdownCameras();
 
-	void			GenerateStarField();
+	void			GenerateStarFields();
 };

@@ -35,9 +35,15 @@ constexpr int		MAX_DEBRIS = 1000;
 
 //-----------------------------------------------------------------------------
 // Attraction Screen Configuration
-constexpr int		MAX_ATTRACTION_STARS = 100;
 constexpr int		VERTS_PER_STAR = 3;
+
+constexpr int		MAX_ATTRACTION_STARS = 100;
 constexpr int		NUM_ATTRACT_STAR_VERTS = MAX_ATTRACTION_STARS * VERTS_PER_STAR;
+
+//-----------------------------------------------------------------------------
+// Attraction Screen Configuration
+constexpr int		MAX_INGAME_BACKGROUND_STARS = 2500;
+constexpr int		NUM_INGAME_STAR_VERTS = MAX_INGAME_BACKGROUND_STARS * VERTS_PER_STAR;
 
 //-----------------------------------------------------------------------------
 // Entity Movement Configuration
