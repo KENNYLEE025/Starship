@@ -54,7 +54,7 @@ void Game::InitializeTexts()
 void Game::InitializeCameras()
 {
 	m_worldCamera = new Camera();
-	m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y));
+	m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(PLAYER_VIEW_SIZE_X, PLAYER_VIEW_SIZE_Y));
 
 	m_screenCamera = new Camera();
 	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
@@ -514,8 +514,34 @@ void Game::Update(float deltaSeconds)
 //-------------------------------------------------------------------------
 void Game::UpdateCameras(float deltaSeconds)
 {
-	m_worldCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y));
+	Vec2 viewMins(m_playerShip->m_position.x - PLAYER_VIEW_SIZE_X * 0.5f, m_playerShip->m_position.y - PLAYER_VIEW_SIZE_Y * 0.5f);
+	Vec2 viewMaxs(m_playerShip->m_position.x + PLAYER_VIEW_SIZE_X * 0.5f, m_playerShip->m_position.y + PLAYER_VIEW_SIZE_Y * 0.5f);
+
+	// Clamp view to bounds of world camera
+	if (viewMins.x < 0.f)
+	{
+		viewMins.x = 0.f;
+		viewMaxs.x = PLAYER_VIEW_SIZE_X;
+	}
+	if (viewMins.y < 0.f)
+	{
+		viewMins.y = 0.f;
+		viewMaxs.y = PLAYER_VIEW_SIZE_Y;
+	}
+	if (viewMaxs.x > WORLD_SIZE_X)
+	{
+		viewMins.x = PLAYER_VIEW_SIZE_X;
+		viewMaxs.x = WORLD_SIZE_X;
+	}
+	if (viewMaxs.y > WORLD_SIZE_Y)
+	{
+		viewMins.y = PLAYER_VIEW_SIZE_Y;
+		viewMaxs.y = WORLD_SIZE_Y;
+	}
+
 	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
+	m_worldCamera->SetOrthoView(viewMins, viewMaxs);
+
 	if (m_isScreenShaking)
 	{
 		m_shakeTimer += deltaSeconds;
@@ -746,6 +772,14 @@ void Game::Render() const
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
 	{
+		DebugDrawLine(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
+		DebugDrawLine(Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), Vec2(0.f, 0.f), 4.f, Rgba8(255, 0, 255, 255));
+		DebugDrawLine(Vec2(0.f, 0.f), Vec2(0.f, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
+		DebugDrawLine(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, 0.f), 4.f, Rgba8(255, 0, 255, 255));
+		DebugDrawLine(Vec2(0.f, WORLD_SIZE_Y), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
+		DebugDrawLine(Vec2(WORLD_SIZE_X, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
+
+
 		// ---------------------------------------------------------
 		// Render player ship to entity line(s)
 		// ---------------------------------------------------------

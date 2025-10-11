@@ -3,9 +3,13 @@
 #include "Engine/Core/VertexUtils.hpp"
 
 //-----------------------------------------------------------------------------
-// Window Size Configuration
-constexpr float		WORLD_SIZE_X = 200.f;
-constexpr float		WORLD_SIZE_Y = 100.f;
+// Camera Size Configuration
+constexpr float		PLAYER_VIEW_SIZE_X = 200.f;
+constexpr float		PLAYER_VIEW_SIZE_Y = 100.f;
+
+constexpr float		WORLD_SIZE_X = 400.f;
+constexpr float		WORLD_SIZE_Y = 200.f;
+
 constexpr float		SCREEN_SIZE_X = 1600.f;
 constexpr float		SCREEN_SIZE_Y = 800.f;
 

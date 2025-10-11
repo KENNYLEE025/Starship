@@ -1,10 +1,25 @@
 Kenny Lee - Starship Readme
 
 ToDo
+Render stars background (1 layer; the bounding camera box will be dependent on the feature above)
+Add gradients to each beetle and wasp
+Incrased wave count to ramp up difficulty
+ - Increased spawning of enemies
+ - Increase health of enemies as waves increase to amp up the difficulty (e.g. 20% multiplicative health percentage increase)
+Hit Indications (marked in red for a couple frames every time TakeDamage() is executed unless if the entity is dead)
+Entity health bars to track the current health for each entity (except playership as the playership only has 1 health)
+
+New Enemy - Laser Ship (maybe out of scope due to time constraints)
+	- Red color, m_health = 5;
+	- Only follows player (slower than beetle speed) with no acceleration
+	- Upon spawning, the entity will lock at the player's position but will not be able to fire for 2 seconds regardless of what camera they are on.
+	- When visible on the game view screen, the entity will start aiming at player for 1s with dark red projectile (50% translucent), then fires for 0.5s (orange with 100% alpha to red with 0% alpha)
+	- 2s fire cooldown
+	- Upon death, delete any aiming projectile/laser
+	- Laser does not collide with other enemies
 
 -= Features =-
 Render stars background (1 layer)
-Render text for attract mode: Title, Creator, Press START/SPACE to play
 Increase health of enemies as waves incrase
 Hit Indications
 World > Screen (there is an image of my rough draft/pseudocode + visualization of what it would look like)
