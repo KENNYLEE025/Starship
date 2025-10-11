@@ -1,9 +1,29 @@
 Kenny Lee - Starship Readme
 
 ToDo
-Fix acceleration for xbox controller
-Animate starship by going back and forth towards and away from the pulsing icon
-Render Starship Text Format 
+
+-= Features =-
+Render stars background (1 layer)
+Render text for attract mode: Title, Creator, Press START/SPACE to play
+Increase health of enemies as waves incrase
+Hit Indications
+World > Screen (there is an image of my rough draft/pseudocode + visualization of what it would look like)
+
+New Enemy - Laser (Maybe out of scope)
+	- Red color, m_health = 5;
+	- Only follows player (slower than beetle speed) with no acceleration
+	- Starts aiming at player for 1s with dark red projectile (50% translucent), then fires for 0.5s (orange with 100% alpha to red with 0% alpha)
+	- 2s Cooldown
+	- Upon death, delete any aiming projectile/laser
+	- Laser does not collide with other enemies
+
+-= Cleanup =-
+Ensure consistency for input update UpdateInputFromKeyboard()
+On pause, reduce music volume by 50%, make pause sound effect
+
+-= Starship Platinum =-
+UI for wave number
+
 
 Controls - Player Ship - Keyboard
 W		- Thrust Forward

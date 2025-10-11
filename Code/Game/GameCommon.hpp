@@ -30,6 +30,12 @@ constexpr int		MAX_WASPS = 12;
 constexpr int		MAX_DEBRIS = 1000;
 
 //-----------------------------------------------------------------------------
+// Attraction Screen Configuration
+constexpr int		MAX_ATTRACTION_STARS = 100;
+constexpr int		VERTS_PER_STAR = 3;
+constexpr int		NUM_ATTRACT_STAR_VERTS = MAX_ATTRACTION_STARS * VERTS_PER_STAR;
+
+//-----------------------------------------------------------------------------
 // Entity Movement Configuration
 constexpr float		ASTEROID_SPEED = 10.f;
 

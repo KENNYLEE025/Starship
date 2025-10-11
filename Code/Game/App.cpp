@@ -44,12 +44,12 @@ void App::RunFrame()
 
 	if (m_isPaused)
 	{
-		deltaSeconds = 0.f;			// Don't update anything if we're paused
+		deltaSeconds = 0.f;	
 	}
 
 	if (m_isSlowMo)
 	{ 
-		deltaSeconds *= 0.1f;		// Slow motion
+		deltaSeconds *= 0.1f;		
 	}
 
 	if (m_pauseAfterNextUpdate)
@@ -85,9 +85,7 @@ void App::Render() const
 	Rgba8 clearColor{ 0 , 0 , 0, 255 };				// Black background
 	g_engine->m_renderer->ClearScreen(clearColor);
 	
-	//g_engine->m_renderer->BeginCamera(*m_game->m_worldCamera);
 	m_game->Render();
-	//g_engine->m_renderer->EndCamera(*m_game->m_worldCamera);
 }
 
 //-------------------------------------------------------------------------

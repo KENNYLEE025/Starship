@@ -9,6 +9,7 @@
 #include "Game/PulsingIcon.hpp"
 #include "Game/ShipIcon.hpp"
 #include "Game/Wasp.hpp"
+#include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Core/Rgba8.hpp"
 #include "Engine/Core/VertexUtils.hpp"
@@ -19,11 +20,12 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Math/Vec2.hpp"
-#include "Engine/Audio/AudioSystem.hpp"
+#include "Engine/Renderer/SimpleTriangleFont.hpp"
 
 //-------------------------------------------------------------------------
 Game::Game()
 {
+	InitializeTexts();
 	InitializeSounds();
 	InitializeCameras();
 	m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop);
@@ -39,6 +41,17 @@ Game::~Game()
 	
 	ShutdownCameras();
 	DeleteEntities();
+}
+
+//-------------------------------------------------------------------------
+void Game::InitializeTexts()
+{
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Starship Gold", Vec2(504.f, 596.f), 64.f, Rgba8(127, 127, 0, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Starship Gold", Vec2(500.f, 600.f), 64.f, Rgba8(255, 255, 0, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Created by Kenny Lee", Vec2(10.f, 40.f), 16.f, Rgba8(255, 255, 255, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "SMU Guildhall - C35 Fall 2025", Vec2(10.f, 20.f), 16.f, Rgba8(255, 255, 255, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Press START or SPACEBAR to start the game", Vec2(354.f, 196.f), 32.f, Rgba8(127, 127, 127, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Press START or SPACEBAR to start the game", Vec2(350.f, 200.f), 32.f, Rgba8(255, 255, 255, 255));
 }
 
 //-------------------------------------------------------------------------
@@ -614,6 +627,7 @@ void Game::UpdateInputFromController(float deltaSeconds)
 //-------------------------------------------------------------------------
 void Game::UpdateAttractMode(float deltaSeconds)
 {
+	// First frame render for attraction screen
 	if (m_isFirstFrameAttractionScreen)
 	{
 		m_pulsingIcon = new PulsingIcon();
@@ -649,11 +663,13 @@ void Game::UpdateAttractMode(float deltaSeconds)
 		m_isAttractMode = false;
 		return;
 	}
+
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_ESC))
 	{
 		g_app->m_isQuitting = true;
 	}
-		
+	
+	// Render Attraction Screen
 	m_pulsingIcon->UpdatePulse();
 	if (m_leftShipIcon)
 	{
@@ -947,7 +963,7 @@ void Game::RenderAttractMode() const
 	{
 		return;
 	}
-	
+
 	Vertex tempLeftVerts[NUM_SHIP_ICON_VERTS];
 	Vertex tempRightVerts[NUM_SHIP_ICON_VERTS];
 
@@ -957,13 +973,16 @@ void Game::RenderAttractMode() const
 		tempRightVerts[vertexIndex] = m_rightShipIcon->m_localVerts[vertexIndex];
 	}
 
+	g_engine->m_renderer->DrawVertexArray((int)m_attractionTextVerts.size(), m_attractionTextVerts.data());
+
 	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempLeftVerts, 64.f, m_leftShipIcon->m_orientationDegrees, Vec2(400.f, 400.f));
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_ICON_VERTS, tempLeftVerts);
 	
 	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempRightVerts, 64.f, 180.f + m_rightShipIcon->m_orientationDegrees, Vec2(1200.f, 400.f));
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_ICON_VERTS, tempRightVerts);
 	
-	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);	
+	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);		
+	
 	g_engine->m_renderer->EndCamera(*m_screenCamera);
 }
 

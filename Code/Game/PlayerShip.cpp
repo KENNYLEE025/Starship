@@ -212,7 +212,10 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 		{
 			m_orientationDegrees = controller.GetLeftJoystick().GetOrientationDegrees();
 			m_isThrusting = true;
-			Thrust(deltaSeconds, PLAYER_SHIP_ACCELERATION * leftStickMagnitude);
+			
+			//TODO FIX
+			float thrustFraction = RangeMap(leftStickMagnitude, 0.f, 1.f, 0.f, PLAYER_SHIP_ACCELERATION);
+			Thrust(deltaSeconds, thrustFraction);
 		}
 		else if (!g_engine->m_input->isKeyDown('W'))
 		{

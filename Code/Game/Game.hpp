@@ -89,6 +89,10 @@ public:
 	bool			m_canPlayVictorySound = false;
 	bool			m_canPlayDefeatSound = false;
 
+	Vertex			m_attractStarVerts[MAX_ATTRACTION_STARS];
+
+	std::vector<Vertex> m_attractionTextVerts;
+
 	SoundID			m_menuMusicLoop = MISSING_SOUND_ID;
 	SoundID			m_gameMusicLoop = MISSING_SOUND_ID;
 	SoundID			m_victorySound = MISSING_SOUND_ID;
@@ -99,7 +103,6 @@ public:
 	SoundID			m_enemyDeathSound = MISSING_SOUND_ID;
 	SoundID			m_playerDeathSound = MISSING_SOUND_ID;
 	SoundID			m_playerRespawnSound = MISSING_SOUND_ID;
-
 
 	SoundPlaybackID m_musicChannel = MISSING_SOUND_ID;
 	SoundPlaybackID m_playerShipFireChannel = MISSING_SOUND_ID;
@@ -134,8 +137,11 @@ protected:
 
 private:
 	void			KillAllEnemies();
+
 	void			InitializeSounds();
 	void			InitializeCameras();
+	void			InitializeTexts();
+	
 	void			ShutdownCameras();
 
 };
