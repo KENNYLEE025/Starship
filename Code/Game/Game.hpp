@@ -45,7 +45,7 @@ public:
 
 	void			DeleteEntities();
 	void			Render() const;
-	Vec2			RandomSpawnOffScreen(float radius);
+	Vec2			EntityRandomSpawnOffScreen(float radius);
 
 	bool			IsAlive(Entity* entity) const;
 
@@ -89,9 +89,10 @@ public:
 	bool			m_canPlayVictorySound = false;
 	bool			m_canPlayDefeatSound = false;
 
-	Vertex			m_attractStarVerts[MAX_ATTRACTION_STARS];
 
-	std::vector<Vertex> m_attractionTextVerts;
+	Vertex			m_attractStarVerts[NUM_ATTRACT_STAR_VERTS];
+	bool			m_isStarFadingAnimation = true;
+	
 
 	SoundID			m_menuMusicLoop = MISSING_SOUND_ID;
 	SoundID			m_gameMusicLoop = MISSING_SOUND_ID;
@@ -144,4 +145,5 @@ private:
 	
 	void			ShutdownCameras();
 
+	void			GenerateStarField();
 };

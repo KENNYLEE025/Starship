@@ -28,6 +28,7 @@ Game::Game()
 	InitializeTexts();
 	InitializeSounds();
 	InitializeCameras();
+	GenerateStarField();
 	m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop);
 }
 
@@ -46,12 +47,7 @@ Game::~Game()
 //-------------------------------------------------------------------------
 void Game::InitializeTexts()
 {
-	AddVertsForTextTriangles2D(m_attractionTextVerts, "Starship Gold", Vec2(504.f, 596.f), 64.f, Rgba8(127, 127, 0, 255));
-	AddVertsForTextTriangles2D(m_attractionTextVerts, "Starship Gold", Vec2(500.f, 600.f), 64.f, Rgba8(255, 255, 0, 255));
-	AddVertsForTextTriangles2D(m_attractionTextVerts, "Created by Kenny Lee", Vec2(10.f, 40.f), 16.f, Rgba8(255, 255, 255, 255));
-	AddVertsForTextTriangles2D(m_attractionTextVerts, "SMU Guildhall - C35 Fall 2025", Vec2(10.f, 20.f), 16.f, Rgba8(255, 255, 255, 255));
-	AddVertsForTextTriangles2D(m_attractionTextVerts, "Press START or SPACEBAR to start the game", Vec2(354.f, 196.f), 32.f, Rgba8(127, 127, 127, 255));
-	AddVertsForTextTriangles2D(m_attractionTextVerts, "Press START or SPACEBAR to start the game", Vec2(350.f, 200.f), 32.f, Rgba8(255, 255, 255, 255));
+	
 }
 
 //-------------------------------------------------------------------------
@@ -87,6 +83,25 @@ void Game::ShutdownCameras()
 
 	delete m_worldCamera;
 	m_worldCamera = nullptr;
+}
+
+//-------------------------------------------------------------------------
+void Game::GenerateStarField()
+{
+	for (int starNumber = 0; starNumber < MAX_ATTRACTION_STARS; starNumber++)
+	{
+
+		float starPosX = g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_X);
+		float starPosY = g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_Y);
+
+		Vertex& vertexOne   = m_attractStarVerts[3 * starNumber + 0];
+		Vertex& vertexTwo   = m_attractStarVerts[3 * starNumber + 1];
+		Vertex& vertexThree = m_attractStarVerts[3 * starNumber + 2];
+
+		vertexOne.m_position = Vec3(starPosX + 0.f, starPosY + 0.f, 0.f);
+		vertexTwo.m_position = Vec3(starPosX + 3.f, starPosY + 0.f, 0.f);
+		vertexThree.m_position = Vec3(starPosX + 1.5f, starPosY + 1.5f, 0.f);
+	}
 }
 
 //-------------------------------------------------------------------------
@@ -134,7 +149,7 @@ Beetle* Game::SpawnNewBeetle()
 		Beetle* beetle = m_beetles[beetleIndex];
 		if (!beetle)
 		{
-			Vec2 pos = RandomSpawnOffScreen(BEETLE_COSMETIC_RADIUS);
+			Vec2 pos = EntityRandomSpawnOffScreen(BEETLE_COSMETIC_RADIUS);
 			beetle = new Beetle(this, pos);
 			Vec2 toPlayer = m_playerShip->m_position - beetle->m_position;
 			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
@@ -158,7 +173,7 @@ Wasp* Game::SpawnNewWasp()
 		Wasp* wasp = m_wasps[waspIndex];
 		if (!wasp)
 		{
-			Vec2 pos = RandomSpawnOffScreen(BEETLE_COSMETIC_RADIUS);
+			Vec2 pos = EntityRandomSpawnOffScreen(BEETLE_COSMETIC_RADIUS);
 			wasp = new Wasp(this, pos);
 			Vec2 toPlayer = m_playerShip->m_position - wasp->m_position;
 			float m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
@@ -224,7 +239,7 @@ Asteroid* Game::SpawnRandomAsteroid()
 		Asteroid* asteroid = m_asteroids[asteroidIndex];
 		if (!asteroid)
 		{
-			Vec2 pos = RandomSpawnOffScreen(ASTEROID_COSMETIC_RADIUS);
+			Vec2 pos = EntityRandomSpawnOffScreen(ASTEROID_COSMETIC_RADIUS);
 			asteroid = new Asteroid(this, pos);
 			float angle = g_rng->RollRandomFloatInRange(0.f, 360.f);
 			asteroid->m_velocity.x = ASTEROID_SPEED * CosDegrees(angle);
@@ -260,7 +275,7 @@ int Game::FindEmptyBulletSlot()
 }
 
 //-------------------------------------------------------------------------
-Vec2 Game::RandomSpawnOffScreen(float radius)
+Vec2 Game::EntityRandomSpawnOffScreen(float radius)
 {
 	int direction = g_rng->RollRandomIntInRange(0, 3);
 	float x, y;
@@ -669,6 +684,26 @@ void Game::UpdateAttractMode(float deltaSeconds)
 		g_app->m_isQuitting = true;
 	}
 	
+	for (int starVertex = 0; starVertex < NUM_ATTRACT_STAR_VERTS; starVertex++)
+	{
+		if (m_isStarFadingAnimation && m_attractStarVerts[starVertex].m_color.a <= 255)
+		{
+			m_attractStarVerts[starVertex].m_color.a -= static_cast<unsigned char>(g_rng->RollRandomIntInRange(1, 10));
+			if (m_attractStarVerts[starVertex].m_color.a < 10 && m_isStarFadingAnimation)
+			{
+				m_isStarFadingAnimation = false;
+			}
+		}
+		else if (!m_isStarFadingAnimation)
+		{
+			m_attractStarVerts[starVertex].m_color.a += static_cast<unsigned char>(g_rng->RollRandomIntInRange(1, 10));
+			if (m_attractStarVerts[starVertex].m_color.a >= 255 && !m_isStarFadingAnimation)
+			{
+				m_isStarFadingAnimation = true;
+			}
+		}
+	}
+
 	// Render Attraction Screen
 	m_pulsingIcon->UpdatePulse();
 	if (m_leftShipIcon)
@@ -695,7 +730,6 @@ void Game::Render() const
 {
 	if (m_isAttractMode)
 	{
-
 		RenderAttractMode();
 		return;
 	}
@@ -964,6 +998,8 @@ void Game::RenderAttractMode() const
 		return;
 	}
 
+	g_engine->m_renderer->DrawVertexArray(NUM_ATTRACT_STAR_VERTS, m_attractStarVerts);
+	
 	Vertex tempLeftVerts[NUM_SHIP_ICON_VERTS];
 	Vertex tempRightVerts[NUM_SHIP_ICON_VERTS];
 
@@ -973,6 +1009,13 @@ void Game::RenderAttractMode() const
 		tempRightVerts[vertexIndex] = m_rightShipIcon->m_localVerts[vertexIndex];
 	}
 
+	std::vector<Vertex> m_attractionTextVerts;
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Starship Gold", Vec2(504.f, 596.f), 64.f, Rgba8(127, 127, 0, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Starship Gold", Vec2(500.f, 600.f), 64.f, Rgba8(255, 255, 0, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Created by Kenny Lee", Vec2(10.f, 40.f), 16.f, Rgba8(255, 255, 255, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "SMU Guildhall - C35 Fall 2025", Vec2(10.f, 20.f), 16.f, Rgba8(255, 255, 255, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Press START or SPACEBAR to start the game", Vec2(354.f, 196.f), 32.f, Rgba8(127, 127, 127, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Press START or SPACEBAR to start the game", Vec2(350.f, 200.f), 32.f, Rgba8(255, 255, 255, 255));
 	g_engine->m_renderer->DrawVertexArray((int)m_attractionTextVerts.size(), m_attractionTextVerts.data());
 
 	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempLeftVerts, 64.f, m_leftShipIcon->m_orientationDegrees, Vec2(400.f, 400.f));

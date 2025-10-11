@@ -44,7 +44,7 @@ void PulsingIcon::UpdatePulse()
 		m_localVerts[0].m_color.g += static_cast<unsigned char>(1);
 		m_localVerts[1].m_color.g += static_cast<unsigned char>(1);
 		m_localVerts[2].m_color.g += static_cast<unsigned char>(1);
-		if (m_localVerts[0].m_color.g == 255 && !m_isColorFading)
+		if (m_localVerts[0].m_color.g >= 255 && !m_isColorFading)
 		{
 			m_isColorFading = true;
 		}
