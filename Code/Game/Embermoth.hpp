@@ -19,6 +19,21 @@ private:
 	void InitializeLocalVerts();
 
 protected:
+	enum MOTH_STATE {
+		MOVING,
+		AIMING,
+		FIRING,
+		NUM_MOTH_STATES
+	};
+
+protected:
 	Vertex m_localVerts[NUM_EMBERMOTH_VERTS];
+	Vertex m_laserVerts[300];
 	Rgba8 m_color = Rgba8(125, 0, 0, 255);
+
+	float m_laserCooldownSeconds = 2.0f;
+	float m_aimDurationSeconds = 1.0f;
+	float m_laserFiringSeconds = 2.0f;
+	
+	MOTH_STATE m_mothState = MOVING;
 };

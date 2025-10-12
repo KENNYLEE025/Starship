@@ -6,6 +6,7 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/Vec2.hpp"
 #include "Engine/Renderer/Renderer.hpp"
+#include "Engine/Math/AABB2.hpp"
 
 //-------------------------------------------------------------------------
 Embermoth::Embermoth(Game* owner, Vec2 const& startPos)
@@ -17,6 +18,7 @@ Embermoth::Embermoth(Game* owner, Vec2 const& startPos)
 	//TODO Create Special Case for Embermoth as they spawn at wave 5
 	m_health = m_maxHealth;
 	m_damage = 1;
+	m_mothState = MOTH_STATE::MOVING;
 	
 	InitializeLocalVerts();
 	CalculateCosmeticPhysicsRadii(NUM_EMBERMOTH_VERTS, m_localVerts);
@@ -29,17 +31,64 @@ Embermoth::~Embermoth()
 
 void Embermoth::Update(float deltaSeconds)
 {
-	//Keep locking orienting to player ship
-	if (m_game->m_playerShip && !m_game->m_playerShip->m_isDead)
+	AABB2 visibleScreen(Vec2(0.f, 0.f), Vec2(PLAYER_VIEW_SIZE_X, PLAYER_VIEW_SIZE_Y));
+	if (m_mothState == MOTH_STATE::MOVING)
 	{
-		Vec2 toPlayer = m_game->m_playerShip->m_position - m_position;
-		m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
-		
-		Vec2 forward = Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees));
-		m_velocity = forward * EMBERMOTH_SPEED;
-	}
+		//Keep locking orienting to player ship
+		if (m_game->m_playerShip && !m_game->m_playerShip->m_isDead)
+		{
+			Vec2 toPlayer = m_game->m_playerShip->m_position - m_position;
+			m_orientationDegrees = Atan2Degrees(toPlayer.y, toPlayer.x);
 
-	m_position += m_velocity * deltaSeconds;
+			Vec2 forward = Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees));
+			m_velocity = forward * EMBERMOTH_SPEED;
+		}
+
+		m_position += m_velocity * deltaSeconds;
+
+		
+		// TODO If the embermoth is on screen, decrement the cooldown timer by deltaseconds
+		if (visibleScreen.IsPointInside(m_position))
+		{
+			m_laserCooldownSeconds -= deltaSeconds;
+		}
+
+		if (m_laserCooldownSeconds < 0.f)
+		{
+			m_mothState = AIMING;
+			m_laserCooldownSeconds = 2.0f;
+		}
+		// If cooldowntimer reaches 0, enter AIMING state
+	}
+	else if (m_mothState == MOTH_STATE::AIMING)
+	{
+		// Lock in last player's position and render translucent laser
+		// Zero out the laser velocity
+		//Decrement the aiming timer by deltaseconds
+		m_aimDurationSeconds -= deltaSeconds;
+
+		if (m_aimDurationSeconds < 0.f)
+		{
+			m_mothState = FIRING;
+			m_aimDurationSeconds = 1.0f;
+		}
+	}
+	else if (m_mothState == MOTH_STATE::FIRING)
+	{
+		// Fire laser via m_laserVerts on Render()
+		// Continue to zero out laser velocity
+		// Decrement the laser beam timer by deltaseconds
+		
+		m_laserFiringSeconds -= deltaSeconds;
+
+		if (m_laserFiringSeconds < 0.f)
+		{
+			m_mothState = AIMING;
+			m_laserFiringSeconds = 2.0f;
+		}
+		// If it reaches zero, return to MOVING state
+	}
+	
 }
 
 void Embermoth::Render() const
