@@ -58,6 +58,9 @@
     <ClCompile Include="ShipIcon.cpp">
       <Filter>Gameplay\MenuSprites</Filter>
     </ClCompile>
+    <ClCompile Include="Embermoth.cpp">
+      <Filter>Gameplay\GameSprites</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Beetle.hpp">
@@ -101,6 +104,9 @@
     </ClInclude>
     <ClInclude Include="StarshipStates.hpp">
       <Filter>Gameplay\GameHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="Embermoth.hpp">
+      <Filter>Gameplay\GameSprites</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -1,10 +1,8 @@
 Kenny Lee - Starship Readme
 
 ToDo
-Incrased wave count to ramp up difficulty
- - Increased spawning of enemies
- - Increase health of enemies as waves increase to amp up the difficulty (e.g. 20% multiplicative health percentage increase)
 Add gradients to each beetle and wasp
+Refactor screen shake to make it modular instead of just the playership death
 
 New Enemy - Laser Ship (maybe out of scope due to time constraints)
 	- Red color, m_health = 5;
@@ -15,11 +13,6 @@ New Enemy - Laser Ship (maybe out of scope due to time constraints)
 	- Upon death, delete any aiming projectile/laser
 	- Laser does not collide with other enemies
 
--= Features =-
-Render stars background (1 layer)
-Increase health of enemies as waves incrase
-Hit Indications
-World > Screen (there is an image of my rough draft/pseudocode + visualization of what it would look like)
 
 New Enemy - Laser (Maybe out of scope)
 	- Red color, m_health = 5;

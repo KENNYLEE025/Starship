@@ -31,6 +31,7 @@ constexpr float		MAX_ASTEROID_ANGULAR_VELOCITY_DEGREES = 200.0f;
 constexpr int		MAX_ASTEROIDS = 500;
 constexpr int		MAX_BEETLES = 100;
 constexpr int		MAX_BULLETS = 100;
+constexpr int		MAX_EMBERMOTHS = 100;
 constexpr int		MAX_WASPS = 100;
 constexpr int		MAX_DEBRIS = 10000;
 
@@ -53,6 +54,8 @@ constexpr float		ASTEROID_SPEED = 20.f;
 constexpr float		BEETLE_SPEED = 25.f;
 
 constexpr float		BULLET_SPEED = 75.f;
+
+constexpr float		EMBERMOTH_SPEED = 15.f;
 
 constexpr float		WASP_MAX_SPEED = 70.f;
 constexpr float		WASP_ACCELERATION = 70.f;
@@ -94,6 +97,9 @@ constexpr float		BEETLE_PHYSICS_RADIUS = 1.75f;
 
 constexpr float		BULLET_PHYSICS_RADIUS = 0.5f;
 constexpr float		BULLET_COSMETIC_RADIUS = 2.0f;
+
+constexpr float		EMBERMOTH_COSMETIC_RADIUS = 2.25f;
+constexpr float		EMBERMOTH_PHYSICS_RADIUS = 1.75f;
 
 constexpr float		PLAYER_SHIP_PHYSICS_RADIUS = 1.75f;
 constexpr float		PLAYER_SHIP_COSMETIC_RADIUS = 2.25f;
