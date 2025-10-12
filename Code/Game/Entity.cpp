@@ -10,12 +10,21 @@ Entity::Entity(Game* owner, Vec2 const& startPos, Vec2 const& velocity)
 	, m_position(startPos)
 	, m_velocity(velocity)
 {
+
 }
 
 //-------------------------------------------------------------------------
 Entity::~Entity()
 {
 
+}
+
+//-------------------------------------------------------------------------
+void Entity::Update(float deltaSeconds)
+{
+	m_ageSeconds += deltaSeconds;
+	m_position += m_velocity * deltaSeconds;
+	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
 }
 
 //-------------------------------------------------------------------------
@@ -26,30 +35,6 @@ void Entity::TakeDamage(int damage)
 	{
 		Die();
 	}
-}
-
-//-------------------------------------------------------------------------
-bool Entity::IsOffscreen() const
-{
-	if (m_position.x > WORLD_SIZE_X + m_cosmeticRadius)	// If it goes off right side of the screen
-		return true;
-
-	if (m_position.y > WORLD_SIZE_Y + m_cosmeticRadius)	// If it goes off top side of the screen
-		return true;
-	
-	if (m_position.x < -m_cosmeticRadius)				// If it goes off left side of the screen
-		return true;
-	
-	if (m_position.y < -m_cosmeticRadius)				// If it goes off bottom side of the screen
-		return true;
-	
-	return false;
-}
-
-//-------------------------------------------------------------------------
-Vec2 Entity::GetForwardNormal() const
-{
-	return Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees));
 }
 
 //-------------------------------------------------------------------------
@@ -68,6 +53,55 @@ void Entity::DebugRender() const
 
 	DebugDrawLine(m_position, red_end, 0.2f, Rgba8(0, 255, 0, 255));
 	DebugDrawLine(m_position, green_end, 0.2f, Rgba8(255, 0, 0, 255));
+}
+
+void Entity::RenderHealthBars() const
+{
+	float healthFraction = static_cast<float>(m_health) / static_cast<float>(m_maxHealth);
+	float barWidth = 3.0f;
+	float barHeight = 0.2f;
+	
+	Vec2 barStart = m_position + Vec2((-1.0f * barWidth * 0.5f), 2.5f);
+	Vec2 barEnd = barStart + Vec2(barWidth, 0.f);
+	Vec2 barMid = barStart + Vec2(barWidth * healthFraction, 0.f);
+
+	Rgba8 currentHealthColor(0, 255, 0, 255);
+	Rgba8 damagedHealthColor(200, 0, 0, 255);
+	DebugDrawLine(barStart, barMid, barHeight, currentHealthColor);
+	DebugDrawLine(barMid, barEnd, barHeight, damagedHealthColor);
+}
+
+//-------------------------------------------------------------------------
+void Entity::CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts)
+{
+	float cosmeticRadius = 0.f;
+	float currentVertexRadius;
+	for (int debrisIndex = 0; debrisIndex < numVerts; debrisIndex++)
+	{
+		currentVertexRadius = GetDistance2D(Vec2(0.f, 0.f), Vec2(m_localVerts[debrisIndex].m_position.x, m_localVerts[debrisIndex].m_position.y));
+		if (currentVertexRadius > cosmeticRadius)
+		{
+			cosmeticRadius = currentVertexRadius;
+		}
+	}
+	m_cosmeticRadius = cosmeticRadius;
+	m_physicsRadius = cosmeticRadius * 0.7f;
+}//-------------------------------------------------------------------------
+bool Entity::IsOffscreen() const
+{
+	if (m_position.x > WORLD_SIZE_X + m_cosmeticRadius)	// If it goes off right side of the screen
+		return true;
+
+	if (m_position.y > WORLD_SIZE_Y + m_cosmeticRadius)	// If it goes off top side of the screen
+		return true;
+	
+	if (m_position.x < -m_cosmeticRadius)				// If it goes off left side of the screen
+		return true;
+	
+	if (m_position.y < -m_cosmeticRadius)				// If it goes off bottom side of the screen
+		return true;
+	
+	return false;
 }
 
 //-------------------------------------------------------------------------
@@ -98,26 +132,8 @@ void Entity::WrapPositionWithinScreen(Vec2& position, float cosmeticRadius)
 }
 
 //-------------------------------------------------------------------------
-void Entity::Update(float deltaSeconds)
+Vec2 Entity::GetForwardNormal() const
 {
-	m_ageSeconds += deltaSeconds;
-	m_position += m_velocity * deltaSeconds;
-	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;
+	return Vec2(CosDegrees(m_orientationDegrees), SinDegrees(m_orientationDegrees));
 }
 
-//-------------------------------------------------------------------------
-void Entity::CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts)
-{
-	float cosmeticRadius = 0.f;
-	float currentVertexRadius;
-	for (int debrisIndex = 0; debrisIndex < numVerts; debrisIndex++)
-	{
-		currentVertexRadius = GetDistance2D(Vec2(0.f, 0.f), Vec2(m_localVerts[debrisIndex].m_position.x, m_localVerts[debrisIndex].m_position.y));
-		if (currentVertexRadius > cosmeticRadius)
-		{
-			cosmeticRadius = currentVertexRadius;
-		}
-	}
-	m_cosmeticRadius = cosmeticRadius;
-	m_physicsRadius = cosmeticRadius * 0.7f;
-}

@@ -10,7 +10,8 @@ Asteroid::Asteroid(Game* owner, Vec2 const& startPos)
 	m_position = startPos;
 	m_angularVelocityDegrees = g_rng->RollRandomFloatInRange(MIN_ASTEROID_ANGULAR_VELOCITY_DEGREES, MAX_ASTEROID_ANGULAR_VELOCITY_DEGREES);
     
-    m_health = 3;
+    m_maxHealth = 3;
+    m_health = m_maxHealth;
     m_damage = 1;
 
 	InitializeLocalVerts();

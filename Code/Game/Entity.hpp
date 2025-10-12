@@ -13,7 +13,9 @@ public:
 	virtual void Render() const = 0;
 	virtual void Die() = 0;
 	virtual void TakeDamage(int m_damage);
+
 	virtual void DebugRender() const;
+	virtual void RenderHealthBars() const;
 
 	void CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts);
 	
@@ -36,9 +38,12 @@ public:
 	float	m_cosmeticRadius			= 10.f;
 	
 	int		m_health					= 1;
+	int		m_maxHealth					= 1;
 	int		m_damage					= 1;
 	bool	m_isDead					= false;
 	bool	m_isGarbage					= false;
 
 	float	m_ageSeconds				= 0.f;
+	Vertex	m_healthLocalVerts;
+
 };

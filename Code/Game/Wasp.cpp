@@ -12,10 +12,11 @@ Wasp::Wasp(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
 	m_position = startPos;
-	InitializeLocalVerts();
-	
-	m_health = 2;
+	m_maxHealth = 2;
+	m_health = m_maxHealth;
 	m_damage = 1;
+
+	InitializeLocalVerts();
 
 	CalculateCosmeticPhysicsRadii(NUM_WASP_VERTS, m_localVerts);
 }

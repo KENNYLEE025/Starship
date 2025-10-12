@@ -134,6 +134,7 @@ protected:
 	void			RenderEntities() const;
 	void			RenderAttractMode() const;
 	void			RenderUI() const;
+	void			RenderHealthBars() const;
 	
 	bool			isReadyToStartNextWave() const;
 	void			StartNextWave();

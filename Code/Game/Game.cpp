@@ -88,10 +88,8 @@ void Game::ShutdownCameras()
 //-------------------------------------------------------------------------
 void Game::GenerateStarFields()
 {
-
 	for (int attractStarNumber = 0; attractStarNumber < MAX_ATTRACTION_STARS; attractStarNumber++)
 	{
-
 		float starPosX = g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_X);
 		float starPosY = g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_Y);
 
@@ -106,9 +104,7 @@ void Game::GenerateStarFields()
 
 	for (int inGameStarNumber = 0; inGameStarNumber < MAX_INGAME_BACKGROUND_STARS; inGameStarNumber++)
 	{
-		
-
-		// L1 / L2 = Layer one and two for star vertexes
+		// L1 & L2 = Layer one and two for star vertexes (far and near)
 		float starPosXL1 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X + 200.f);
 		float starPosYL1 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y + 200.f);
 
@@ -268,7 +264,6 @@ Asteroid* Game::SpawnRandomAsteroid()
 {
 	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
-
 		Asteroid* asteroid = m_asteroids[asteroidIndex];
 		if (!asteroid)
 		{
@@ -802,6 +797,7 @@ void Game::Render() const
 	g_engine->m_renderer->BeginCamera(*m_playerViewCamera);
 	RenderEntities();
 	RenderInGameStars();
+	RenderHealthBars();
 
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
@@ -964,12 +960,37 @@ void Game::Render() const
 	}
 	g_engine->m_renderer->EndCamera(*m_playerViewCamera);
 
-
 	//---------------
 	//UI DRAW
 	g_engine->m_renderer->BeginCamera(*m_screenCamera);
 	RenderUI();
 	g_engine->m_renderer->EndCamera(*m_screenCamera);
+}
+
+//-------------------------------------------------------------------------
+void Game::RenderHealthBars() const
+{
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+	{
+		if (m_asteroids[asteroidIndex] != nullptr)
+		{
+			m_asteroids[asteroidIndex]->RenderHealthBars();
+		}
+	}
+	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+	{
+		if (m_wasps[waspIndex] != nullptr)
+		{
+			m_wasps[waspIndex]->RenderHealthBars();
+		}
+	}
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+	{
+		if (m_beetles[beetleIndex] != nullptr)
+		{
+			m_beetles[beetleIndex]->RenderHealthBars();
+		}
+	}
 }
 
 void Game::RenderInGameStars() const

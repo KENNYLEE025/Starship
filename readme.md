@@ -1,13 +1,10 @@
 Kenny Lee - Starship Readme
 
 ToDo
-Render stars background (1 layer; the bounding camera box will be dependent on the feature above)
-Add gradients to each beetle and wasp
 Incrased wave count to ramp up difficulty
  - Increased spawning of enemies
  - Increase health of enemies as waves increase to amp up the difficulty (e.g. 20% multiplicative health percentage increase)
-Hit Indications (marked in red for a couple frames every time TakeDamage() is executed unless if the entity is dead)
-Entity health bars to track the current health for each entity (except playership as the playership only has 1 health)
+Add gradients to each beetle and wasp
 
 New Enemy - Laser Ship (maybe out of scope due to time constraints)
 	- Red color, m_health = 5;
