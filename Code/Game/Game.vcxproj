@@ -212,6 +212,7 @@
     <ClInclude Include="PlayerShip.hpp" />
     <ClInclude Include="PulsingIcon.hpp" />
     <ClInclude Include="ShipIcon.hpp" />
+    <ClInclude Include="StarshipStates.hpp" />
     <ClInclude Include="Wasp.hpp" />
   </ItemGroup>
   <ItemGroup>

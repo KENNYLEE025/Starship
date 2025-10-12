@@ -7,6 +7,7 @@
 #include "Game/Debris.hpp"
 #include "Game/PlayerShip.hpp"
 #include "Game/PulsingIcon.hpp"
+#include "Game/StarshipStates.hpp"
 #include "Game/ShipIcon.hpp"
 #include "Game/Wasp.hpp"
 #include "Engine/Audio/AudioSystem.hpp"
@@ -507,13 +508,13 @@ void Game::DeleteEntities()
 void Game::Update(float deltaSeconds)
 {
 	m_isLastFrameWave = false;
-	if (m_isAttractMode)
+	if (m_starshipState == ATTRACTION_STATE)
 	{
 		UpdateAttractMode(deltaSeconds);
 	}
 
 	// Check if we are still in attract mode (i.e have not switched to playing)
-	if (m_isAttractMode)
+	if (m_starshipState == ATTRACTION_STATE)
 	{
 		return;
 	}
@@ -523,7 +524,7 @@ void Game::Update(float deltaSeconds)
 		g_engine->m_audio->StopSound(m_musicChannel);
 		m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 0.5f, 0.f, 1.0f, false);
 
-		m_isAttractMode = true;
+		m_starshipState = ATTRACTION_STATE;
 		m_isLastFrameWave = true;
 		m_isFirstFrameAttractionScreen = true;
 	}
@@ -710,7 +711,7 @@ void Game::UpdateAttractMode(float deltaSeconds)
 		|| g_engine->m_input->wasKeyJustPressed('N')
 		|| controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_START) 
 		|| controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_A)
-		&& m_isAttractMode == true)))
+		&& m_starshipState == ATTRACTION_STATE)))
 	{
 		m_tempPauseInput = true;
 		if (m_pulsingIcon) 
@@ -729,7 +730,7 @@ void Game::UpdateAttractMode(float deltaSeconds)
 			m_rightShipIcon = nullptr;
 		}
 		StartGame();
-		m_isAttractMode = false;
+		m_starshipState = INGAME_STATE;
 		return;
 	}
 
@@ -782,13 +783,13 @@ void Game::UpdateAttractMode(float deltaSeconds)
 //-------------------------------------------------------------------------
 void Game::Render() const
 {
-	if (m_isAttractMode)
+	if (m_starshipState == ATTRACTION_STATE)
 	{
 		RenderAttractMode();
 		return;
 	}
 
-	if (m_isAttractMode)
+	if (m_starshipState == ATTRACTION_STATE)
 	{
 		return;
 	}
@@ -1251,7 +1252,7 @@ void Game::CheckLastLifeLost()
 			m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 0.5f, 0.f, 1.0f, false);
 			m_isLastFrameWave = true;
 			m_tempPauseInput = true;
-			m_isAttractMode = true;
+			m_starshipState = ATTRACTION_STATE;
 			m_isFirstFrameAttractionScreen = true;
 			m_playerShip->m_deltaSecondsSinceLastLifeDeath = 0.f;
 		}
@@ -1346,7 +1347,7 @@ void Game::UpdateWaves()
 				g_engine->m_audio->StopSound(m_musicChannel);
 				m_musicChannel = g_engine->m_audio->StartSound(m_menuMusicLoop, true, 0.5f, 0.f, 1.0f, false);
 				m_isLastFrameWave = true;
-				m_isAttractMode = true;
+				m_starshipState = ATTRACTION_STATE;
 				m_isFirstFrameAttractionScreen = true;
 			}
 		}

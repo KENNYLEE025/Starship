@@ -180,7 +180,7 @@ void PlayerShip::UpdateFromKeyboard()
 	m_isTurningLeft = g_engine->m_input->isKeyDown('A');
 	m_isThrusting = g_engine->m_input->isKeyDown('W');
 
-	if (g_engine->m_input->wasKeyJustPressed('N') && m_isDead && !m_game->m_isAttractMode && !m_game->m_disableRespawn && !g_app->m_isPaused && m_lives > 0)
+	if (g_engine->m_input->wasKeyJustPressed('N') && m_isDead && !m_game->m_starshipState == ATTRACTION_STATE && !m_game->m_disableRespawn && !g_app->m_isPaused && m_lives > 0)
 	{
 		Respawn();
 		m_game->m_livesIcons--;
@@ -198,10 +198,10 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 {
 	XBoxController const& controller = g_engine->m_input->GetController(0);
 	
-	if (!m_game->m_isAttractMode)
+	if (!m_game->m_starshipState == ATTRACTION_STATE)
 	{
 		if (m_isDead && controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_START)
-			&& m_isDead && !m_game->m_isAttractMode && !m_game->m_disableRespawn && !g_app->m_isPaused && m_lives > 0)
+			&& m_isDead && !m_game->m_starshipState == ATTRACTION_STATE && !m_game->m_disableRespawn && !g_app->m_isPaused && m_lives > 0)
 		{
 			Respawn();
 			m_game->m_livesIcons--;

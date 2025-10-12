@@ -99,6 +99,9 @@
     <ClInclude Include="ShipIcon.hpp">
       <Filter>Gameplay\MenuSprites</Filter>
     </ClInclude>
+    <ClInclude Include="StarshipStates.hpp">
+      <Filter>Gameplay\GameHandler</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\readme.md" />

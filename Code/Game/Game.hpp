@@ -5,6 +5,7 @@
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Renderer/Camera.hpp"
 #include "Game/ShipIcon.hpp"
+#include "Game/StarshipStates.hpp"
 
 class App;
 class PlayerShip;
@@ -15,6 +16,8 @@ class Beetle;
 class Wasp;
 class PulsingIcon;
 class Debris;
+
+
 
 class Game
 {
@@ -69,7 +72,7 @@ public:
 	ShipIcon*		m_leftShipIcon = nullptr;
 	ShipIcon*		m_rightShipIcon = nullptr;
 
-	bool			m_isAttractMode = true;
+	StarshipStates	m_starshipState = ATTRACTION_STATE;
 	bool			m_isFirstFrameAttractionScreen = true;
 
 	bool			m_tempPauseInput = false;
