@@ -1162,14 +1162,14 @@ void Game::RenderAttractMode() const
 int Game::GetNumLivingEntities() const
 {
 	int numLivingEntities = 0;
-	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
+	/*for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
 		Asteroid* asteroid = m_asteroids[asteroidIndex];
 		if (IsAlive(asteroid))
 		{
 			++numLivingEntities;
 		}
-	}
+	}*/
 
 	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
 	{
@@ -1262,9 +1262,9 @@ void Game::CheckLastLifeLost()
 //-------------------------------------------------------------------------
 void Game::StartNextWave()
 {
-	int numAsteroidsPerWave[NUM_WAVES]		= { 3, 5, 7, 6, 10 };
-	int numBeetlesPerWave[NUM_WAVES]		= { 2, 3, 4, 6, 8 };
-	int numWaspsPerWave [NUM_WAVES]			= { 0, 1, 2, 4, 5 };
+	int numAsteroidsPerWave[NUM_WAVES]		= { 10, 10, 10, 10, 10, 10, 10, 10, 10, 10 };
+	int numBeetlesPerWave[NUM_WAVES]		= { 10, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
+	int numWaspsPerWave [NUM_WAVES]			= { 5, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
 
 	for (int i = 0; i < numAsteroidsPerWave[m_waveNumber - 1]; i++)
 	{

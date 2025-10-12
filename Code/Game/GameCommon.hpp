@@ -18,7 +18,7 @@ constexpr float		WORLD_CENTER_Y = WORLD_SIZE_Y / 2.f;
 
 //-----------------------------------------------------------------------------
 // Wave Count Configuration
-constexpr int		NUM_WAVES = 5;
+constexpr int		NUM_WAVES = 10;
 
 //-----------------------------------------------------------------------------
 // Asteroid Angular Velocity Configuration
@@ -27,11 +27,11 @@ constexpr float		MAX_ASTEROID_ANGULAR_VELOCITY_DEGREES = 200.0f;
 
 //-----------------------------------------------------------------------------
 // Max Entities Configuration
-constexpr int		MAX_ASTEROIDS = 12;
-constexpr int		MAX_BEETLES = 12;
+constexpr int		MAX_ASTEROIDS = 100;
+constexpr int		MAX_BEETLES = 100;
 constexpr int		MAX_BULLETS = 100;
-constexpr int		MAX_WASPS = 12;
-constexpr int		MAX_DEBRIS = 1000;
+constexpr int		MAX_WASPS = 100;
+constexpr int		MAX_DEBRIS = 2000;
 
 //-----------------------------------------------------------------------------
 // Attraction Screen Configuration
@@ -47,14 +47,14 @@ constexpr int		NUM_INGAME_STAR_VERTS = MAX_INGAME_BACKGROUND_STARS * VERTS_PER_S
 
 //-----------------------------------------------------------------------------
 // Entity Movement Configuration
-constexpr float		ASTEROID_SPEED = 10.f;
+constexpr float		ASTEROID_SPEED = 15.f;
 
-constexpr float		BEETLE_SPEED = 10.f;
+constexpr float		BEETLE_SPEED = 25.f;
 
-constexpr float		BULLET_SPEED = 50.f;
+constexpr float		BULLET_SPEED = 75.f;
 
-constexpr float		WASP_MAX_SPEED = 40.f;
-constexpr float		WASP_ACCELERATION = 40.f;
+constexpr float		WASP_MAX_SPEED = 70.f;
+constexpr float		WASP_ACCELERATION = 70.f;
 
 //-----------------------------------------------------------------------------
 // Player Ship Configuration
