@@ -14,6 +14,7 @@ public:
 	virtual void Die() = 0;
 	virtual void TakeDamage(int m_damage);
 
+	virtual void IncreaseMaxHealthPerRound();
 	virtual void DebugRender() const;
 	virtual void RenderHealthBars() const;
 
@@ -39,6 +40,7 @@ public:
 	
 	int		m_health					= 1;
 	int		m_maxHealth					= 1;
+	int		m_previousMaxHealth			= 1;
 	int		m_damage					= 1;
 	bool	m_isDead					= false;
 	bool	m_isGarbage					= false;

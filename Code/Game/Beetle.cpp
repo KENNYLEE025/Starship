@@ -12,7 +12,8 @@ Beetle::Beetle(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
 	m_position = startPos;
-	m_maxHealth = 3;
+	m_maxHealth = 4;
+	IncreaseMaxHealthPerRound();	
 	m_health = m_maxHealth;
 	m_damage = 1;
 

@@ -37,6 +37,22 @@ void Entity::TakeDamage(int damage)
 	}
 }
 
+void Entity::IncreaseMaxHealthPerRound()
+{
+	if (m_game->m_waveNumber > 1)
+	{
+		float healthModifier = static_cast<float>(m_maxHealth);
+		
+		for (int i = 0; i < m_game->m_waveNumber - 1; i++)
+		{
+			healthModifier *= ENTITY_HEALTH_INCREASE_MODIFIER;
+		}
+
+		m_maxHealth = static_cast<int>(healthModifier);
+		m_health = m_maxHealth;
+	}
+}
+
 //-------------------------------------------------------------------------
 void Entity::DebugRender() const
 {

@@ -793,7 +793,6 @@ void Game::Render() const
 		return;
 	}
 
-
 	g_engine->m_renderer->BeginCamera(*m_playerViewCamera);
 	RenderEntities();
 	RenderInGameStars();
@@ -1262,23 +1261,33 @@ void Game::CheckLastLifeLost()
 //-------------------------------------------------------------------------
 void Game::StartNextWave()
 {
-	int numAsteroidsPerWave[NUM_WAVES]		= { 10, 10, 10, 10, 10, 10, 10, 10, 10, 10 };
-	int numBeetlesPerWave[NUM_WAVES]		= { 10, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
-	int numWaspsPerWave [NUM_WAVES]			= { 5, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
+	//TODO: MOVE TO GAMECOMMON.HPP
+	int numAsteroidsPerWave[NUM_WAVES] = { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20 };
+	int numBeetlesPerWave[NUM_WAVES] = { 10, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
+	int numWaspsPerWave[NUM_WAVES] = { 5, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
 
-	for (int i = 0; i < numAsteroidsPerWave[m_waveNumber - 1]; i++)
+	for (int asteroidIndex = 0; asteroidIndex < numAsteroidsPerWave[m_waveNumber - 1]; asteroidIndex++)
 	{
-		m_asteroids[i] = SpawnRandomAsteroid();
+		if (m_asteroids[asteroidIndex] == nullptr)
+		{
+			m_asteroids[asteroidIndex] = SpawnRandomAsteroid();
+		}
 	}
-	
-	for (int i = 0; i < numBeetlesPerWave[m_waveNumber - 1]; i++)
+
+	for (int beetleIndex = 0; beetleIndex < numBeetlesPerWave[m_waveNumber - 1]; beetleIndex++)
 	{
-		m_beetles[i] = SpawnNewBeetle();
+		if (m_beetles[beetleIndex] == nullptr)
+		{
+			m_beetles[beetleIndex] = SpawnNewBeetle();
+		}
 	}
-	
-	for (int i = 0; i < numWaspsPerWave[m_waveNumber - 1]; i++)
+
+	for (int waspIndex = 0; waspIndex < numWaspsPerWave[m_waveNumber - 1]; waspIndex++)
 	{
-		m_wasps[i] = SpawnNewWasp();
+		if (m_wasps[waspIndex] == nullptr)
+		{
+			m_wasps[waspIndex] = SpawnNewWasp();
+		}
 	}
 	if (m_waveNumber >= 2)
 	{
@@ -1312,7 +1321,7 @@ void Game::UpdateWaves()
 		
 		if (m_waveNumber >= 0 && m_waveNumber < NUM_WAVES)
 		{
-			StartNextWave();
+ 			StartNextWave();
 		}
 		else
 		{
