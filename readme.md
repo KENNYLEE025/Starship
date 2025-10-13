@@ -1,18 +1,17 @@
 Kenny Lee - Starship Readme
 
 ToDo
-Increase screenshake of playership death from 1s to 2s
+Refactor playerRespawn soundID (should only be played, not stored in SoundChannelID)
 Fix AABB2 laser box (box is currently an upright square)
-Check if player's physics disc overlaps with AABB2; if true, player takes damage; do nothing for the moth's laser or the moth itself
+	Check if player's physics disc overlaps with AABB2; if true, player takes damage; do nothing for the moth's laser or the moth itself
 Randomize velocity and acceleration for enemies and asteroids
-Polish up colors for firing for ember moth
 Add special gradients to each beetle, wasp, and moth - maybe animate the glowing for some
-Add sound effects for laser chargeup and firing
+Integrate sound effects for laser chargeup and firing
 
 Cleanup
-- Ensure consistency for input update UpdateInputFromKeyboard()
-- On pause, reduce music volume by 50%, make pause sound effect
 - Refactor screen shake to make it modular instead of just the playership death
+- Handle IsAlive() ambiguity (Game / Entity)
+- - On pause, reduce music volume by 50%, make pause sound effect
 
 If within scope:
 	- UI for wave number

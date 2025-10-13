@@ -28,7 +28,7 @@ public:
 	bool IsQuitting() const;
 
 
-	void UpdateInputFromKeyboard();
+	void UpdateInputFromKeyboard(float deltaSeconds);
 	void UpdateInputFromController(float deltaSeconds);
 
 public:
@@ -40,6 +40,6 @@ public:
 	bool	m_isSlowMo = false;	
 	bool	m_pauseAfterNextUpdate = false;
 
-	float m_timeLastFrame = 0.f;
-	float m_timer = 0.f;
+	float	m_timeLastFrame = 0.f;
+	float	m_timer = 0.f;
 };

@@ -96,19 +96,30 @@ void Embermoth::Update(float deltaSeconds)
 	}
 	else if (m_mothState == MOTH_STATE::FIRING)
 	{
-		DrawLaserLine(m_position, m_lockedAimPosition, EMBERMOTH_LASER_AIMING_THICKNESS); 
+		DrawLaserLine(m_position, m_lockedAimPosition, EMBERMOTH_LASER_FIRED_MIN_THICKNESS);
 
 		// Fire laser via m_laserVerts on Render()
-		m_isLaserFired = true;
 		m_laserFiringSeconds -= deltaSeconds;
+		m_isLaserFired = false; //TODO set to true
+
+		float blueModifier = RangeMap(m_laserFiringSeconds, 0, EMBERMOTH_FIRING_DURATION_SECONDS, 0, 255);
+		float greenModifier = RangeMap(m_laserFiringSeconds, 0, EMBERMOTH_FIRING_DURATION_SECONDS, 127, 255);
+		float thicknessModifier = RangeMap(m_laserFiringSeconds, 0, EMBERMOTH_FIRING_DURATION_SECONDS, EMBERMOTH_LASER_FIRED_MIN_THICKNESS, EMBERMOTH_LASER_FIRED_MAX_THICKNESS);
+
+		for (int embermothIndex = 0; embermothIndex < NUM_LASER_VERTS; embermothIndex++)
+		{
+			m_laserVerts[embermothIndex].m_color.r = 255;
+			m_laserVerts[embermothIndex].m_color.g = static_cast<unsigned char>(greenModifier);
+			m_laserVerts[embermothIndex].m_color.b = static_cast<unsigned char>(blueModifier);
+			m_laserVerts[embermothIndex].m_color.a = 255;
+		}
 
 		//Check for laser collision before end of time of fire
-
 		if (m_laserFiringSeconds < 0.f)
 		{
 			m_isLaserFired = false;
 			m_mothState = MOVING;
-			m_laserFiringSeconds = 2.0f;
+			m_laserFiringSeconds = EMBERMOTH_FIRING_DURATION_SECONDS;
 		}
 	}
 }

@@ -107,9 +107,12 @@ void Game::GenerateStarFields()
 
 	for (int inGameStarNumber = 0; inGameStarNumber < MAX_INGAME_BACKGROUND_STARS; inGameStarNumber++)
 	{
+		float starsOffsetX = 200.f;
+		float starsOffsetY = 100.f;
+
 		// L1 & L2 = Layer one and two for star vertexes (far and near)
-		float starPosXL1 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X + 200.f);
-		float starPosYL1 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y + 200.f);
+		float starPosXL1 = g_rng->RollRandomFloatInRange(0.f - starsOffsetX, WORLD_SIZE_X + starsOffsetX);
+		float starPosYL1 = g_rng->RollRandomFloatInRange(0.f - starsOffsetY, WORLD_SIZE_Y + starsOffsetY);
 
 		float starPosXL2 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X + 100.f);
 		float starPosYL2 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y + 100.f);
@@ -133,6 +136,7 @@ void Game::GenerateStarFields()
 		vertexOneL2.m_color = Rgba8(127, 127, 127, 255);
 		vertexTwoL2.m_color = Rgba8(127, 127, 127, 255);
 		vertexThreeL2.m_color = Rgba8(127, 127, 127, 255);
+
 	}
 }
 
@@ -781,8 +785,9 @@ void Game::UpdateEntities(float deltaSeconds)
 }
 
 //-------------------------------------------------------------------------
-void Game::UpdateInputFromKeyboard()
+void Game::UpdateInputFromKeyboard([[maybe_unused]] float deltaSeconds)
 {
+
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_F1))
 	{
 		g_debugDraw = !g_debugDraw;
@@ -929,121 +934,7 @@ void Game::Render() const
 			if (asteroid)
 			{
 				DebugDrawLine(m_playerShip->m_position, asteroid->m_position, 0.1f, Rgba8(50, 50, 50, 255));
-			}
-		}
-
-		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
-		{
-			Bullet const* bullet = m_bullets[bulletIndex];
-			if (bullet)
-			{
-				DebugDrawLine(m_playerShip->m_position, bullet->m_position, 0.1f, Rgba8(50, 50, 50, 255));
-			}
-		}
-
-		for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
-		{
-			Beetle const* beetle = m_beetles[beetleIndex];
-			if (beetle)
-			{
-				DebugDrawLine(m_playerShip->m_position, beetle->m_position, 0.1f, Rgba8(50, 50, 50, 255));
-			}
-		}
-		
-		for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
-		{
-			Wasp const* wasp = m_wasps[waspIndex];
-			if (wasp)
-			{
-				DebugDrawLine(m_playerShip->m_position, wasp->m_position, 0.1f, Rgba8(50, 50, 50, 255));
-			}
-		}
-
-		for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++)
-		{
-			Embermoth const* embermoth = m_embermoths[embermothIndex];
-			if (embermoth)
-			{
-				DebugDrawLine(m_playerShip->m_position, embermoth->m_position, 0.1f, Rgba8(50, 50, 50, 255));
-			}
-		}
-
-		for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
-		{
-			Debris const* debris = m_debris[debrisIndex];
-			if (debris)
-			{
-				DebugDrawLine(m_playerShip->m_position, debris->m_position, 0.1f, Rgba8(50, 50, 50, 255));
-			}
-		}
-
-		// ---------------------------------------------------------
-		// Render debug info for each entity
-		// ---------------------------------------------------------
-		m_playerShip->DebugRender();
-
-		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
-		{
-			Asteroid const* asteroid = m_asteroids[asteroidIndex];
-			if (asteroid)
-			{
 				asteroid->DebugRender();
-			}
-		}
-
-		for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
-		{
-			Bullet const* bullet = m_bullets[bulletIndex];
-			if (bullet)
-			{
-				bullet->DebugRender();
-			}
-		}
-
-		for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
-		{
-			Beetle const* beetle = m_beetles[beetleIndex];
-			if (beetle)
-			{
-				beetle->DebugRender();
-			}
-		}
-
-		for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++)
-		{
-			Embermoth const* embermoth = m_embermoths[embermothIndex];
-			if (embermoth)
-			{
-				embermoth->DebugRender();
-			}
-		}
-
-		for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
-		{
-			Wasp const* wasp = m_wasps[waspIndex];
-			if (wasp)
-			{
-				wasp->DebugRender();
-			}
-		}
-
-		for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
-		{
-			Debris const* debris = m_debris[debrisIndex];
-			if (debris)
-			{
-				debris->DebugRender();
-			}
-		}
-
-		// ---------------------------------------------------------
-		// Draw velocity lines for each entity on screen
-		// ---------------------------------------------------------
-		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
-		{
-			Asteroid const* asteroid = m_asteroids[asteroidIndex];
-			if (asteroid)
-			{
 				DebugDrawLine(asteroid->m_position, asteroid->m_position + asteroid->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
@@ -1053,6 +944,8 @@ void Game::Render() const
 			Bullet const* bullet = m_bullets[bulletIndex];
 			if (bullet)
 			{
+				DebugDrawLine(m_playerShip->m_position, bullet->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+				bullet->DebugRender();
 				DebugDrawLine(bullet->m_position, bullet->m_position + bullet->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
@@ -1062,15 +955,20 @@ void Game::Render() const
 			Beetle const* beetle = m_beetles[beetleIndex];
 			if (beetle)
 			{
+				DebugDrawLine(m_playerShip->m_position, beetle->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+				beetle->DebugRender();
 				DebugDrawLine(beetle->m_position, beetle->m_position + beetle->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
+		
 
 		for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++)
 		{
 			Embermoth const* embermoth = m_embermoths[embermothIndex];
 			if (embermoth)
 			{
+				DebugDrawLine(m_playerShip->m_position, embermoth->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+				embermoth->DebugRender();
 				DebugDrawLine(m_playerShip->m_position, embermoth->m_velocity, 0.1f, Rgba8(50, 50, 50, 255));
 			}
 		}
@@ -1080,21 +978,25 @@ void Game::Render() const
 			Wasp const* wasp = m_wasps[waspIndex];
 			if (wasp)
 			{
+				DebugDrawLine(m_playerShip->m_position, wasp->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+				wasp->DebugRender();
 				DebugDrawLine(wasp->m_position, wasp->m_position + wasp->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
-
+		
 		for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
 		{
 			Debris const* debris = m_debris[debrisIndex];
 			if (debris)
 			{
+				debris->DebugRender();
 				DebugDrawLine(debris->m_position, debris->m_position + debris->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
-
+		m_playerShip->DebugRender();
 		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 	}
+
 	g_engine->m_renderer->EndCamera(*m_playerViewCamera);
 
 	//---------------
@@ -1439,7 +1341,7 @@ void Game::StartNextWave()
 	int numAsteroidsPerWave[NUM_WAVES] = { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20 };
 	int numBeetlesPerWave[NUM_WAVES] = { 0, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
 	int numWaspsPerWave[NUM_WAVES] = { 0, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
-	int numEmbermothsPerWave[NUM_WAVES] = { 1, 3, 3, 0, 0, 3, 5, 7, 9, 11 };
+	int numEmbermothsPerWave[NUM_WAVES] = { 3, 0, 0, 0, 0, 3, 5, 7, 9, 11 };
 
 	for (int asteroidIndex = 0; asteroidIndex < numAsteroidsPerWave[m_waveNumber - 1]; asteroidIndex++)
 	{

@@ -41,11 +41,12 @@ protected:
 	Vertex m_laserVerts[NUM_LASER_VERTS];
 	Rgba8 m_color = Rgba8(125, 0, 0, 255);
 
-	float m_laserCooldownSeconds = 2.0f;
-	float m_aimDurationSeconds = 1.0f;
-	float m_laserFiringSeconds = 2.0f;
+	float m_laserCooldownSeconds = EMBERMOTH_FIRE_COOLDOWN_SECONDS;
+	float m_aimDurationSeconds = EMBERMOTH_LASER_WARMUP_SECONDS;
+	float m_laserFiringSeconds = EMBERMOTH_FIRING_DURATION_SECONDS;
 
 	Vec2 m_lockedAimPosition;	
+	
 
 	MOTH_STATE m_mothState = MOVING;
 };

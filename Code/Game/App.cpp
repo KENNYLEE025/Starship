@@ -7,9 +7,9 @@
 #include "Engine/Math/MathUtils.hpp"
 
 //-------------------------------------------------------------------------
-App* g_app = nullptr;
-RandomNumberGenerator* g_rng = new RandomNumberGenerator;
-bool g_debugDraw = false;
+App*					g_app = nullptr;
+RandomNumberGenerator*	g_rng = new RandomNumberGenerator;
+bool					g_debugDraw = false;
 
 //-------------------------------------------------------------------------
 App::App()
@@ -73,7 +73,7 @@ bool App::IsQuitting() const
 //-------------------------------------------------------------------------
 void App::Update(float deltaSeconds)
 {
-	UpdateInputFromKeyboard();
+	UpdateInputFromKeyboard(deltaSeconds);
 	UpdateInputFromController(deltaSeconds);
 	m_game->Update(deltaSeconds);
 }
@@ -95,7 +95,7 @@ void App::UpdateInputFromController(float deltaSeconds)
 }
 
 //-------------------------------------------------------------------------
-void App::UpdateInputFromKeyboard()
+void App::UpdateInputFromKeyboard(float deltaSeconds)
 {
 	m_isSlowMo = g_engine->m_input->isKeyDown('T');
 
@@ -114,5 +114,5 @@ void App::UpdateInputFromKeyboard()
 		m_game = nullptr;
 		m_game = new Game();
 	}
-	m_game->UpdateInputFromKeyboard();
+	m_game->UpdateInputFromKeyboard(deltaSeconds);
 }
