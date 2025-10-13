@@ -523,18 +523,35 @@ void Game::CheckShipVsLasersCollision()
 			continue;
 		}
 
-		float nearestX = GetClamped(m_playerShip->m_position.x, moth->m_laserHitbox.m_mins.x, moth->m_laserHitbox.m_maxs.x);
-		float nearestY = GetClamped(m_playerShip->m_position.y, moth->m_laserHitbox.m_mins.y, moth->m_laserHitbox.m_maxs.y);
+		const float stepDistance = 1.f;
+		const float thickness = moth->m_laserThickness;
 
-		float discToBoxX = m_playerShip->m_position.x - nearestX;
-		float discToBoxY = m_playerShip->m_position.y - nearestY;
-		float discToBoxLengthSquared = (discToBoxX * discToBoxX) + (discToBoxY * discToBoxY);
-
-		if (discToBoxLengthSquared < (m_playerShip->m_physicsRadius * m_playerShip->m_physicsRadius))
+		if (DoesLaserHitPlayer(moth->m_laserStartPos, moth->m_laserEndPos, stepDistance, thickness, m_playerShip->m_position, m_playerShip->m_physicsRadius))
 		{
 			m_playerShip->TakeDamage(moth->m_damage);
+			moth->m_isLaserFired = false;
+			moth->m_mothState = Embermoth::MOVING;
+		}	
+	}
+}
+
+//-------------------------------------------------------------------------
+bool Game::DoesLaserHitPlayer(Vec2 const& laserStart, Vec2 const& laserEnd, float stepDistance, float laserThickness, Vec2 const& playerPos, float playerRadius)
+{
+	Vec2 laserDirection = (laserEnd - laserStart).GetNormalized();
+	float totalDistance = (laserEnd - laserStart).GetLength();
+	float laserRadius = laserThickness * 0.5f;
+
+	for (float distanceTraveled = 0.f; distanceTraveled <= totalDistance; distanceTraveled += stepDistance)
+	{
+		Vec2 laserSegment = laserStart + laserDirection * distanceTraveled;
+
+		if (DoDiscsOverlap(laserSegment, laserRadius, playerPos, playerRadius))
+		{
+			return true;
 		}
 	}
+	return false;
 }
 
 //-------------------------------------------------------------------------
@@ -1200,14 +1217,14 @@ void Game::RenderAttractMode() const
 	AddVertsForTextTriangles2D(m_attractionTextVerts, "Starship Gold", Vec2(500.f, 600.f), 64.f, Rgba8(255, 255, 0, 255));
 	AddVertsForTextTriangles2D(m_attractionTextVerts, "Created by Kenny Lee", Vec2(10.f, 40.f), 16.f, Rgba8(255, 255, 255, 255));
 	AddVertsForTextTriangles2D(m_attractionTextVerts, "SMU Guildhall - C35 Fall 2025", Vec2(10.f, 20.f), 16.f, Rgba8(255, 255, 255, 255));
-	AddVertsForTextTriangles2D(m_attractionTextVerts, "Press START or SPACEBAR to start the game", Vec2(354.f, 196.f), 32.f, Rgba8(127, 127, 127, 255));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Press START or SPACEBAR to start the game", Vec2(352.f, 198.f), 32.f, Rgba8(127, 127, 127, 255));
 	AddVertsForTextTriangles2D(m_attractionTextVerts, "Press START or SPACEBAR to start the game", Vec2(350.f, 200.f), 32.f, Rgba8(255, 255, 255, 255));
 	g_engine->m_renderer->DrawVertexArray((int)m_attractionTextVerts.size(), m_attractionTextVerts.data());
 
 	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempLeftVerts, 64.f, m_leftShipIcon->m_orientationDegrees, Vec2(400.f, 400.f));
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_ICON_VERTS, tempLeftVerts);
 	
-	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempRightVerts, 64.f, 180.f + m_rightShipIcon->m_orientationDegrees, Vec2(1200.f, 400.f));
+	TransformVertexArrayXY3D(NUM_SHIP_ICON_VERTS, tempRightVerts, 64.f, -1.f * (180.f + m_rightShipIcon->m_orientationDegrees), Vec2(1200.f, 400.f));
 	g_engine->m_renderer->DrawVertexArray(NUM_SHIP_ICON_VERTS, tempRightVerts);
 	
 	g_engine->m_renderer->DrawVertexArray(NUM_VERTS, m_pulsingIcon->m_localVerts);		

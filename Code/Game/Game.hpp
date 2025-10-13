@@ -132,6 +132,7 @@ protected:
 	void			CheckShipVsEmbermothsCollision();
 	void			CheckShipVsLasersCollision();
 
+	bool			DoesLaserHitPlayer(Vec2 const& laserStart, Vec2 const& laserEnd, float stepDistance, float laserThickness, Vec2 const& playerPos, float playerRadius);
 	void			CheckBeetlesVsBeetlesCollision();
 
 	void			UpdateEntities(float deltaSeconds);

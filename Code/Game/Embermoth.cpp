@@ -17,7 +17,7 @@ Embermoth::Embermoth(Game* owner, Vec2 const& startPos)
 	m_position = startPos;
 	m_maxHealth = 5;
 
-	//TODO Create Special Case for Embermoth as they spawn at wave 5
+	//` Create Special Case for Embermoth as they spawn at wave 5
 	m_health = m_maxHealth;
 	m_damage = 1;
 	m_mothState = MOTH_STATE::MOVING;
@@ -51,14 +51,12 @@ void Embermoth::Update(float deltaSeconds)
 
 		m_position += m_velocity * deltaSeconds;
 
-		
-		// TODO If the embermoth is on screen, decrement the cooldown timer by deltaseconds
 		if (visibleScreen.IsPointInside(m_position) && m_game->m_playerShip)
 		{
 			m_laserCooldownSeconds -= deltaSeconds;
 		}
 
-		if (m_laserCooldownSeconds < 0.f)
+		if (m_laserCooldownSeconds < 0.f && m_game->m_playerShip && !m_game->m_playerShip->m_isDead)
 		{
 			m_mothState = AIMING;
 			m_laserCooldownSeconds = 2.0f;
@@ -67,12 +65,9 @@ void Embermoth::Update(float deltaSeconds)
 				m_lockedAimPosition = m_game->m_playerShip->m_position;
 			}
 		}
-		// If cooldowntimer reaches 0, enter AIMING state
 	}
 	else if (m_mothState == MOTH_STATE::AIMING)
 	{
-		DrawLaserLine(m_position, m_lockedAimPosition, EMBERMOTH_LASER_AIMING_THICKNESS);
-
 		// Lock in last player's position and render translucent laser
 		m_aimDurationSeconds -= deltaSeconds;
 		m_isLaserFired = false;
@@ -93,18 +88,20 @@ void Embermoth::Update(float deltaSeconds)
 			m_mothState = FIRING;
 			m_aimDurationSeconds = 1.0f;
 		}
+
+		UpdateLaserLineVerts(m_position, m_lockedAimPosition, 0.2f);
 	}
 	else if (m_mothState == MOTH_STATE::FIRING)
 	{
-		DrawLaserLine(m_position, m_lockedAimPosition, EMBERMOTH_LASER_FIRED_MIN_THICKNESS);
-
-		// Fire laser via m_laserVerts on Render()
+		
 		m_laserFiringSeconds -= deltaSeconds;
-		m_isLaserFired = false; //TODO set to true
+		m_isLaserFired = true;
 
 		float blueModifier = RangeMap(m_laserFiringSeconds, 0, EMBERMOTH_FIRING_DURATION_SECONDS, 0, 255);
 		float greenModifier = RangeMap(m_laserFiringSeconds, 0, EMBERMOTH_FIRING_DURATION_SECONDS, 127, 255);
-		float thicknessModifier = RangeMap(m_laserFiringSeconds, 0, EMBERMOTH_FIRING_DURATION_SECONDS, EMBERMOTH_LASER_FIRED_MIN_THICKNESS, EMBERMOTH_LASER_FIRED_MAX_THICKNESS);
+		m_laserThickness = RangeMap(m_laserFiringSeconds, 0, EMBERMOTH_FIRING_DURATION_SECONDS, EMBERMOTH_LASER_FIRED_MIN_THICKNESS, EMBERMOTH_LASER_FIRED_MAX_THICKNESS);
+
+		UpdateLaserLineVerts(m_position, m_lockedAimPosition, m_laserThickness);
 
 		for (int embermothIndex = 0; embermothIndex < NUM_LASER_VERTS; embermothIndex++)
 		{
@@ -114,18 +111,24 @@ void Embermoth::Update(float deltaSeconds)
 			m_laserVerts[embermothIndex].m_color.a = 255;
 		}
 
-		//Check for laser collision before end of time of fire
 		if (m_laserFiringSeconds < 0.f)
 		{
 			m_isLaserFired = false;
 			m_mothState = MOVING;
 			m_laserFiringSeconds = EMBERMOTH_FIRING_DURATION_SECONDS;
+
+			for (int i = 0; i < NUM_LASER_VERTS; i++)
+			{
+				m_laserVerts[i].m_color.a = 0;
+			}
 		}
+
+
 	}
 }
 
 //-------------------------------------------------------------------------
-void Embermoth::DrawLaserLine(Vec2 const& embermothPos, Vec2 const& playerShipPos, float thickness)
+void Embermoth::UpdateLaserLineVerts(Vec2 const& embermothPos, Vec2 const& playerShipPos, float thickness)
 {
 	Vec2 direction = (playerShipPos - embermothPos).GetNormalized();
 	float maxDistance = 2500.f;
@@ -154,21 +157,8 @@ void Embermoth::DrawLaserLine(Vec2 const& embermothPos, Vec2 const& playerShipPo
 		m_laserVerts[vertexIndex].m_color = Rgba8(139, 0, 0, 128);
 	}
 
-	// Calculate AABB2 based on laser hitbox
-	Vec2 laserBoxCorners[4] = { StartLeft, StartRight, EndLeft, EndRight };
-	float minX = laserBoxCorners[0].x;
-	float maxX = laserBoxCorners[0].x;
-	float minY = laserBoxCorners[0].y;
-	float maxY = laserBoxCorners[0].y;
-
-	for (int i = 1; i < 4; i++)
-	{
-		if (minX > laserBoxCorners[i].x)	minX = laserBoxCorners[i].x;
-		if (maxX < laserBoxCorners[i].x)	maxX = laserBoxCorners[i].x;
-		if (minY > laserBoxCorners[i].y)	minY = laserBoxCorners[i].y;
-		if (maxY < laserBoxCorners[i].y)	maxY = laserBoxCorners[i].y;
-	}
-	m_laserHitbox = AABB2(Vec2(minX, minY), Vec2(maxX, maxY));
+	m_laserStartPos = embermothPos;
+	m_laserEndPos = end;
 }
 
 //-------------------------------------------------------------------------
@@ -242,12 +232,6 @@ void Embermoth::InitializeLocalVerts()
 	for (int vertIndex = 0; vertIndex < NUM_EMBERMOTH_VERTS; vertIndex++)
 	{
 		m_localVerts[vertIndex].m_color = this->m_color;
-	}
-
-	for (int laserVertIndex = 0; laserVertIndex < NUM_LASER_VERTS; laserVertIndex++)
-	{
-		m_laserVerts[laserVertIndex].m_position = Vec3(0.f, 0.f, 0.f);
-
 	}
 }
 

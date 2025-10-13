@@ -19,22 +19,31 @@ public:
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
 
-	void DrawLaserLine(Vec2 const& embermothPos, Vec2 const& playerShipPos, float thickness);
+	void UpdateLaserLineVerts(Vec2 const& embermothPos, Vec2 const& playerShipPos, float thickness);
 
 public:
-	bool m_isLaserFired = false;
-	AABB2 m_laserHitbox;
-
-private:
-	void InitializeLocalVerts();
-
-protected:
 	enum MOTH_STATE {
 		MOVING,
 		AIMING,
 		FIRING,
 		NUM_MOTH_STATES
 	};
+
+public:
+	MOTH_STATE m_mothState = MOVING;
+
+	bool m_isLaserFired = false;
+	
+	Vec2 m_laserStartPos;
+	Vec2 m_laserEndPos;
+
+	float m_laserThickness = 0.f;
+
+private:
+	void InitializeLocalVerts();
+
+protected:
+	
 
 protected:
 	Vertex m_localVerts[NUM_EMBERMOTH_VERTS];
@@ -46,7 +55,4 @@ protected:
 	float m_laserFiringSeconds = EMBERMOTH_FIRING_DURATION_SECONDS;
 
 	Vec2 m_lockedAimPosition;	
-	
-
-	MOTH_STATE m_mothState = MOVING;
 };
