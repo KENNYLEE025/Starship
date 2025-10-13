@@ -52,7 +52,7 @@ public:
 
 	bool			IsAlive(Entity* entity) const;
 
-	Debris* SpawnNewDebris(int index, Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds);
+	Debris*			SpawnNewDebris(int index, Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds);
 	void			SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds);
 
 public:
@@ -159,4 +159,5 @@ private:
 	void			ShutdownCameras();
 
 	void			GenerateStarFields();
+	void			CheckShipVsLasersCollision();
 };

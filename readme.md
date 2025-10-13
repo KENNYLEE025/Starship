@@ -1,34 +1,22 @@
 Kenny Lee - Starship Readme
 
 ToDo
-Add gradients to each beetle and wasp
-Refactor screen shake to make it modular instead of just the playership death
+Increase screenshake of playership death from 1s to 2s
+Check if player's physics disc overlaps with AABB2; if true, player takes damage; do nothing for the moth's laser or the moth itself
+Randomize velocity and acceleration for enemies and asteroids
+Polish up colors for firing for ember moth
+Add special gradients to each beetle, wasp, and moth - maybe animate the glowing for some
+Add sound effects for laser chargeup and firing
 
-New Enemy - Laser Ship (maybe out of scope due to time constraints)
-	- Red color, m_health = 5;
-	- Only follows player (slower than beetle speed) with no acceleration
-	- Upon spawning, the entity will lock at the player's position but will not be able to fire for 2 seconds regardless of what camera they are on.
-	- When visible on the game view screen, the entity will start aiming at player for 1s with dark red projectile (50% translucent), then fires for 0.5s (orange with 100% alpha to red with 0% alpha)
-	- 2s fire cooldown
-	- Upon death, delete any aiming projectile/laser
-	- Laser does not collide with other enemies
+Cleanup
+- Ensure consistency for input update UpdateInputFromKeyboard()
+- On pause, reduce music volume by 50%, make pause sound effect
+- Refactor screen shake to make it modular instead of just the playership death
 
-
-New Enemy - Laser (Maybe out of scope)
-	- Red color, m_health = 5;
-	- Only follows player (slower than beetle speed) with no acceleration
-	- Starts aiming at player for 1s with dark red projectile (50% translucent), then fires for 0.5s (orange with 100% alpha to red with 0% alpha)
-	- 2s Cooldown
-	- Upon death, delete any aiming projectile/laser
-	- Laser does not collide with other enemies
-
--= Cleanup =-
-Ensure consistency for input update UpdateInputFromKeyboard()
-On pause, reduce music volume by 50%, make pause sound effect
-
--= Starship Platinum =-
-UI for wave number
-
+If within scope:
+	- UI for wave number
+	- Add invinciblity to ember moth when at aim state or fire state
+	- Add small screenshake
 
 Controls - Player Ship - Keyboard
 W		- Thrust Forward

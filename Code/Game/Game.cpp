@@ -22,7 +22,8 @@
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Math/Vec2.hpp"
 #include "Engine/Renderer/SimpleTriangleFont.hpp"
-#include "Embermoth.hpp"
+#include "Game/Embermoth.hpp"
+#include "Engine/Math/AABB2.hpp"
 
 //-------------------------------------------------------------------------
 Game::Game()
@@ -71,7 +72,7 @@ void Game::InitializeSounds()
 	m_playerDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
 	m_enemyDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
 	m_playerRespawnSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.mp3");
-	m_newWaveSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/nextWave.mp3");
+	m_newWaveSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/nextWave.wav");
 	m_victorySound = g_engine->m_audio->CreateOrGetSound("Data/Audio/victorySound.wav");
 	m_defeatSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/defeatSound.wav");
 	m_bulletEnemyDamageSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityHit.wav");
@@ -367,6 +368,7 @@ void Game::CheckForCollisions()
 		CheckShipVsWaspsCollision();
 		CheckShipVsAsteroidsCollision();
 		CheckShipVsEmbermothsCollision();
+		CheckShipVsLasersCollision();
 	}
 
 	CheckBulletsVsEmbermothsCollision();
@@ -489,6 +491,17 @@ void Game::CheckShipVsEmbermothsCollision()
 	for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++)
 	{
 		CheckForEntityCollision(m_playerShip, m_embermoths[embermothIndex]);
+	}
+}
+
+void Game::CheckShipVsLasersCollision()
+{
+	for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++)
+	{
+		if (m_playerShip && m_embermoths[embermothIndex]->m_isLaserFired)
+		{
+			// Check on bounding box
+		}
 	}
 }
 
@@ -870,6 +883,7 @@ void Game::Render() const
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
 	{
+		// Render world border
 		DebugDrawLine(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
 		DebugDrawLine(Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), Vec2(0.f, 0.f), 4.f, Rgba8(255, 0, 255, 255));
 		DebugDrawLine(Vec2(0.f, 0.f), Vec2(0.f, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
@@ -1394,8 +1408,8 @@ void Game::StartNextWave()
 {
 	//TODO: MOVE TO GAMECOMMON.HPP
 	int numAsteroidsPerWave[NUM_WAVES] = { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20 };
-	int numBeetlesPerWave[NUM_WAVES] = { 10, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
-	int numWaspsPerWave[NUM_WAVES] = { 5, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
+	int numBeetlesPerWave[NUM_WAVES] = { 0, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
+	int numWaspsPerWave[NUM_WAVES] = { 0, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
 	int numEmbermothsPerWave[NUM_WAVES] = { 3, 3, 3, 0, 0, 3, 5, 7, 9, 11 };
 
 	for (int asteroidIndex = 0; asteroidIndex < numAsteroidsPerWave[m_waveNumber - 1]; asteroidIndex++)

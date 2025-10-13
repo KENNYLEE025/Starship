@@ -47,8 +47,9 @@ constexpr int		NUM_ATTRACT_STAR_VERTS = MAX_ATTRACTION_STARS * VERTS_PER_STAR;
 constexpr int		MAX_INGAME_BACKGROUND_STARS = 2500;
 constexpr int		NUM_INGAME_STAR_VERTS = MAX_INGAME_BACKGROUND_STARS * VERTS_PER_STAR;
 
+
 //-----------------------------------------------------------------------------
-// Entity Movement Configuration
+// Entity Movement + AI Configuration
 constexpr float		ASTEROID_SPEED = 20.f;
 
 constexpr float		BEETLE_SPEED = 25.f;
@@ -59,6 +60,14 @@ constexpr float		EMBERMOTH_SPEED = 15.f;
 
 constexpr float		WASP_MAX_SPEED = 70.f;
 constexpr float		WASP_ACCELERATION = 70.f;
+
+constexpr float		EMBERMOTH_LASER_WARMUP_SECONDS = 1.0f;
+constexpr float		EMBERMOTH_FIRE_COOLDOWN_SECONDS = 2.0f;
+constexpr float		EMBERMOTH_FIRING_DURATION_SECONDS = 1.0f;
+constexpr float		EMBERMOTH_LASER_AIMING_THICKNESS = 0.2f;
+constexpr float		EMBERMOTH_LASER_FIRED_MAX_THICKNESS = 1.0f;
+constexpr float		EMBERMOTH_LASER_FIRED_MIN_THICKNESS = 0.5f;
+
 
 //-----------------------------------------------------------------------------
 // Player Ship Configuration
