@@ -58,3 +58,7 @@ Notes
 - Debris spawn count is capped at 1000
 - GameCommon.hpp is the home of configuration
 - Q key is no longer the way to quit the program
+
+
+i basis = MakeFromPolarDegrees(zRotationDegrees, uniformScaleXY)
+j basis = 90 Deg Rotation
