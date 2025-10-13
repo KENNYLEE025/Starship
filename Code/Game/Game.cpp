@@ -494,13 +494,41 @@ void Game::CheckShipVsEmbermothsCollision()
 	}
 }
 
+//-------------------------------------------------------------------------
 void Game::CheckShipVsLasersCollision()
 {
+	if (!m_playerShip)
+	{
+		return;
+	}
+
+	if (m_playerShip && m_playerShip->m_isDead)
+	{
+		return;
+	}
+
 	for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++)
 	{
-		if (m_playerShip && m_embermoths[embermothIndex]->m_isLaserFired)
+		Embermoth* moth = m_embermoths[embermothIndex];
+		if (moth == nullptr)
 		{
-			// Check on bounding box
+			continue;
+		}
+		if (!moth->m_isLaserFired)
+		{
+			continue;
+		}
+
+		float nearestX = GetClamped(m_playerShip->m_position.x, moth->m_laserHitbox.m_mins.x, moth->m_laserHitbox.m_maxs.x);
+		float nearestY = GetClamped(m_playerShip->m_position.y, moth->m_laserHitbox.m_mins.y, moth->m_laserHitbox.m_maxs.y);
+
+		float discToBoxX = m_playerShip->m_position.x - nearestX;
+		float discToBoxY = m_playerShip->m_position.y - nearestY;
+		float discToBoxLengthSquared = (discToBoxX * discToBoxX) + (discToBoxY * discToBoxY);
+
+		if (discToBoxLengthSquared < (m_playerShip->m_physicsRadius * m_playerShip->m_physicsRadius))
+		{
+			m_playerShip->TakeDamage(moth->m_damage);
 		}
 	}
 }
@@ -1110,6 +1138,7 @@ void Game::RenderHealthBars() const
 	}
 }
 
+//-------------------------------------------------------------------------
 void Game::RenderInGameStars() const
 {
 	Vec2 worldCenter(WORLD_CENTER_X, WORLD_CENTER_Y);
@@ -1410,7 +1439,7 @@ void Game::StartNextWave()
 	int numAsteroidsPerWave[NUM_WAVES] = { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20 };
 	int numBeetlesPerWave[NUM_WAVES] = { 0, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
 	int numWaspsPerWave[NUM_WAVES] = { 0, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
-	int numEmbermothsPerWave[NUM_WAVES] = { 3, 3, 3, 0, 0, 3, 5, 7, 9, 11 };
+	int numEmbermothsPerWave[NUM_WAVES] = { 1, 3, 3, 0, 0, 3, 5, 7, 9, 11 };
 
 	for (int asteroidIndex = 0; asteroidIndex < numAsteroidsPerWave[m_waveNumber - 1]; asteroidIndex++)
 	{

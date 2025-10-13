@@ -2,6 +2,7 @@
 
 #include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
+#include "Engine/Math/AABB2.hpp"
 //TODO Add verts and tris customization for Embermoth
 constexpr int NUM_EMBERMOTH_TRIS = 10;
 constexpr int NUM_EMBERMOTH_VERTS = NUM_EMBERMOTH_TRIS * 3;
@@ -22,6 +23,7 @@ public:
 
 public:
 	bool m_isLaserFired = false;
+	AABB2 m_laserHitbox;
 
 private:
 	void InitializeLocalVerts();
@@ -43,10 +45,7 @@ protected:
 	float m_aimDurationSeconds = 1.0f;
 	float m_laserFiringSeconds = 2.0f;
 
-	
+	Vec2 m_lockedAimPosition;	
 
-	Vec2 m_lockedAimPosition;
-	//AABB2 m_laserHitbox;
-	
 	MOTH_STATE m_mothState = MOVING;
 };

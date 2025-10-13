@@ -2,6 +2,7 @@ Kenny Lee - Starship Readme
 
 ToDo
 Increase screenshake of playership death from 1s to 2s
+Fix AABB2 laser box (box is currently an upright square)
 Check if player's physics disc overlaps with AABB2; if true, player takes damage; do nothing for the moth's laser or the moth itself
 Randomize velocity and acceleration for enemies and asteroids
 Polish up colors for firing for ember moth

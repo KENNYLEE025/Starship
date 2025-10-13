@@ -26,16 +26,19 @@ Embermoth::Embermoth(Game* owner, Vec2 const& startPos)
 	CalculateCosmeticPhysicsRadii(NUM_EMBERMOTH_VERTS, m_localVerts);
 }
 
+//-------------------------------------------------------------------------
 Embermoth::~Embermoth()
 {
 
 }
 
+//-------------------------------------------------------------------------
 void Embermoth::Update(float deltaSeconds)
 {
 	AABB2 visibleScreen(m_game->m_playerViewCamera->GetOrthoBottomLeft(), m_game->m_playerViewCamera->GetOrthoTopRight());
 	if (m_mothState == MOTH_STATE::MOVING)
 	{
+		m_isLaserFired = false;
 		//Keep locking orienting to player ship
 		if (m_game->m_playerShip && !m_game->m_playerShip->m_isDead)
 		{
@@ -103,17 +106,18 @@ void Embermoth::Update(float deltaSeconds)
 
 		if (m_laserFiringSeconds < 0.f)
 		{
+			m_isLaserFired = false;
 			m_mothState = MOVING;
 			m_laserFiringSeconds = 2.0f;
 		}
 	}
-	
 }
 
+//-------------------------------------------------------------------------
 void Embermoth::DrawLaserLine(Vec2 const& embermothPos, Vec2 const& playerShipPos, float thickness)
 {
 	Vec2 direction = (playerShipPos - embermothPos).GetNormalized();
-	float maxDistance = 1000.f;
+	float maxDistance = 2500.f;
 
 	Vec2 end = embermothPos + (direction * maxDistance);
 	Vec2 perpendicular = direction.GetRotated90Degrees() * (thickness * 0.5f);
@@ -140,19 +144,23 @@ void Embermoth::DrawLaserLine(Vec2 const& embermothPos, Vec2 const& playerShipPo
 	}
 
 	// Calculate AABB2 based on laser hitbox
-	/*Vec2 laserBoxCorners[4];
-	float minX, minY, maxX, maxY = laserBoxCorners[0];
-	
+	Vec2 laserBoxCorners[4] = { StartLeft, StartRight, EndLeft, EndRight };
+	float minX = laserBoxCorners[0].x;
+	float maxX = laserBoxCorners[0].x;
+	float minY = laserBoxCorners[0].y;
+	float maxY = laserBoxCorners[0].y;
+
 	for (int i = 1; i < 4; i++)
 	{
-		if (minX < laserBoxCorners[i].x)	minX = laserBoxCorners[i];
-		if (minY < laserBoxCorners[i].y)	minY = laserBoxCorners[i];
-		if (maxX > laserBoxCorners[i].x)	maxX = laserBoxCorners[i];
-		if (maxY > laserBoxCorners[i].y)	maxY = laserBoxCorners[i];
+		if (minX > laserBoxCorners[i].x)	minX = laserBoxCorners[i].x;
+		if (maxX < laserBoxCorners[i].x)	maxX = laserBoxCorners[i].x;
+		if (minY > laserBoxCorners[i].y)	minY = laserBoxCorners[i].y;
+		if (maxY < laserBoxCorners[i].y)	maxY = laserBoxCorners[i].y;
 	}
-	m_laserHitbox = AABB2(Vec2(minX, minY), Vec2(maxX, maxY));*/
+	m_laserHitbox = AABB2(Vec2(minX, minY), Vec2(maxX, maxY));
 }
 
+//-------------------------------------------------------------------------
 void Embermoth::Render() const
 {
 	Vertex tempWorldVerts[NUM_EMBERMOTH_VERTS];
@@ -169,9 +177,10 @@ void Embermoth::Render() const
 	}
 }
 
+//-------------------------------------------------------------------------
 void Embermoth::InitializeLocalVerts()
 {
-	// --- CORE (diamond, 2 triangles) ---
+	// Core
 	m_localVerts[0].m_position = Vec3(0.f, 0.375f, 0.f);   // Top
 	m_localVerts[1].m_position = Vec3(0.375f, 0.f, 0.f);   // Right
 	m_localVerts[2].m_position = Vec3(0.f, -0.375f, 0.f);   // Bottom
@@ -180,7 +189,6 @@ void Embermoth::InitializeLocalVerts()
 	m_localVerts[4].m_position = Vec3(-0.375f, 0.f, 0.f);   // Left
 	m_localVerts[5].m_position = Vec3(0.f, 0.375f, 0.f);   // Top
 
-	// --- INNER WINGS (2 per side) ---
 	// Left inner wing
 	m_localVerts[6].m_position = Vec3(0.375f, 0.375f, 0.f);
 	m_localVerts[7].m_position = Vec3(0.75f, 0.0f, 0.f);
@@ -191,18 +199,17 @@ void Embermoth::InitializeLocalVerts()
 	m_localVerts[10].m_position = Vec3(0.75f, 0.0f, 0.f);
 	m_localVerts[11].m_position = Vec3(1.25f, -1.25f, 0.f);
 
-	// --- OUTER WINGS (2 per side) ---
-	// Left outer
+	// Left outer wing
 	m_localVerts[12].m_position = Vec3(0.75f, 0.0f, 0.f);
 	m_localVerts[13].m_position = Vec3(1.25f, 1.25f, 0.f);
 	m_localVerts[14].m_position = Vec3(2.5f, 0.625f, 0.f);
 
-	// Right outer
+	// Right outer wing
 	m_localVerts[15].m_position = Vec3(0.75f, 0.0f, 0.f);
 	m_localVerts[16].m_position = Vec3(1.25f, -1.25f, 0.f);
 	m_localVerts[17].m_position = Vec3(2.5f, -0.625f, 0.f);
 
-	// --- TAIL (2 triangles) ---
+	// Tail
 	m_localVerts[18].m_position = Vec3(-0.375f, 0.f, 0.f);
 	m_localVerts[19].m_position = Vec3(-1.875f, 1.0f, 0.f);
 	m_localVerts[20].m_position = Vec3(-1.875f, -1.0f, 0.f);
@@ -211,7 +218,7 @@ void Embermoth::InitializeLocalVerts()
 	m_localVerts[22].m_position = Vec3(-0.375f, 0.f, 0.f);
 	m_localVerts[23].m_position = Vec3(-1.875f, 1.0f, 0.f);
 
-	// --- ANTENNAE (2 triangles) ---
+	// Antennae
 	m_localVerts[24].m_position = Vec3(0.25f, 0.375f, 0.f);
 	m_localVerts[25].m_position = Vec3(0.75f, 1.875f, 0.f);
 	m_localVerts[26].m_position = Vec3(0.5f, 0.375f, 0.f);

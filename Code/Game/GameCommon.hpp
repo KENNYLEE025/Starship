@@ -47,7 +47,6 @@ constexpr int		NUM_ATTRACT_STAR_VERTS = MAX_ATTRACTION_STARS * VERTS_PER_STAR;
 constexpr int		MAX_INGAME_BACKGROUND_STARS = 2500;
 constexpr int		NUM_INGAME_STAR_VERTS = MAX_INGAME_BACKGROUND_STARS * VERTS_PER_STAR;
 
-
 //-----------------------------------------------------------------------------
 // Entity Movement + AI Configuration
 constexpr float		ASTEROID_SPEED = 20.f;
@@ -93,8 +92,8 @@ constexpr int		MAX_BULLET_DEBRIS_COUNT = 3;
 
 //-----------------------------------------------------------------------------
 // Screen Shake Configuration
-constexpr float		SCREEN_SHAKE_AMOUNT = 0.5f;
-constexpr float		SCREEN_SHAKE_DURATION = 1.0f;
+constexpr float		SCREEN_SHAKE_AMOUNT = 0.65f;
+constexpr float		SCREEN_SHAKE_DURATION = 2.0f;
 
 //-----------------------------------------------------------------------------
 // Entity Debug Radii Configuration
