@@ -5,6 +5,8 @@
 //TODO Add verts and tris customization for Embermoth
 constexpr int NUM_EMBERMOTH_TRIS = 10;
 constexpr int NUM_EMBERMOTH_VERTS = NUM_EMBERMOTH_TRIS * 3;
+constexpr int NUM_LASER_TRIS = 2;
+constexpr int NUM_LASER_VERTS = NUM_LASER_TRIS * 3;
 
 class Embermoth : public Entity
 {
@@ -15,6 +17,12 @@ public:
 	virtual void Die() override;
 	virtual void Update(float deltaSeconds) override;
 	virtual void Render() const override;
+
+	void DrawLaserLine(Vec2 const& embermothPos, Vec2 const& playerShipPos, float thickness);
+
+public:
+	bool m_isLaserFired = false;
+
 private:
 	void InitializeLocalVerts();
 
@@ -28,12 +36,17 @@ protected:
 
 protected:
 	Vertex m_localVerts[NUM_EMBERMOTH_VERTS];
-	Vertex m_laserVerts[300];
+	Vertex m_laserVerts[NUM_LASER_VERTS];
 	Rgba8 m_color = Rgba8(125, 0, 0, 255);
 
 	float m_laserCooldownSeconds = 2.0f;
 	float m_aimDurationSeconds = 1.0f;
 	float m_laserFiringSeconds = 2.0f;
+
+	
+
+	Vec2 m_lockedAimPosition;
+	//AABB2 m_laserHitbox;
 	
 	MOTH_STATE m_mothState = MOVING;
 };
