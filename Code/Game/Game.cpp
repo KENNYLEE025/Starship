@@ -66,16 +66,18 @@ void Game::InitializeCameras()
 //-------------------------------------------------------------------------
 void Game::InitializeSounds()
 {
-	m_menuMusicLoop = g_engine->m_audio->CreateOrGetSound("Data/Audio/menuLoop.mp3");
-	m_gameMusicLoop = g_engine->m_audio->CreateOrGetSound("Data/Audio/gameLoop.mp3");
-	m_playerFireSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipFire.mp3");
-	m_playerDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
-	m_enemyDeathSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
-	m_playerRespawnSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.mp3");
-	m_newWaveSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/nextWave.wav");
-	m_victorySound = g_engine->m_audio->CreateOrGetSound("Data/Audio/victorySound.wav");
-	m_defeatSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/defeatSound.wav");
-	m_bulletEnemyDamageSound = g_engine->m_audio->CreateOrGetSound("Data/Audio/entityHit.wav");
+	m_menuMusicLoop				= g_engine->m_audio->CreateOrGetSound("Data/Audio/menuLoop.mp3");
+	m_gameMusicLoop				= g_engine->m_audio->CreateOrGetSound("Data/Audio/gameLoop.mp3");
+	m_playerFireSound			= g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipFire.mp3");
+	m_playerDeathSound			= g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipDeath.wav");
+	m_enemyDeathSound			= g_engine->m_audio->CreateOrGetSound("Data/Audio/entityDeath.wav");
+	m_playerRespawnSound		= g_engine->m_audio->CreateOrGetSound("Data/Audio/playershipRespawn.mp3");
+	m_newWaveSound				= g_engine->m_audio->CreateOrGetSound("Data/Audio/nextWave.wav");
+	m_victorySound				= g_engine->m_audio->CreateOrGetSound("Data/Audio/victorySound.wav");
+	m_defeatSound				= g_engine->m_audio->CreateOrGetSound("Data/Audio/defeatSound.wav");
+	m_bulletEnemyDamageSound	= g_engine->m_audio->CreateOrGetSound("Data/Audio/entityHit.wav");
+	m_embermothsAimSound		= g_engine->m_audio->CreateOrGetSound("Data/Audio/embermothAimSound.mp3");
+	m_embermothsFireSound		= g_engine->m_audio->CreateOrGetSound("Data/Audio/embermothFireSound.mp3");
 }
 
 //-------------------------------------------------------------------------
@@ -1350,13 +1352,7 @@ void Game::CheckLastLifeLost()
 //-------------------------------------------------------------------------
 void Game::StartNextWave()
 {
-	//TODO: MOVE TO GAMECOMMON.HPP
-	int numAsteroidsPerWave[NUM_WAVES] = { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20 };
-	int numBeetlesPerWave[NUM_WAVES] = { 0, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
-	int numWaspsPerWave[NUM_WAVES] = { 0, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
-	int numEmbermothsPerWave[NUM_WAVES] = { 3, 0, 0, 0, 0, 3, 5, 7, 9, 11 };
-
-	for (int asteroidIndex = 0; asteroidIndex < numAsteroidsPerWave[m_waveNumber - 1]; asteroidIndex++)
+	for (int asteroidIndex = 0; asteroidIndex < NUM_ASTEROIDS_PER_WAVE[m_waveNumber - 1]; asteroidIndex++)
 	{
 		if (m_asteroids[asteroidIndex] == nullptr)
 		{
@@ -1364,7 +1360,7 @@ void Game::StartNextWave()
 		}
 	}
 
-	for (int beetleIndex = 0; beetleIndex < numBeetlesPerWave[m_waveNumber - 1]; beetleIndex++)
+	for (int beetleIndex = 0; beetleIndex < NUM_BEETLES_PER_WAVE[m_waveNumber - 1]; beetleIndex++)
 	{
 		if (m_beetles[beetleIndex] == nullptr)
 		{
@@ -1372,7 +1368,7 @@ void Game::StartNextWave()
 		}
 	}
 
-	for (int embermothIndex = 0; embermothIndex < numEmbermothsPerWave[m_waveNumber - 1]; embermothIndex++)
+	for (int embermothIndex = 0; embermothIndex < NUM_EMBERMOTHS_PER_WAVE[m_waveNumber - 1]; embermothIndex++)
 	{
 		if (m_embermoths[embermothIndex] == nullptr)
 		{
@@ -1380,7 +1376,7 @@ void Game::StartNextWave()
 		}
 	}
 
-	for (int waspIndex = 0; waspIndex < numWaspsPerWave[m_waveNumber - 1]; waspIndex++)
+	for (int waspIndex = 0; waspIndex < NUM_WASPS_PER_WAVE[m_waveNumber - 1]; waspIndex++)
 	{
 		if (m_wasps[waspIndex] == nullptr)
 		{
