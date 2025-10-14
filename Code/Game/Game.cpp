@@ -361,6 +361,10 @@ void Game::CheckForCollisions()
 	CheckBulletsVsAsteroidsCollision();
 	CheckBulletsVsBeetlesCollision();
 	CheckBulletsVsWaspsCollision();
+
+	CheckBeetlesVsBeetlesCollision();
+	CheckWaspsVsWaspsCollision();
+	CheckEmbermothsVsEmberMothsCollision();
 }
 
 //-------------------------------------------------------------------------
@@ -424,6 +428,18 @@ void Game::CheckWaspsVsWaspsCollision()
 		for (int waspIndexTwo = waspIndexOne; waspIndexTwo < MAX_WASPS; waspIndexTwo++)
 		{
 			HandleEntityPushBack(m_wasps[waspIndexOne], m_wasps[waspIndexTwo]);
+		}
+	}
+}
+
+//-------------------------------------------------------------------------
+void Game::CheckEmbermothsVsEmberMothsCollision()
+{
+	for (int embermothIndexOne = 0; embermothIndexOne < MAX_EMBERMOTHS; embermothIndexOne++)
+	{
+		for (int embermothIndexTwo = embermothIndexOne; embermothIndexTwo < MAX_EMBERMOTHS; embermothIndexTwo++)
+		{
+			HandleEntityPushBack(m_embermoths[embermothIndexOne], m_embermoths[embermothIndexTwo]);
 		}
 	}
 }
@@ -647,11 +663,8 @@ void Game::Update(float deltaSeconds)
 	
 	UpdateWaves();
 	UpdateEntities(deltaSeconds);
-	
 	UpdateCameras(deltaSeconds);
 
-	CheckBeetlesVsBeetlesCollision();
-	CheckWaspsVsWaspsCollision();
 	CheckForCollisions();
  
 	m_tempPauseInput = false;
