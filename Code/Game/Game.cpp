@@ -1161,6 +1161,10 @@ void Game::RenderUI() const
 	{
 		g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, PlayerLifeThree);
 	}
+
+	std::vector<Vertex> m_attractionTextVerts;
+	AddVertsForTextTriangles2D(m_attractionTextVerts, "Wave " + std::to_string(m_waveNumber) + " of 10", Vec2(500.f, 700.f), 64.f, Rgba8(255, 255, 255, 128));
+	g_engine->m_renderer->DrawVertexArray((int)m_attractionTextVerts.size(), m_attractionTextVerts.data());
 }
 
 //-------------------------------------------------------------------------
@@ -1378,15 +1382,11 @@ void Game::UpdateWaves()
 		if (m_waveNumber < NUM_WAVES)
 		{
 			m_waveNumber++;
-		}
-		
-		if (m_waveNumber >= 0 && m_waveNumber < NUM_WAVES)
-		{
  			StartNextWave();
 		}
 		else
 		{
-			// All 5 Waves done
+			// All 10 Waves done
 			if (m_canPlayVictorySound)
 			{
 				m_victorySoundChannel = g_engine->m_audio->StartSound(m_victorySound, false, 1.5f, 0.0f, 1.0f, false);

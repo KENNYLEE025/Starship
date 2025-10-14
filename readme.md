@@ -2,12 +2,9 @@ Kenny Lee - Starship Readme
 
 ToDo
 Randomize velocity and acceleration for enemies and asteroids
-Integrate sound effects for laser chargeup and firing
 
 Cleanup
-- Refactor screen shake to make it modular instead of just the playership death
 - Handle IsAlive() ambiguity (Game / Entity)
-- - On pause, reduce music volume by 50%, make pause sound effect
 
 If within scope:
 	- UI for wave number
@@ -54,8 +51,3 @@ Notes
 - You can fire up to 100 bullets at a time before an error pops up
 - Debris spawn count is capped at 1000
 - GameCommon.hpp is the home of configuration
-- Q key is no longer the way to quit the program
-
-
-i basis = MakeFromPolarDegrees(zRotationDegrees, uniformScaleXY)
-j basis = 90 Deg Rotation
