@@ -102,7 +102,7 @@ constexpr float		PLAYER_DEATH_SCREEN_SHAKE_DURATION = 2.0f;
 constexpr float		ENEMY_DEATH_SCREEN_SHAKE_AMOUNT = 1.f;
 constexpr float		ENEMY_DEATH_SCREEN_SHAKE_DURATION = .25f;
 
-constexpr float		EMBERMOTH_LASER_FIRED_SCREEN_SHAKE_AMOUNT = 0.3f;
+constexpr float		EMBERMOTH_LASER_FIRED_SCREEN_SHAKE_AMOUNT = 0.5f;
 constexpr float		EMBERMOTH_LASER_FIRED_SHAKE_DURATION = 2.0f;
 
 //-----------------------------------------------------------------------------

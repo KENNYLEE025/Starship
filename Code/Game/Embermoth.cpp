@@ -91,6 +91,7 @@ void Embermoth::Update(float deltaSeconds)
 		if (m_aimDurationSeconds < 0.f)
 		{
 			g_engine->m_audio->StartSound(m_game->m_embermothsFireSound, false, 0.25f, 0.0f, 1.0f, false);
+			m_game->m_isEmbermothLaserFiringScreenShaking = true;
 			m_mothState = FIRING;
 			m_aimDurationSeconds = 1.0f;
 		}
