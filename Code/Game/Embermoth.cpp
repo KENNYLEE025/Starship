@@ -80,6 +80,8 @@ void Embermoth::Update(float deltaSeconds)
 
 		float redAlphaModifer = 127 - RangeMap(aimingSeconds, 0, EMBERMOTH_LASER_WARMUP_SECONDS, 127, 255);
 
+		UpdateLaserLineVerts(m_position, m_lockedAimPosition, 0.2f);
+
 		for (int embermothIndex = 0; embermothIndex < NUM_LASER_VERTS; embermothIndex++)
 		{
 			m_laserVerts[embermothIndex].m_color.r = static_cast<unsigned char>(redAlphaModifer);
@@ -92,8 +94,6 @@ void Embermoth::Update(float deltaSeconds)
 			m_mothState = FIRING;
 			m_aimDurationSeconds = 1.0f;
 		}
-
-		UpdateLaserLineVerts(m_position, m_lockedAimPosition, 0.2f);
 	}
 	else if (m_mothState == MOTH_STATE::FIRING)
 	{
@@ -166,6 +166,11 @@ void Embermoth::UpdateLaserLineVerts(Vec2 const& embermothPos, Vec2 const& playe
 //-------------------------------------------------------------------------
 void Embermoth::Render() const
 {
+	if (m_mothState == AIMING || m_mothState == FIRING)
+	{
+		g_engine->m_renderer->DrawVertexArray(NUM_LASER_VERTS, m_laserVerts);
+	}
+
 	Vertex tempWorldVerts[NUM_EMBERMOTH_VERTS];
 	for (int vertIndex = 0; vertIndex < NUM_EMBERMOTH_VERTS; vertIndex++)
 	{
@@ -173,11 +178,6 @@ void Embermoth::Render() const
 	}
 	TransformVertexArrayXY3D(NUM_EMBERMOTH_VERTS, tempWorldVerts, 1.f, m_orientationDegrees, m_position);
 	g_engine->m_renderer->DrawVertexArray(NUM_EMBERMOTH_VERTS, tempWorldVerts);
-
-	if (m_mothState == AIMING || m_mothState == FIRING)
-	{
-		g_engine->m_renderer->DrawVertexArray(NUM_LASER_VERTS, m_laserVerts);
-	}
 }
 
 //-------------------------------------------------------------------------
@@ -241,6 +241,8 @@ void Embermoth::Die()
 {
 	m_isDead = true;
 	m_isGarbage = true;
+	m_game->m_isEnemyDeathScreenShaking = true;
+
 	int debrisCount = g_rng->RollRandomIntInRange(MIN_ENTITY_DEBRIS_COUNT, MAX_ENTITY_DEBRIS_COUNT);
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, EMBERMOTH_PHYSICS_RADIUS * 0.8f, m_color, DEBRIS_LIFETIME_SECONDS);
 	g_engine->m_audio->StartSound(m_game->m_enemyDeathSound);

@@ -79,6 +79,8 @@ public:
 	bool			m_isLastFrameWave = false;
 
 	bool			m_isPlayerDeathScreenShaking = false;
+	bool			m_isEnemyDeathScreenShaking = false;
+	bool			m_isEmbermothLaserFiringScreenShaking = false;
 	float			m_screenShakeScaleOverTime = 0.f;
 
 	int				m_waveNumber = -1;
@@ -129,7 +131,8 @@ protected:
 	void			CheckShipVsWaspsCollision();
 	void			CheckShipVsEmbermothsCollision();
 	void			CheckShipVsLasersCollision();
-	
+
+	void			CheckWaspsVsWaspsCollision();
 	void			CheckBeetlesVsBeetlesCollision();
 
 	void			HandleEntityPushBack(Entity* entityA, Entity* entityB);

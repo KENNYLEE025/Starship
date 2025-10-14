@@ -377,6 +377,7 @@ void Game::CheckForEntityCollision(Entity* entityA, Entity* entityB)
 	entityA->TakeDamage(entityB->m_damage);
 	entityB->TakeDamage(entityA->m_damage);
 	g_engine->m_audio->StartSound(m_bulletEnemyDamageSound, false, 0.25f, 0.0f, 1.0f, false);
+
 }
 
 //-------------------------------------------------------------------------
@@ -411,6 +412,18 @@ void Game::CheckBulletsVsWaspsCollision()
 		for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
 		{
 			CheckForEntityCollision(m_bullets[bulletIndex], m_wasps[waspIndex]);
+		}
+	}
+}
+
+//-------------------------------------------------------------------------
+void Game::CheckWaspsVsWaspsCollision()
+{
+	for (int waspIndexOne = 0; waspIndexOne < MAX_WASPS; waspIndexOne++)
+	{
+		for (int waspIndexTwo = waspIndexOne; waspIndexTwo < MAX_WASPS; waspIndexTwo++)
+		{
+			HandleEntityPushBack(m_wasps[waspIndexOne], m_wasps[waspIndexTwo]);
 		}
 	}
 }
@@ -638,6 +651,7 @@ void Game::Update(float deltaSeconds)
 	UpdateCameras(deltaSeconds);
 
 	CheckBeetlesVsBeetlesCollision();
+	CheckWaspsVsWaspsCollision();
 	CheckForCollisions();
  
 	m_tempPauseInput = false;
@@ -682,6 +696,27 @@ void Game::UpdateCameras(float deltaSeconds)
 		if (m_shakeTimer >= PLAYER_DEATH_SCREEN_SHAKE_DURATION)
 		{
 			m_isPlayerDeathScreenShaking = false;
+			m_shakeTimer = 0.f;
+		}
+	}
+	if (m_isEnemyDeathScreenShaking)
+	{
+		ScreenShake(m_shakeTimer, ENEMY_DEATH_SCREEN_SHAKE_DURATION, ENEMY_DEATH_SCREEN_SHAKE_AMOUNT);
+		m_shakeTimer += deltaSeconds;
+
+		if (m_shakeTimer >= ENEMY_DEATH_SCREEN_SHAKE_DURATION)
+		{
+			m_isEnemyDeathScreenShaking = false;
+			m_shakeTimer = 0.f;
+		}
+	}
+	if (m_isEmbermothLaserFiringScreenShaking)
+	{
+		ScreenShake(m_shakeTimer, EMBERMOTH_LASER_FIRED_SHAKE_DURATION, EMBERMOTH_LASER_FIRED_SCREEN_SHAKE_AMOUNT);
+		if (m_shakeTimer >= ENEMY_DEATH_SCREEN_SHAKE_DURATION)
+		{
+			m_isEnemyDeathScreenShaking = false;
+			m_shakeTimer = 0.f;
 		}
 	}
 }
@@ -888,7 +923,6 @@ void Game::UpdateAttractMode(float deltaSeconds)
 			m_rightShipIcon->m_orientationDegrees -= 360.f;
 		}
 	}
-
 }
 
 //-------------------------------------------------------------------------

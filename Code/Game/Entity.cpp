@@ -3,6 +3,9 @@
 #include "Engine/Core/Rgba8.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Game/GameCommon.hpp"
+#include "Game/Wasp.hpp"
+#include "Game/Beetle.hpp"
+#include "Game/Embermoth.hpp"
 
 //-------------------------------------------------------------------------
 Entity::Entity(Game* owner, Vec2 const& startPos, Vec2 const& velocity)

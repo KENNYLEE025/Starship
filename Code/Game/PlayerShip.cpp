@@ -331,5 +331,4 @@ void PlayerShip::Die()
 	m_game->SpawnNewDebrisCluter(debrisCount, m_position, m_velocity * 0.5f, PLAYER_SHIP_PHYSICS_RADIUS * 0.8f, m_color, 2.f);
 	g_engine->m_audio->StartSound(m_game->m_playerDeathSound);
 	m_game->m_isPlayerDeathScreenShaking = true;
-	m_game->m_shakeTimer = 0.f;
 }
