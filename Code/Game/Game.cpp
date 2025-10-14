@@ -1165,7 +1165,7 @@ void Game::RenderUI() const
 
 	std::vector<Vertex> m_attractionTextVerts;
 	AddVertsForTextTriangles2D(m_attractionTextVerts, Stringf("Wave %i of 10", m_waveNumber), Vec2(650.f, 700.f), 32.f, Rgba8(255, 255, 255, 128));
-	AddVertsForTextTriangles2D(m_attractionTextVerts, Stringf("Enemies Left: %i", m_inGameEnemiesLeft), Vec2(650.f, 650.f), 32.f, Rgba8(255, 255, 255, 128));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, Stringf("Enemies Left: %i", m_inGameEnemiesLeft), Vec2(650.f, 675.f), 16.f, Rgba8(255, 255, 255, 128));
 	g_engine->m_renderer->DrawVertexArray((int)m_attractionTextVerts.size(), m_attractionTextVerts.data());
 }
 
@@ -1326,38 +1326,70 @@ void Game::CheckLastLifeLost()
 //-------------------------------------------------------------------------
 void Game::StartNextWave()
 {
-	for (int asteroidIndex = 0; asteroidIndex < NUM_ASTEROIDS_PER_WAVE[m_waveNumber - 1]; asteroidIndex++)
+	int currentWaveNumber = m_waveNumber - 1;
+	int asteroidCount = NUM_ASTEROIDS_PER_WAVE[currentWaveNumber];
+	int beetleCount = NUM_BEETLES_PER_WAVE[currentWaveNumber];
+	int embermothCount = NUM_EMBERMOTHS_PER_WAVE[currentWaveNumber];
+	int waspCount = NUM_WASPS_PER_WAVE[currentWaveNumber];
+
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
-		if (m_asteroids[asteroidIndex] == nullptr)
+		if (asteroidCount > 0 && m_asteroids[asteroidIndex] == nullptr)
 		{
 			m_asteroids[asteroidIndex] = SpawnRandomAsteroid();
+			asteroidCount--;
+			
 		}
 	}
-
-	for (int beetleIndex = 0; beetleIndex < NUM_BEETLES_PER_WAVE[m_waveNumber - 1]; beetleIndex++)
+	if (asteroidCount > 0)
 	{
-		if (m_beetles[beetleIndex] == nullptr)
+		ERROR_RECOVERABLE("Cannot spawn a new asteroid; all slots are full!");
+		asteroidCount = 0;
+	}
+
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
+	{
+		if (beetleCount > 0 && m_beetles[beetleIndex] == nullptr)
 		{
 			m_beetles[beetleIndex] = SpawnNewBeetle();
+			beetleCount--;
 		}
 	}
-
-	for (int embermothIndex = 0; embermothIndex < NUM_EMBERMOTHS_PER_WAVE[m_waveNumber - 1]; embermothIndex++)
+	if (beetleCount > 0)
 	{
-		if (m_embermoths[embermothIndex] == nullptr)
+		ERROR_RECOVERABLE("Cannot spawn a new beetle; all slots are full!");
+		beetleCount = 0;
+	}
+
+	for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++)
+	{
+		if (embermothCount > 0 && m_embermoths[embermothIndex] == nullptr)
 		{
 			m_embermoths[embermothIndex] = SpawnNewEmbermoth();
+			embermothCount--;
 		}
+	}
+	if (embermothCount > 0)
+	{
+		ERROR_RECOVERABLE("Cannot spawn a new embermoth; all slots are full!");
+		embermothCount = 0;
 	}
 
-	for (int waspIndex = 0; waspIndex < NUM_WASPS_PER_WAVE[m_waveNumber - 1]; waspIndex++)
+	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
 	{
-		if (m_wasps[waspIndex] == nullptr)
+		if (waspCount > 0 && m_wasps[waspIndex] == nullptr)
 		{
 			m_wasps[waspIndex] = SpawnNewWasp();
+			waspCount--;
 		}
 	}
-	if (m_waveNumber >= 2)
+	if (waspCount > 0)
+	{
+		ERROR_RECOVERABLE("Cannot spawn a new wasp; all slots are full!");
+		waspCount = 0;
+	}
+
+	if (currentWaveNumber >= 1)
 	{
 		g_engine->m_audio->StartSound(m_newWaveSound, false, 2.0f, 1.0f, 1.0f, false);
 	}

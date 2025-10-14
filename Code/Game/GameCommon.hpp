@@ -19,10 +19,10 @@ constexpr float		WORLD_CENTER_Y = WORLD_SIZE_Y / 2.f;
 //-----------------------------------------------------------------------------
 // Game Wave Configuration
 constexpr int		NUM_WAVES = 10;
-constexpr int		NUM_ASTEROIDS_PER_WAVE[NUM_WAVES] = { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20 };
-constexpr int		NUM_BEETLES_PER_WAVE[NUM_WAVES] = { 0, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
-constexpr int		NUM_WASPS_PER_WAVE[NUM_WAVES] = { 0, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
-constexpr int		NUM_EMBERMOTHS_PER_WAVE[NUM_WAVES] = { 3, 0, 0, 0, 0, 3, 5, 7, 9, 11 };
+constexpr int		NUM_ASTEROIDS_PER_WAVE[NUM_WAVES]	= { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20 };
+constexpr int		NUM_BEETLES_PER_WAVE[NUM_WAVES]		= {  3,  0,  5,  9,  5,  6,  9, 16, 24, 30 };
+constexpr int		NUM_WASPS_PER_WAVE[NUM_WAVES]		= {  0,  3,  5,  7,  0,  4,  7, 13, 20, 25 };
+constexpr int		NUM_EMBERMOTHS_PER_WAVE[NUM_WAVES]  = {  0,  0,  0,  0,  3,  5,  9, 11, 14, 15 };
 
 constexpr float		ENTITY_HEALTH_INCREASE_MODIFIER = 1.2f;
 
