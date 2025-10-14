@@ -49,7 +49,7 @@ public:
 	void			UpdateInputFromController(float deltaSeconds);
 	void			DeleteEntities();
 	
-	void			ScreenShake(float& screenShakeScale);
+	void			ScreenShake(float timer, float const& screenShakeDuration, float const& screenShakeScale);
 
 	void			Render() const;
 	void			RenderInGameStars() const;
@@ -81,15 +81,15 @@ public:
 	bool			m_disableRespawn = false;
 	bool			m_isLastFrameWave = false;
 
-	bool			m_isScreenShaking = false;
+	bool			m_isPlayerDeathScreenShaking = false;
 	float			m_screenShakeScaleOverTime = 0.f;
 
 	int				m_waveNumber = -1;
 	int				m_livesIcons = 1;
 
 	float			m_shakeTimer = 0.f;
-	float			m_screenShakeAmount = SCREEN_SHAKE_AMOUNT;
-	float			m_screenShakeDuration = SCREEN_SHAKE_DURATION;
+	float			m_screenShakeAmount = PLAYER_DEATH_SCREEN_SHAKE_AMOUNT;
+	float			m_screenShakeDuration = PLAYER_DEATH_SCREEN_SHAKE_DURATION;
 
 	bool			m_canPlayVictorySound = false;
 	bool			m_canPlayDefeatSound = false;

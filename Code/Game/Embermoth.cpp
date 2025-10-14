@@ -21,7 +21,7 @@ Embermoth::Embermoth(Game* owner, Vec2 const& startPos)
 	m_health = m_maxHealth;
 	m_damage = 1;
 	m_mothState = MOTH_STATE::MOVING;
-	
+
 	InitializeLocalVerts();
 	CalculateCosmeticPhysicsRadii(NUM_EMBERMOTH_VERTS, m_localVerts);
 }
@@ -71,18 +71,17 @@ void Embermoth::Update(float deltaSeconds)
 		// Lock in last player's position and render translucent laser
 		m_aimDurationSeconds -= deltaSeconds;
 		m_isLaserFired = false;
-		
+
 		float aimingSeconds = m_aimDurationSeconds;
-		
-		// Rbga modifier
+
 		float redAlphaModifer = 127 - RangeMap(aimingSeconds, 0, EMBERMOTH_LASER_WARMUP_SECONDS, 127, 255);
-		
+
 		for (int embermothIndex = 0; embermothIndex < NUM_LASER_VERTS; embermothIndex++)
 		{
 			m_laserVerts[embermothIndex].m_color.r = static_cast<unsigned char>(redAlphaModifer);
 			m_laserVerts[embermothIndex].m_color.a = static_cast<unsigned char>(redAlphaModifer);
 		}
-		
+
 		if (m_aimDurationSeconds < 0.f)
 		{
 			m_mothState = FIRING;
@@ -93,7 +92,7 @@ void Embermoth::Update(float deltaSeconds)
 	}
 	else if (m_mothState == MOTH_STATE::FIRING)
 	{
-		
+
 		m_laserFiringSeconds -= deltaSeconds;
 		m_isLaserFired = true;
 
@@ -122,8 +121,6 @@ void Embermoth::Update(float deltaSeconds)
 				m_laserVerts[i].m_color.a = 0;
 			}
 		}
-
-
 	}
 }
 
@@ -146,7 +143,7 @@ void Embermoth::UpdateLaserLineVerts(Vec2 const& embermothPos, Vec2 const& playe
 	m_laserVerts[0].m_position = Vec3(StartLeft.x, StartLeft.y, 0.f);
 	m_laserVerts[1].m_position = Vec3(StartRight.x, StartRight.y, 0.f);
 	m_laserVerts[2].m_position = Vec3(EndRight.x, EndRight.y, 0.f);
-	
+
 	// Triangle of second half of line (SL, ER, EL)
 	m_laserVerts[3].m_position = Vec3(StartLeft.x, StartLeft.y, 0.f);
 	m_laserVerts[4].m_position = Vec3(EndRight.x, EndRight.y, 0.f);
@@ -182,13 +179,13 @@ void Embermoth::Render() const
 void Embermoth::InitializeLocalVerts()
 {
 	// Core
-	m_localVerts[0].m_position = Vec3(0.f, 0.375f, 0.f);   // Top
-	m_localVerts[1].m_position = Vec3(0.375f, 0.f, 0.f);   // Right
-	m_localVerts[2].m_position = Vec3(0.f, -0.375f, 0.f);   // Bottom
+	m_localVerts[0].m_position = Vec3(0.f, 0.375f, 0.f);
+	m_localVerts[1].m_position = Vec3(0.375f, 0.f, 0.f);
+	m_localVerts[2].m_position = Vec3(0.f, -0.375f, 0.f);
 
-	m_localVerts[3].m_position = Vec3(0.f, -0.375f, 0.f);   // Bottom
-	m_localVerts[4].m_position = Vec3(-0.375f, 0.f, 0.f);   // Left
-	m_localVerts[5].m_position = Vec3(0.f, 0.375f, 0.f);   // Top
+	m_localVerts[3].m_position = Vec3(0.f, -0.375f, 0.f);
+	m_localVerts[4].m_position = Vec3(-0.375f, 0.f, 0.f);
+	m_localVerts[5].m_position = Vec3(0.f, 0.375f, 0.f);
 
 	// Left inner wing
 	m_localVerts[6].m_position = Vec3(0.375f, 0.375f, 0.f);
@@ -229,9 +226,10 @@ void Embermoth::InitializeLocalVerts()
 	m_localVerts[29].m_position = Vec3(0.5f, -0.375f, 0.f);
 
 
+
 	for (int vertIndex = 0; vertIndex < NUM_EMBERMOTH_VERTS; vertIndex++)
 	{
-		m_localVerts[vertIndex].m_color = this->m_color;
+		m_localVerts[vertIndex].m_color = m_color;
 	}
 }
 

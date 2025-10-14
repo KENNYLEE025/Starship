@@ -92,8 +92,8 @@ constexpr int		MAX_BULLET_DEBRIS_COUNT = 3;
 
 //-----------------------------------------------------------------------------
 // Screen Shake Configuration
-constexpr float		SCREEN_SHAKE_AMOUNT = 0.65f;
-constexpr float		SCREEN_SHAKE_DURATION = 2.0f;
+constexpr float		PLAYER_DEATH_SCREEN_SHAKE_AMOUNT = 0.65f;
+constexpr float		PLAYER_DEATH_SCREEN_SHAKE_DURATION = 2.0f;
 
 //-----------------------------------------------------------------------------
 // Entity Debug Radii Configuration

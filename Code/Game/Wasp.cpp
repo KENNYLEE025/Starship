@@ -120,58 +120,8 @@ void Wasp::InitializeLocalVerts()
 	m_localVerts[20].m_position = Vec3(0.0f, -1.5f, 0.0f);
 
 	for (int vertIndex = 0; vertIndex < NUM_WASP_VERTS; vertIndex++)
-	{
-		Vec3 const& pos = m_localVerts[vertIndex].m_position;
-
-		Rgba8 color;
-
-		// --- HEAD REGION (x > 1.0f) ---
-		if (pos.x > 1.0f)
-		{
-			float gradientFactor = RangeMapClamped(pos.x, 1.0f, 2.0f, 0.f, 1.f);
-			Rgba8 brightYellow(255, 220, 0, 255);
-			Rgba8 amberOrange(200, 100, 0, 255);
-
-			unsigned char r = (unsigned char)Interpolate((float)amberOrange.r, (float)brightYellow.r, gradientFactor);
-			unsigned char g = (unsigned char)Interpolate((float)amberOrange.g, (float)brightYellow.g, gradientFactor);
-			unsigned char b = (unsigned char)Interpolate((float)amberOrange.b, (float)brightYellow.b, gradientFactor);
-			color = Rgba8(r, g, b, 255);
-		}
-
-		// --- ABDOMEN (main body) ---
-		else if (pos.x <= 1.0f && pos.x >= -2.0f)
-		{
-			float gradientFactor = RangeMapClamped(pos.x, 1.0f, -2.0f, 0.f, 1.f);
-			Rgba8 brightYellow(255, 220, 0, 255);
-			Rgba8 darkBrown(30, 20, 10, 255);
-
-			unsigned char r = (unsigned char)Interpolate((float)brightYellow.r, (float)darkBrown.r, gradientFactor);
-			unsigned char g = (unsigned char)Interpolate((float)brightYellow.g, (float)darkBrown.g, gradientFactor);
-			unsigned char b = (unsigned char)Interpolate((float)brightYellow.b, (float)darkBrown.b, gradientFactor);
-			color = Rgba8(r, g, b, 255);
-		}
-
-		// --- WINGS (y > 0.9f or y < -0.9f) ---
-		else if (fabsf(pos.y) > 0.9f)
-		{
-			float gradientFactor = RangeMapClamped(fabsf(pos.y), 1.0f, 1.75f, 0.f, 1.f);
-			Rgba8 baseTint(210, 230, 255, 80);   // translucent light cyan
-			Rgba8 edgeTint(180, 160, 255, 120);  // soft purple edge
-
-			unsigned char r = (unsigned char)Interpolate((float)baseTint.r, (float)edgeTint.r, gradientFactor);
-			unsigned char g = (unsigned char)Interpolate((float)baseTint.g, (float)edgeTint.g, gradientFactor);
-			unsigned char b = (unsigned char)Interpolate((float)baseTint.b, (float)edgeTint.b, gradientFactor);
-			unsigned char a = (unsigned char)Interpolate((float)baseTint.a, (float)edgeTint.a, gradientFactor);
-			color = Rgba8(r, g, b, a);
-		}
-
-		// fallback (just in case)
-		else
-		{
-			color = m_color;
-		}
-
-		m_localVerts[vertIndex].m_color = color;
+	{	
+		m_localVerts[vertIndex].m_color = m_color;
 	}
 
 }

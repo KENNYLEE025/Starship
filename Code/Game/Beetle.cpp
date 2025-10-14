@@ -125,36 +125,9 @@ void Beetle::InitializeLocalVerts()
 	m_localVerts[40].m_position = Vec3(-1.5f, -1.5f, 0.f);
 	m_localVerts[41].m_position = Vec3(-1.5f, -1.0f, 0.f);
 
-	/*for (int vertIndex = 0; vertIndex < NUM_BEETLE_VERTS; vertIndex++)
-	{
-		m_localVerts[vertIndex].m_color = Rgba8(0, 125, 0, 255);
-	}*/
-
 	for (int vertIndex = 0; vertIndex < NUM_BEETLE_VERTS; vertIndex++)
 	{
-		Vec3 const& pos = m_localVerts[vertIndex].m_position;
-
-		// Gradient factor based on X position (front-to-back)
-		float gradientFactor = RangeMapClamped(pos.x, 1.5f, -2.f, 0.f, 1.f);
-
-		// Front = bright green, Back = dark olive
-		Rgba8 frontColor = Rgba8(50, 255, 50, 255);
-		Rgba8 backColor = Rgba8(0, 60, 0, 255);
-
-		// Interpolate between front and back
-		unsigned char r = (unsigned char)Interpolate((float)frontColor.r, (float)backColor.r, gradientFactor);
-		unsigned char g = (unsigned char)Interpolate((float)frontColor.g, (float)backColor.g, gradientFactor);
-		unsigned char b = (unsigned char)Interpolate((float)frontColor.b, (float)backColor.b, gradientFactor);
-		unsigned char a = 255;
-
-		if (pos.x > 0.5f || pos.x < -0.5f)
-		{
-			r = (unsigned char)(r * 0.6f);
-			g = (unsigned char)(g * 0.6f);
-			b = (unsigned char)(b * 0.6f);
-		}
-
-		m_localVerts[vertIndex].m_color = Rgba8(r, g, b, a);
+		m_localVerts[vertIndex].m_color = m_color;
 	}
 }
 

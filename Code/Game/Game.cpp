@@ -687,33 +687,29 @@ void Game::UpdateCameras(float deltaSeconds)
 
 	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
 	m_playerViewCamera->SetOrthoView(viewMins, viewMaxs);
-
-	if (m_isScreenShaking)
+	
+	//TODO: 
+	if (m_isPlayerDeathScreenShaking)
 	{
+		ScreenShake(m_shakeTimer, PLAYER_DEATH_SCREEN_SHAKE_DURATION, PLAYER_DEATH_SCREEN_SHAKE_AMOUNT);
 		m_shakeTimer += deltaSeconds;
 
-		float shakeProgress = m_shakeTimer / m_screenShakeDuration;
-		shakeProgress = GetClamped(shakeProgress, 0.f, 1.f);
-
-		m_screenShakeScaleOverTime = SCREEN_SHAKE_AMOUNT * (1.f - shakeProgress);
-
-		ScreenShake(m_screenShakeScaleOverTime);
-
-		if (m_shakeTimer >= m_screenShakeDuration)
+		if (m_shakeTimer >= PLAYER_DEATH_SCREEN_SHAKE_DURATION)
 		{
-			m_isScreenShaking = false;
-			m_shakeTimer = 0.f;
-			m_screenShakeScaleOverTime = 0.f;
+			m_isPlayerDeathScreenShaking = false;
 		}
 	}
 }
 
 //-------------------------------------------------------------------------
-void Game::ScreenShake(float& screenShakeScale)
+void Game::ScreenShake(float timer, float const& screenShakeDuration, float const& screenShakeScale)
 {
-	float shakeX = g_rng->RollRandomFloatInRange(-screenShakeScale, screenShakeScale);
-	float shakeY = g_rng->RollRandomFloatInRange(-screenShakeScale, screenShakeScale);
+	float updatedScreenShake = screenShakeScale - RangeMapClamped(timer, 0.f, screenShakeDuration, 0.f, screenShakeScale);
+	float shakeX = g_rng->RollRandomFloatInRange(-updatedScreenShake, updatedScreenShake);
+	float shakeY = g_rng->RollRandomFloatInRange(-updatedScreenShake, updatedScreenShake);
 	m_playerViewCamera->Translate2D(Vec2(shakeX, shakeY));
+
+	
 }
 
 //-------------------------------------------------------------------------

@@ -2,10 +2,8 @@ Kenny Lee - Starship Readme
 
 ToDo
 Refactor playerRespawn soundID (should only be played, not stored in SoundChannelID)
-Fix AABB2 laser box (box is currently an upright square)
-	Check if player's physics disc overlaps with AABB2; if true, player takes damage; do nothing for the moth's laser or the moth itself
+
 Randomize velocity and acceleration for enemies and asteroids
-Add special gradients to each beetle, wasp, and moth - maybe animate the glowing for some
 Integrate sound effects for laser chargeup and firing
 
 Cleanup
@@ -17,6 +15,7 @@ If within scope:
 	- UI for wave number
 	- Add invinciblity to ember moth when at aim state or fire state
 	- Add small screenshake
+    - Add special gradients to each beetle, wasp, and moth - maybe animate the glowing for some
 
 Controls - Player Ship - Keyboard
 W		- Thrust Forward

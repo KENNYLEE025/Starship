@@ -17,6 +17,9 @@
     <Filter Include="Gameplay\GameSprites">
       <UniqueIdentifier>{9b4c961d-1760-46cb-9a3c-543dbf640fa7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Gameplay\GameConfig">
+      <UniqueIdentifier>{dacd2c51-6d10-4de0-ad41-4212e35ddf49}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main_Windows.cpp">
@@ -32,9 +35,6 @@
       <Filter>Gameplay\GameHandler</Filter>
     </ClCompile>
     <ClCompile Include="Game.cpp">
-      <Filter>Gameplay\GameHandler</Filter>
-    </ClCompile>
-    <ClCompile Include="GameCommon.cpp">
       <Filter>Gameplay\GameHandler</Filter>
     </ClCompile>
     <ClCompile Include="PulsingIcon.cpp">
@@ -61,6 +61,9 @@
     <ClCompile Include="Embermoth.cpp">
       <Filter>Gameplay\GameSprites</Filter>
     </ClCompile>
+    <ClCompile Include="GameCommon.cpp">
+      <Filter>Gameplay\GameConfig</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Beetle.hpp">
@@ -73,9 +76,6 @@
       <Filter>Gameplay\GameHandler</Filter>
     </ClInclude>
     <ClInclude Include="Game.hpp">
-      <Filter>Gameplay\GameHandler</Filter>
-    </ClInclude>
-    <ClInclude Include="GameCommon.hpp">
       <Filter>Gameplay\GameHandler</Filter>
     </ClInclude>
     <ClInclude Include="PulsingIcon.hpp">
@@ -107,6 +107,9 @@
     </ClInclude>
     <ClInclude Include="Embermoth.hpp">
       <Filter>Gameplay\GameSprites</Filter>
+    </ClInclude>
+    <ClInclude Include="GameCommon.hpp">
+      <Filter>Gameplay\GameConfig</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
