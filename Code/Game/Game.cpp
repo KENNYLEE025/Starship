@@ -524,8 +524,8 @@ void Game::CheckShipVsLasersCollision()
 		if (DoesLaserHitPlayer(moth->m_laserStartPos, moth->m_laserEndPos, stepDistance, thickness, m_playerShip->m_position, m_playerShip->m_physicsRadius))
 		{
 			m_playerShip->TakeDamage(moth->m_damage);
-			moth->m_isLaserFired = false;
-			moth->m_mothState = Embermoth::MOVING;
+			/*moth->m_isLaserFired = false;
+			moth->m_mothState = Embermoth::MOVING;*/
 		}	
 	}
 }
@@ -713,9 +713,11 @@ void Game::UpdateCameras(float deltaSeconds)
 	if (m_isEmbermothLaserFiringScreenShaking)
 	{
 		ScreenShake(m_shakeTimer, EMBERMOTH_LASER_FIRED_SHAKE_DURATION, EMBERMOTH_LASER_FIRED_SCREEN_SHAKE_AMOUNT);
-		if (m_shakeTimer >= ENEMY_DEATH_SCREEN_SHAKE_DURATION)
+		m_shakeTimer += deltaSeconds;
+
+		if (m_shakeTimer >= EMBERMOTH_LASER_FIRED_SHAKE_DURATION)
 		{
-			m_isEnemyDeathScreenShaking = false;
+			m_isEmbermothLaserFiringScreenShaking = false;
 			m_shakeTimer = 0.f;
 		}
 	}
