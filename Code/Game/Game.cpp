@@ -23,6 +23,7 @@
 #include "Engine/Renderer/Camera.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Renderer/SimpleTriangleFont.hpp"
+#include "Engine/Core/StringUtils.hpp"
 
 //-------------------------------------------------------------------------
 Game::Game()
@@ -1163,7 +1164,8 @@ void Game::RenderUI() const
 	}
 
 	std::vector<Vertex> m_attractionTextVerts;
-	AddVertsForTextTriangles2D(m_attractionTextVerts, "Wave " + std::to_string(m_waveNumber) + " of 10", Vec2(500.f, 700.f), 64.f, Rgba8(255, 255, 255, 128));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, Stringf("Wave %i of 10", m_waveNumber), Vec2(650.f, 700.f), 32.f, Rgba8(255, 255, 255, 128));
+	AddVertsForTextTriangles2D(m_attractionTextVerts, Stringf("Enemies Left: %i", m_inGameEnemiesLeft), Vec2(650.f, 650.f), 32.f, Rgba8(255, 255, 255, 128));
 	g_engine->m_renderer->DrawVertexArray((int)m_attractionTextVerts.size(), m_attractionTextVerts.data());
 }
 
@@ -1364,10 +1366,10 @@ void Game::StartNextWave()
 }
 
 //-------------------------------------------------------------------------
-bool Game::isReadyToStartNextWave() const
+bool Game::isReadyToStartNextWave()
 {
-	int numLivingEnemies = GetNumLivingEntities();
-	if (numLivingEnemies == 0)
+	m_inGameEnemiesLeft = GetNumLivingEntities();
+	if (m_inGameEnemiesLeft == 0)
 	{
 		return true;
 	}

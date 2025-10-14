@@ -97,6 +97,8 @@ public:
 	Vertex			m_attractStarVerts[NUM_ATTRACT_STAR_VERTS];
 	bool			m_isStarFadingAnimation = true;
 
+	int				m_inGameEnemiesLeft = 0;
+
 	SoundID			m_menuMusicLoop = MISSING_SOUND_ID;
 	SoundID			m_gameMusicLoop = MISSING_SOUND_ID;
 	SoundID			m_victorySound = MISSING_SOUND_ID;
@@ -142,7 +144,7 @@ protected:
 	void			RenderHealthBars() const;
 
 	int				GetNumLivingEntities() const;
-	bool			isReadyToStartNextWave() const;
+	bool			isReadyToStartNextWave();
 	void			StartNextWave();
 
 private:
