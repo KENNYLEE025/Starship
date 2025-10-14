@@ -17,8 +17,13 @@ constexpr float		WORLD_CENTER_X = WORLD_SIZE_X / 2.f;
 constexpr float		WORLD_CENTER_Y = WORLD_SIZE_Y / 2.f;
 
 //-----------------------------------------------------------------------------
-// Wave Count Configuration
+// Game Wave Configuration
 constexpr int		NUM_WAVES = 10;
+constexpr int		NUM_ASTEROIDS_PER_WAVE[NUM_WAVES] = { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20 };
+constexpr int		NUM_BEETLES_PER_WAVE[NUM_WAVES] = { 0, 15, 20, 20, 25, 15, 20, 25, 30, 35 };
+constexpr int		NUM_WASPS_PER_WAVE[NUM_WAVES] = { 0, 8, 11, 15, 20, 12, 16, 18, 20, 25 };
+constexpr int		NUM_EMBERMOTHS_PER_WAVE[NUM_WAVES] = { 3, 0, 0, 0, 0, 3, 5, 7, 9, 11 };
+
 constexpr float		ENTITY_HEALTH_INCREASE_MODIFIER = 1.2f;
 
 //-----------------------------------------------------------------------------
@@ -62,7 +67,7 @@ constexpr float		WASP_ACCELERATION = 70.f;
 
 constexpr float		EMBERMOTH_LASER_WARMUP_SECONDS = 1.0f;
 constexpr float		EMBERMOTH_FIRE_COOLDOWN_SECONDS = 2.0f;
-constexpr float		EMBERMOTH_FIRING_DURATION_SECONDS = 1.0f;
+constexpr float		EMBERMOTH_FIRING_DURATION_SECONDS = 2.0f;
 constexpr float		EMBERMOTH_LASER_AIMING_THICKNESS = 0.1f;
 constexpr float		EMBERMOTH_LASER_FIRED_MAX_THICKNESS = 1.0f;
 constexpr float		EMBERMOTH_LASER_FIRED_MIN_THICKNESS = 0.5f;
@@ -117,5 +122,5 @@ constexpr float		WASP_PHYSICS_RADIUS = 1.75f;
 
 //-------------------------------------------------------------------------------------------
 // Debug Draw Functions
-void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color);
-void DebugDrawLine(Vec2 const& start, Vec2 const& end, float thickness, Rgba8 const& color);
+void				DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color);
+void				DebugDrawLine(Vec2 const& start, Vec2 const& end, float thickness, Rgba8 const& color);

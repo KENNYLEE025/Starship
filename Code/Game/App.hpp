@@ -19,17 +19,17 @@ public:
 	App();
 	~App();
 
-	void RunFrame();
+	void	RunFrame();
 
-	void Update(float deltaSeconds);
-	void Render() const;
+	void	Update(float deltaSeconds);
+	void	Render() const;
 
-	void SetIsQuitting();
-	bool IsQuitting() const;
+	void	SetIsQuitting();
+	bool	IsQuitting() const;
 
 
-	void UpdateInputFromKeyboard(float deltaSeconds);
-	void UpdateInputFromController(float deltaSeconds);
+	void	UpdateInputFromKeyboard(float deltaSeconds);
+	void	UpdateInputFromController(float deltaSeconds);
 
 public:
 	Game*	m_game = nullptr;

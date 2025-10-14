@@ -16,9 +16,9 @@ public:
 	virtual void Render() const override;
 
 private:
-	void InitializeLocalVerts();
+	void		InitializeLocalVerts();
 
 protected:
-	Vertex m_localVerts[NUM_BEETLE_VERTS];
-	Rgba8 m_color = Rgba8(0, 125, 0, 255);
+	Vertex		m_localVerts[NUM_BEETLE_VERTS];
+	Rgba8		m_color = Rgba8(0, 125, 0, 255);
 };

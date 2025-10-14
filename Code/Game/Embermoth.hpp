@@ -30,29 +30,25 @@ public:
 	};
 
 public:
-	MOTH_STATE m_mothState = MOVING;
+	MOTH_STATE	m_mothState = MOVING;
 
-	bool m_isLaserFired = false;
-	
-	Vec2 m_laserStartPos;
-	Vec2 m_laserEndPos;
-
-	float m_laserThickness = 0.f;
+	bool		m_isLaserFired			= false;
+	float		m_laserThickness		= 0.f;
+	Vec2		m_laserStartPos;
+	Vec2		m_laserEndPos;
 
 private:
-	void InitializeLocalVerts();
+	void		InitializeLocalVerts();
 
 protected:
-	
+	Vertex		m_localVerts[NUM_EMBERMOTH_VERTS];
+	Vertex		m_laserVerts[NUM_LASER_VERTS];
 
-protected:
-	Vertex m_localVerts[NUM_EMBERMOTH_VERTS];
-	Vertex m_laserVerts[NUM_LASER_VERTS];
-	Rgba8 m_color = Rgba8(125, 0, 0, 255);
+	Rgba8		m_color					= Rgba8(125, 0, 0, 255);
 
-	float m_laserCooldownSeconds = EMBERMOTH_FIRE_COOLDOWN_SECONDS;
-	float m_aimDurationSeconds = EMBERMOTH_LASER_WARMUP_SECONDS;
-	float m_laserFiringSeconds = EMBERMOTH_FIRING_DURATION_SECONDS;
+	float		m_laserCooldownSeconds	= EMBERMOTH_FIRE_COOLDOWN_SECONDS;
+	float		m_aimDurationSeconds	= EMBERMOTH_LASER_WARMUP_SECONDS;
+	float		m_laserFiringSeconds	= EMBERMOTH_FIRING_DURATION_SECONDS;
 
 	Vec2 m_lockedAimPosition;	
 };

@@ -35,9 +35,6 @@ public:
 	Debris*			SpawnNewDebris(int index, Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds);
 	void			SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds);
 
-	int				FindEmptyAsteroidSlot();
-	int				FindEmptyBulletSlot();
-
 	Vec2			EntityRandomSpawnOffScreen(float radius);
 
 	void			CheckLastLifeLost();
@@ -110,17 +107,16 @@ public:
 	SoundID			m_enemyDeathSound = MISSING_SOUND_ID;
 	SoundID			m_playerDeathSound = MISSING_SOUND_ID;
 	SoundID			m_playerRespawnSound = MISSING_SOUND_ID;
+	SoundID			m_embermothsAimSound = MISSING_SOUND_ID;
+	SoundID			m_embermothsFireSound = MISSING_SOUND_ID;
 
 	SoundPlaybackID m_musicChannel = MISSING_SOUND_ID;
 	SoundPlaybackID m_playerShipFireChannel = MISSING_SOUND_ID;
-	SoundPlaybackID m_playerRespawnChannel = MISSING_SOUND_ID;
 	SoundPlaybackID m_victorySoundChannel = MISSING_SOUND_ID;
 
 protected:
 	void			CheckForCollisions();
 	void			CheckForEntityCollision(Entity* entityA, Entity* entityB);
-	void			HandleEntityPushBack(Entity* entityA, Entity* entityB);
-	
 	void			CheckBulletsVsAsteroidsCollision();
 	void			CheckBulletsVsBeetlesCollision();
 	void			CheckBulletsVsWaspsCollision();
@@ -131,9 +127,11 @@ protected:
 	void			CheckShipVsWaspsCollision();
 	void			CheckShipVsEmbermothsCollision();
 	void			CheckShipVsLasersCollision();
-
-	bool			DoesLaserHitPlayer(Vec2 const& laserStart, Vec2 const& laserEnd, float stepDistance, float laserThickness, Vec2 const& playerPos, float playerRadius);
+	
 	void			CheckBeetlesVsBeetlesCollision();
+
+	void			HandleEntityPushBack(Entity* entityA, Entity* entityB);
+	bool			DoesLaserHitPlayer(Vec2 const& laserStart, Vec2 const& laserEnd, float stepDistance, float laserThickness, Vec2 const& playerPos, float playerRadius);
 
 	void			UpdateEntities(float deltaSeconds);
 	void			UpdateAttractMode(float deltaSeconds);
@@ -152,8 +150,8 @@ private:
 
 	void			InitializeSounds();
 	void			InitializeCameras();
-	void			InitializeTexts();
 	void			GenerateStarFields();
 
+	void			ShutdownAudio();
 	void			ShutdownCameras();
 };

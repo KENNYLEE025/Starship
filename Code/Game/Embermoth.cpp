@@ -2,12 +2,13 @@
 
 #include "Game/App.hpp"
 #include "Game/PlayerShip.hpp"
+#include "Game/Game.hpp"
+#include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Core/Engine.hpp"
+#include "Engine/Math/AABB2.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/Vec2.hpp"
 #include "Engine/Renderer/Renderer.hpp"
-#include "Engine/Math/AABB2.hpp"
-#include "Game/Game.hpp"
 #include "Engine/Renderer/Camera.hpp"
 
 //-------------------------------------------------------------------------
@@ -39,6 +40,7 @@ void Embermoth::Update(float deltaSeconds)
 	if (m_mothState == MOTH_STATE::MOVING)
 	{
 		m_isLaserFired = false;
+
 		//Keep locking orienting to player ship
 		if (m_game->m_playerShip && !m_game->m_playerShip->m_isDead)
 		{
@@ -58,7 +60,9 @@ void Embermoth::Update(float deltaSeconds)
 
 		if (m_laserCooldownSeconds < 0.f && m_game->m_playerShip && !m_game->m_playerShip->m_isDead)
 		{
+			g_engine->m_audio->StartSound(m_game->m_embermothsAimSound, false, 0.25f, 0.0f, 1.0f, false);
 			m_mothState = AIMING;
+			
 			m_laserCooldownSeconds = 2.0f;
 			if (m_game->m_playerShip)
 			{
@@ -84,6 +88,7 @@ void Embermoth::Update(float deltaSeconds)
 
 		if (m_aimDurationSeconds < 0.f)
 		{
+			g_engine->m_audio->StartSound(m_game->m_embermothsFireSound, false, 0.25f, 0.0f, 1.0f, false);
 			m_mothState = FIRING;
 			m_aimDurationSeconds = 1.0f;
 		}
@@ -224,8 +229,6 @@ void Embermoth::InitializeLocalVerts()
 	m_localVerts[27].m_position = Vec3(0.25f, -0.375f, 0.f);
 	m_localVerts[28].m_position = Vec3(0.75f, -1.875f, 0.f);
 	m_localVerts[29].m_position = Vec3(0.5f, -0.375f, 0.f);
-
-
 
 	for (int vertIndex = 0; vertIndex < NUM_EMBERMOTH_VERTS; vertIndex++)
 	{

@@ -1,8 +1,6 @@
 Kenny Lee - Starship Readme
 
 ToDo
-Refactor playerRespawn soundID (should only be played, not stored in SoundChannelID)
-
 Randomize velocity and acceleration for enemies and asteroids
 Integrate sound effects for laser chargeup and firing
 

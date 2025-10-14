@@ -123,5 +123,4 @@ void Wasp::InitializeLocalVerts()
 	{	
 		m_localVerts[vertIndex].m_color = m_color;
 	}
-
 }

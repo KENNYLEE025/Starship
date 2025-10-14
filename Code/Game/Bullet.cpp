@@ -5,7 +5,7 @@
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 
-//TODO: UNCOMMENT AFTER FUNCTIONALITY WORKS
+//-------------------------------------------------------------------------
 Bullet::Bullet(Game* owner, Vec2 const& startPos)
 	: Entity(owner, startPos, m_velocity)
 {
@@ -19,10 +19,12 @@ Bullet::Bullet(Game* owner, Vec2 const& startPos)
 	CalculateCosmeticPhysicsRadii(NUM_BULLET_VERTS, m_localVerts);
 }
 
+//-------------------------------------------------------------------------
 Bullet::~Bullet()
 {
 }
 
+//-------------------------------------------------------------------------
 void Bullet::Die()
 {
 	m_isDead = true; 
@@ -35,6 +37,7 @@ void Bullet::Die()
 	}
 }
 
+//-------------------------------------------------------------------------
 void Bullet::Update(float deltaSeconds)
 {
 	Entity::Update(deltaSeconds);
@@ -51,6 +54,7 @@ void Bullet::Update(float deltaSeconds)
 	}
 }
 
+//-------------------------------------------------------------------------
 void Bullet::Render() const
 {
 	Vertex tempWorldVerts[NUM_BULLET_VERTS];
@@ -63,6 +67,7 @@ void Bullet::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_BULLET_VERTS, tempWorldVerts);
 }
 
+//-------------------------------------------------------------------------
 void Bullet::InitializeLocalVerts()
 {
 	// Vertex 0: Head of bullet

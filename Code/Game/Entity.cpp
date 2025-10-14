@@ -37,6 +37,7 @@ void Entity::TakeDamage(int damage)
 	}
 }
 
+//-------------------------------------------------------------------------
 void Entity::IncreaseMaxHealthPerRound()
 {
 	if (m_game->m_waveNumber > 1)
@@ -71,6 +72,7 @@ void Entity::DebugRender() const
 	DebugDrawLine(m_position, green_end, 0.2f, Rgba8(255, 0, 0, 255));
 }
 
+//-------------------------------------------------------------------------
 void Entity::RenderHealthBars() const
 {
 	float healthFraction = static_cast<float>(m_health) / static_cast<float>(m_maxHealth);
@@ -103,6 +105,8 @@ void Entity::CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts)
 	m_cosmeticRadius = cosmeticRadius;
 	m_physicsRadius = cosmeticRadius * 0.7f;
 }//-------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------
 bool Entity::IsOffscreen() const
 {
 	if (m_position.x > WORLD_SIZE_X + m_cosmeticRadius)	// If it goes off right side of the screen

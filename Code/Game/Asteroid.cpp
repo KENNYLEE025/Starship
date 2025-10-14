@@ -1,4 +1,5 @@
 #include "Game/Asteroid.hpp"
+
 #include "Game/GameCommon.hpp"
 
 //-------------------------------------------------------------------------

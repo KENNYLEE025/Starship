@@ -19,7 +19,6 @@ Debris::Debris(Game* owner, Vec2 const& startPos, Vec2 const& velocity, float ra
 	, m_radius(radius)
 	, m_color(color)
 {
-
 	for (int vertIndex = 0; vertIndex < DEBRIS_NUM_VERTS; vertIndex++)
 	{
 		float angle = g_rng->RollRandomFloatInRange(0.f, 360.f);

@@ -103,7 +103,6 @@ void PlayerShip::Render() const
 		tempFlameVerts[1] = m_flameLocalVerts[1];
 		tempFlameVerts[2] = m_flameLocalVerts[2];
 		
-		//TODO: RNG Fire trail
 		float flameMagnitudeByInput = g_engine->m_input->GetController(0).GetLeftJoystick().GetMagnitude();
 		if (flameMagnitudeByInput != 0.f)
 		{

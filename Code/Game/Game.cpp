@@ -4,31 +4,29 @@
 #include "Game/Asteroid.hpp"
 #include "Game/Beetle.hpp"
 #include "Game/Bullet.hpp"
+#include "Game/Embermoth.hpp"
 #include "Game/Debris.hpp"
 #include "Game/PlayerShip.hpp"
 #include "Game/PulsingIcon.hpp"
-#include "Game/StarshipStates.hpp"
 #include "Game/ShipIcon.hpp"
+#include "Game/StarshipStates.hpp"
 #include "Game/Wasp.hpp"
 #include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Core/Rgba8.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 #include "Engine/Input/InputSystem.hpp"
-#include "Engine/Audio/AudioSystem.hpp"
-#include "Engine/Renderer/Camera.hpp"
-#include "Engine/Renderer/Renderer.hpp"
+#include "Engine/Math/AABB2.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Math/Vec2.hpp"
+#include "Engine/Renderer/Camera.hpp"
+#include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Renderer/SimpleTriangleFont.hpp"
-#include "Game/Embermoth.hpp"
-#include "Engine/Math/AABB2.hpp"
 
 //-------------------------------------------------------------------------
 Game::Game()
 {
-	InitializeTexts();
 	InitializeSounds();
 	InitializeCameras();
 	GenerateStarFields();
@@ -38,19 +36,9 @@ Game::Game()
 //-------------------------------------------------------------------------
 Game::~Game()
 {
-	if (m_musicChannel != MISSING_SOUND_ID)
-	{
-		g_engine->m_audio->StopSound(m_musicChannel);
-	}
-	
+	ShutdownAudio();
 	ShutdownCameras();
 	DeleteEntities();
-}
-
-//-------------------------------------------------------------------------
-void Game::InitializeTexts()
-{
-	
 }
 
 //-------------------------------------------------------------------------
@@ -78,6 +66,15 @@ void Game::InitializeSounds()
 	m_bulletEnemyDamageSound	= g_engine->m_audio->CreateOrGetSound("Data/Audio/entityHit.wav");
 	m_embermothsAimSound		= g_engine->m_audio->CreateOrGetSound("Data/Audio/embermothAimSound.mp3");
 	m_embermothsFireSound		= g_engine->m_audio->CreateOrGetSound("Data/Audio/embermothFireSound.mp3");
+}
+
+//-------------------------------------------------------------------------
+void Game::ShutdownAudio()
+{
+	if (m_musicChannel != MISSING_SOUND_ID)
+	{
+		g_engine->m_audio->StopSound(m_musicChannel);
+	}
 }
 
 //-------------------------------------------------------------------------
@@ -138,7 +135,6 @@ void Game::GenerateStarFields()
 		vertexOneL2.m_color = Rgba8(127, 127, 127, 255);
 		vertexTwoL2.m_color = Rgba8(127, 127, 127, 255);
 		vertexThreeL2.m_color = Rgba8(127, 127, 127, 255);
-
 	}
 }
 
@@ -175,6 +171,7 @@ Bullet* Game::SpawnBullet(Vec2 const& pos, float forwardDegrees)
 			return bullet;
 		}
 	}
+
 	ERROR_RECOVERABLE("Cannot spawn a new bullet; all slots are full!");
 	return nullptr;
 }
@@ -222,6 +219,7 @@ Embermoth* Game::SpawnNewEmbermoth()
 			return embermoth;
 		}
 	}
+
 	ERROR_RECOVERABLE("Cannot spawn a new embermoth; all slots are full!");
 	return nullptr;
 }
@@ -244,6 +242,7 @@ Wasp* Game::SpawnNewWasp()
 			return wasp;
 		}
 	}
+
 	ERROR_RECOVERABLE("Cannot spawn a new wasp; all slots are full!");
 	return nullptr;
 }
@@ -257,6 +256,7 @@ Debris* Game::SpawnNewDebris(int debrisIndex, Vec2 const& pos, Vec2 const& veloc
 		debris = new Debris(this, pos, velocity, radius, color, lifetimeSeconds);
 		return debris;
 	}
+
 	ERROR_RECOVERABLE("Cannot spawn a new debris; all slots are full!");
 	return nullptr;
 }
@@ -308,30 +308,9 @@ Asteroid* Game::SpawnRandomAsteroid()
 			return asteroid;
 		}
 	} 
+
 	ERROR_RECOVERABLE("Cannot spawn a new asteroid; all slots are full!");
 	return nullptr;
-}
-
-//-------------------------------------------------------------------------
-int Game::FindEmptyAsteroidSlot()
-{
-	for (int i = 0; i < MAX_ASTEROIDS; i++)
-	{
-		if (!m_asteroids[i])
-			return i;
-	}
-	return -1;
-}
-
-//-------------------------------------------------------------------------
-int Game::FindEmptyBulletSlot()
-{
-	for (int i = 0; i < MAX_BULLETS; i++)
-	{
-		if (!m_bullets[i])
-			return i;
-	}
-	return -1;
 }
 
 //-------------------------------------------------------------------------
@@ -573,52 +552,56 @@ void Game::DeleteEntities()
 		delete m_playerShip;
 		m_playerShip = nullptr;
 	}
-	for (int i = 0; i < MAX_ASTEROIDS; i++)
+
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
-		if (m_asteroids[i])
+		if (m_asteroids[asteroidIndex])
 		{
-			delete m_asteroids[i];
-			m_asteroids[i] = nullptr;
-		}
-	}
-	for (int i = 0; i < MAX_BULLETS; i++)
-	{
-		if (m_bullets[i])
-		{
-			delete m_bullets[i];
-			m_bullets[i] = nullptr;
-		}
-	}
-	for (int i = 0; i < MAX_BEETLES; i++)
-	{
-		if (m_beetles[i])
-		{
-			delete m_beetles[i];
-			m_beetles[i] = nullptr;
-		}
-	}
-	for (int i = 0; i < MAX_DEBRIS; i++)
-	{
-		if (m_debris[i])
-		{
-			delete m_debris[i];
-			m_debris[i] = nullptr;
+			delete m_asteroids[asteroidIndex];
+			m_asteroids[asteroidIndex] = nullptr;
 		}
 	}
 
-	for (int i = 0; i < MAX_EMBERMOTHS; i++) {
-		if (m_embermoths[i]) {
-			delete m_embermoths[i];
-			m_embermoths[i] = nullptr;
+	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
+	{
+		if (m_bullets[bulletIndex])
+		{
+			delete m_bullets[bulletIndex];
+			m_bullets[bulletIndex] = nullptr;
 		}
 	}
 
-	for (int i = 0; i < MAX_WASPS; i++)
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
 	{
-		if (m_wasps[i])
+		if (m_beetles[beetleIndex])
 		{
-			delete m_wasps[i];
-			m_wasps[i] = nullptr;
+			delete m_beetles[beetleIndex];
+			m_beetles[beetleIndex] = nullptr;
+		}
+	}
+
+	for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
+	{
+		if (m_debris[debrisIndex])
+		{
+			delete m_debris[debrisIndex];
+			m_debris[debrisIndex] = nullptr;
+		}
+	}
+
+	for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++) {
+		if (m_embermoths[embermothIndex]) {
+			delete m_embermoths[embermothIndex];
+			m_embermoths[embermothIndex] = nullptr;
+		}
+	}
+
+	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+	{
+		if (m_wasps[waspIndex])
+		{
+			delete m_wasps[waspIndex];
+			m_wasps[waspIndex] = nullptr;
 		}
 	}
 }
@@ -690,7 +673,6 @@ void Game::UpdateCameras(float deltaSeconds)
 	m_screenCamera->SetOrthoView(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
 	m_playerViewCamera->SetOrthoView(viewMins, viewMaxs);
 	
-	//TODO: 
 	if (m_isPlayerDeathScreenShaking)
 	{
 		ScreenShake(m_shakeTimer, PLAYER_DEATH_SCREEN_SHAKE_DURATION, PLAYER_DEATH_SCREEN_SHAKE_AMOUNT);
@@ -709,9 +691,8 @@ void Game::ScreenShake(float timer, float const& screenShakeDuration, float cons
 	float updatedScreenShake = screenShakeScale - RangeMapClamped(timer, 0.f, screenShakeDuration, 0.f, screenShakeScale);
 	float shakeX = g_rng->RollRandomFloatInRange(-updatedScreenShake, updatedScreenShake);
 	float shakeY = g_rng->RollRandomFloatInRange(-updatedScreenShake, updatedScreenShake);
-	m_playerViewCamera->Translate2D(Vec2(shakeX, shakeY));
-
 	
+	m_playerViewCamera->Translate2D(Vec2(shakeX, shakeY));
 }
 
 //-------------------------------------------------------------------------
@@ -719,81 +700,82 @@ void Game::UpdateEntities(float deltaSeconds)
 {
 	m_playerShip->Update(deltaSeconds);
 
-	for (int i = 0; i < MAX_ASTEROIDS; i++)
+	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
-		if (m_asteroids[i] != nullptr)
+		if (m_asteroids[asteroidIndex] != nullptr)
 		{
-			m_asteroids[i]->Update(deltaSeconds);
-			if (m_asteroids[i] && m_asteroids[i]->m_isDead)
+			m_asteroids[asteroidIndex]->Update(deltaSeconds);
+			if (m_asteroids[asteroidIndex] && m_asteroids[asteroidIndex]->m_isDead)
 			{
-				delete m_asteroids[i];
-				m_asteroids[i] = nullptr;
+				delete m_asteroids[asteroidIndex];
+				m_asteroids[asteroidIndex] = nullptr;
 			}
 		}
 	}
 
-	for (int i = 0; i < MAX_BULLETS; i++)
+	for (int bulletIndex = 0; bulletIndex < MAX_BULLETS; bulletIndex++)
 	{
-		if (m_bullets[i] != nullptr)
+		if (m_bullets[bulletIndex] != nullptr)
 		{
-			m_bullets[i]->Update(deltaSeconds);
-			if (m_bullets[i] && m_bullets[i]->m_isDead)
+			m_bullets[bulletIndex]->Update(deltaSeconds);
+			if (m_bullets[bulletIndex] && m_bullets[bulletIndex]->m_isDead)
 			{
-				delete m_bullets[i];
-				m_bullets[i] = nullptr;
+				delete m_bullets[bulletIndex];
+				m_bullets[bulletIndex] = nullptr;
 			}
 		}
 	}
 
-	for (int i = 0; i < MAX_BEETLES; i++)
+	for (int beetleIndex = 0; beetleIndex < MAX_BEETLES; beetleIndex++)
 	{
-		if (m_beetles[i] != nullptr)
+		if (m_beetles[beetleIndex] != nullptr)
 		{
-			m_beetles[i]->Update(deltaSeconds);
-			if (m_beetles[i] && m_beetles[i]->m_isDead)
+			m_beetles[beetleIndex]->Update(deltaSeconds);
+			if (m_beetles[beetleIndex] && m_beetles[beetleIndex]->m_isDead)
 			{
-				delete m_beetles[i];
-				m_beetles[i] = nullptr;
+				delete m_beetles[beetleIndex];
+				m_beetles[beetleIndex] = nullptr;
 			}
 		}
 	}
 
-	for (int i = 0; i < MAX_EMBERMOTHS; i++)
+	for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
 	{
-		if (m_embermoths[i] != nullptr)
+		if (m_debris[debrisIndex] != nullptr)
 		{
-			m_embermoths[i]->Update(deltaSeconds);
-			if (m_embermoths[i] && m_embermoths[i]->m_isDead)
+			m_debris[debrisIndex]->Update(deltaSeconds);
+			if (m_debris[debrisIndex]->m_isDead)
 			{
-				delete m_embermoths[i];
-				m_embermoths[i] = nullptr;
-			}
-		}
-	}
-
-	for (int i = 0; i < MAX_WASPS; i++)
-	{
-		if (m_wasps[i] != nullptr)
-		{
-			m_wasps[i]->Update(deltaSeconds);
-			if (m_wasps[i] && m_wasps[i]->m_isDead)
-			{
-				delete m_wasps[i];
-				m_wasps[i] = nullptr;
-			}
-		}
-	}
-	for (int i = 0; i < MAX_DEBRIS; i++)
-	{
-		if (m_debris[i] != nullptr)
-		{
-			m_debris[i]->Update(deltaSeconds);
-			if (m_debris[i]->m_isDead)
-			{
-				delete m_debris[i];
-				m_debris[i] = nullptr;
+				delete m_debris[debrisIndex];
+				m_debris[debrisIndex] = nullptr;
 			}		
 		}		
+	}
+
+	for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++)
+	{
+		if (m_embermoths[embermothIndex] != nullptr)
+		{
+			m_embermoths[embermothIndex]->Update(deltaSeconds);
+			if (m_embermoths[embermothIndex] && m_embermoths[embermothIndex]->m_isDead)
+			{
+				delete m_embermoths[embermothIndex];
+				m_embermoths[embermothIndex] = nullptr;
+			}
+		}
+	}
+
+	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
+	{
+		if (m_wasps[waspIndex] != nullptr)
+		{
+			m_wasps[waspIndex]->Update(deltaSeconds);
+			if (m_wasps[waspIndex] && m_wasps[waspIndex]->m_isDead)
+			{
+				delete m_wasps[waspIndex];
+				m_wasps[waspIndex] = nullptr;
+			}
+		}
 	}
 
 	CheckLastLifeLost();
@@ -802,7 +784,6 @@ void Game::UpdateEntities(float deltaSeconds)
 //-------------------------------------------------------------------------
 void Game::UpdateInputFromKeyboard([[maybe_unused]] float deltaSeconds)
 {
-
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_F1))
 	{
 		g_debugDraw = !g_debugDraw;
@@ -938,11 +919,8 @@ void Game::Render() const
 		DebugDrawLine(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, 0.f), 4.f, Rgba8(255, 0, 255, 255));
 		DebugDrawLine(Vec2(0.f, WORLD_SIZE_Y), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
 		DebugDrawLine(Vec2(WORLD_SIZE_X, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
-
-
-		// ---------------------------------------------------------
-		// Render player ship to entity line(s)
-		// ---------------------------------------------------------
+		
+		// Render playership lines to entity, entity's forward and perpendicular line based on orientation, and yellow velocity lines
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 		{
 			Asteroid const* asteroid = m_asteroids[asteroidIndex];
@@ -975,7 +953,6 @@ void Game::Render() const
 				DebugDrawLine(beetle->m_position, beetle->m_position + beetle->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
-		
 
 		for (int embermothIndex = 0; embermothIndex < MAX_EMBERMOTHS; embermothIndex++)
 		{
@@ -1008,13 +985,13 @@ void Game::Render() const
 				DebugDrawLine(debris->m_position, debris->m_position + debris->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 			}
 		}
+
 		m_playerShip->DebugRender();
 		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
 	}
 
 	g_engine->m_renderer->EndCamera(*m_playerViewCamera);
 
-	//---------------
 	//UI DRAW
 	g_engine->m_renderer->BeginCamera(*m_screenCamera);
 	RenderUI();
@@ -1189,7 +1166,6 @@ void Game::RenderUI() const
 //-------------------------------------------------------------------------
 void Game::RenderAttractMode() const
 {
-
 	g_engine->m_renderer->BeginCamera(*m_screenCamera);
 
 	// If we are at the last frame of the gameplay, do not render attraction mode just yet;
@@ -1234,14 +1210,6 @@ void Game::RenderAttractMode() const
 int Game::GetNumLivingEntities() const
 {
 	int numLivingEntities = 0;
-	/*for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
-	{
-		Asteroid* asteroid = m_asteroids[asteroidIndex];
-		if (IsAlive(asteroid))
-		{
-			++numLivingEntities;
-		}
-	}*/
 
 	for (int waspIndex = 0; waspIndex < MAX_WASPS; waspIndex++)
 	{
@@ -1388,7 +1356,6 @@ void Game::StartNextWave()
 		g_engine->m_audio->StartSound(m_newWaveSound, false, 2.0f, 1.0f, 1.0f, false);
 	}
 
-	//TODO - Move this to somewhere else
 	m_canPlayVictorySound = true;
 }
 
@@ -1425,6 +1392,7 @@ void Game::UpdateWaves()
 				m_victorySoundChannel = g_engine->m_audio->StartSound(m_victorySound, false, 1.5f, 0.0f, 1.0f, false);
 				m_canPlayVictorySound = false;
 			}
+
 			bool emptyDebrisArray = true;
 			for (int debrisIndex = 0; debrisIndex < MAX_DEBRIS; debrisIndex++)
 			{

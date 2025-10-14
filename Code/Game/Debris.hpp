@@ -17,15 +17,15 @@ public:
 	virtual void Die() override { m_isDead = true; m_isGarbage = true; };
 
 public:
-	float m_lifespanSeconds = 2.f;
-	Rgba8 m_color;
+	float		 m_lifespanSeconds = 2.f;
+	Rgba8		 m_color;
 
 private:
-	void InitializeLocalVerts();
+	void		 InitializeLocalVerts();
 
 protected:
-	Vertex m_localVerts[DEBRIS_NUM_VERTS];
+	Vertex		 m_localVerts[DEBRIS_NUM_VERTS];
 	
-	float m_radius = 1.f;
-	float m_lifetimeSeconds = 2.0f;
+	float		 m_radius = 1.f;
+	float		 m_lifetimeSeconds = 2.0f;
 };

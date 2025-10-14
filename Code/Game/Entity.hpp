@@ -18,34 +18,33 @@ public:
 	virtual void DebugRender() const;
 	virtual void RenderHealthBars() const;
 
-	void CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts);
+	void		CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts);
 	
-	bool IsOffscreen() const;
-	bool IsAlive() const;
+	bool		IsOffscreen() const;
+	bool		IsAlive() const;
 	
-	void WrapPositionWithinScreen(Vec2& position, float cosmeticRadius);
+	void		WrapPositionWithinScreen(Vec2& position, float cosmeticRadius);
 
-	Vec2 GetForwardNormal() const;
+	Vec2		GetForwardNormal() const;
 
 public:
-	Game*	m_game						= nullptr;
-	Vec2	m_position;
-	Vec2	m_velocity;
+	Game*		m_game						= nullptr;
+	Vec2		m_position;
+	Vec2		m_velocity;
 	
-	float	m_orientationDegrees		= 0.f;		//Counter-clockwise from +X/East
-	float	m_angularVelocityDegrees	= 0.f;
+	float		m_orientationDegrees		= 0.f;		//Counter-clockwise from +X/East
+	float		m_angularVelocityDegrees	= 0.f;
 	
-	float	m_physicsRadius				= 5.f;
-	float	m_cosmeticRadius			= 10.f;
+	float		m_physicsRadius				= 5.f;
+	float		m_cosmeticRadius			= 10.f;
 	
-	int		m_health					= 1;
-	int		m_maxHealth					= 1;
-	int		m_previousMaxHealth			= 1;
-	int		m_damage					= 1;
-	bool	m_isDead					= false;
-	bool	m_isGarbage					= false;
+	int			m_health					= 1;
+	int			m_maxHealth					= 1;
+	int			m_previousMaxHealth			= 1;
+	int			m_damage					= 1;
+	bool		m_isDead					= false;
+	bool		m_isGarbage					= false;
 
-	float	m_ageSeconds				= 0.f;
-	Vertex	m_healthLocalVerts;
-
+	float		m_ageSeconds				= 0.f;
+	Vertex		m_healthLocalVerts;
 };
