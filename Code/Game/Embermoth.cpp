@@ -237,22 +237,22 @@ void Embermoth::InitializeLocalVerts()
 		Vec3 const& pos = m_localVerts[vertIndex].m_position;
 		Rgba8 color;
 
-		// --- Coordinate Helpers ---
+		// Coordinate helpers
 		float absX = fabsf(pos.x);
 		float absY = fabsf(pos.y);
+			
+		// Region boundaries
+		float coreLimitX = 0.4f;		// body width limit
+		float innerWingMinX = 0.4f;		// start of inner wings
+		float innerWingMaxX = 1.25f;	// end of inner wings
+		float outerWingMinX = 1.25f;	// start of outer wings
+		float outerWingMaxX = 2.5f;		// end of outer wings
+		float tailMinX = -1.9f;			// tail tip
+		float tailMaxX = -0.4f;			// where tail meets body
+		float antennaMinY = 0.4f;		// where antenna starts
+		float antennaMaxY = 1.9f;		// antenna tip height
 
-		// --- Region Boundaries ---
-		float coreLimitX = 0.4f;    // body width limit
-		float innerWingMinX = 0.4f;    // start of inner wings
-		float innerWingMaxX = 1.25f;   // end of inner wings
-		float outerWingMinX = 1.25f;   // start of outer wings
-		float outerWingMaxX = 2.5f;    // end of outer wings
-		float tailMinX = -1.9f;   // tail tip
-		float tailMaxX = -0.4f;   // where tail meets body
-		float antennaMinY = 0.4f;    // where antenna starts
-		float antennaMaxY = 1.9f;    // antenna tip height
-
-		// --- CORE (central molten body) ---
+		// Core
 		if (absX <= coreLimitX)
 		{
 			float interpolationFactor = RangeMapClamped(absY, 0.f, coreLimitX, 0.f, 1.f);
@@ -267,7 +267,7 @@ void Embermoth::InitializeLocalVerts()
 		}
 
 
-		// --- INNER WINGS ---
+		// Inner wings
 		else if (absX > innerWingMinX && absX <= innerWingMaxX)
 		{
 			float interpolationFactor = RangeMapClamped(absX, innerWingMinX, innerWingMaxX, 0.f, 1.f);
@@ -281,7 +281,7 @@ void Embermoth::InitializeLocalVerts()
 				255);
 		}
 
-		// --- OUTER WINGS ---
+		// Outer rings
 		else if (absX > outerWingMinX && absX <= outerWingMaxX)
 		{
 			float interpolationFactor = RangeMapClamped(absX, outerWingMinX, outerWingMaxX, 0.f, 1.f);
@@ -295,7 +295,7 @@ void Embermoth::InitializeLocalVerts()
 				255);
 		}
 
-		// --- TAIL ---
+		// Tail
 		else if (pos.x < tailMaxX && pos.x >= tailMinX)
 		{
 			float interpolationFactor = RangeMapClamped(pos.x, tailMaxX, tailMinX, 0.f, 1.f);
@@ -309,7 +309,7 @@ void Embermoth::InitializeLocalVerts()
 				255);
 		}
 
-		// --- ANTENNAE ---
+		// Antennae
 		else if (absY > antennaMinY && absY <= antennaMaxY)
 		{
 			float interpolationFactor = RangeMapClamped(absY, antennaMinY, antennaMaxY, 0.f, 1.f);
@@ -323,7 +323,7 @@ void Embermoth::InitializeLocalVerts()
 				255);
 		}
 
-		// --- FALLBACK ---
+		// Default
 		else
 		{
 			color = Rgba8(80, 0, 0, 255);

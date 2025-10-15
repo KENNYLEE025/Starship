@@ -130,20 +130,17 @@ void Beetle::InitializeLocalVerts()
 	{
 		Vec3 const& pos = m_localVerts[vertIndex].m_position;
 
-		// Gradient factor based on X position (front-to-back)
 		float interpolationFactor = RangeMapClamped(pos.x, 1.5f, -2.f, 0.f, 1.f);
 
 		// Front = bright green, Back = dark olive
 		Rgba8 frontColor = Rgba8(50, 255, 50, 255);
 		Rgba8 backColor = Rgba8(0, 60, 0, 255);
 
-		// Interpolate between front and back
 		unsigned char r = (unsigned char)Interpolate((float)frontColor.r, (float)backColor.r, interpolationFactor);
 		unsigned char g = (unsigned char)Interpolate((float)frontColor.g, (float)backColor.g, interpolationFactor);
 		unsigned char b = (unsigned char)Interpolate((float)frontColor.b, (float)backColor.b, interpolationFactor);
 		unsigned char a = 255;
 
-		// Darken legs (outside body range)
 		if (pos.x > 0.5f || pos.x < -0.5f)
 		{
 			r = (unsigned char)(r * 0.6f);
