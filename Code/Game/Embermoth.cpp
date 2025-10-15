@@ -230,10 +230,106 @@ void Embermoth::InitializeLocalVerts()
 	m_localVerts[27].m_position = Vec3(0.25f, -0.375f, 0.f);
 	m_localVerts[28].m_position = Vec3(0.75f, -1.875f, 0.f);
 	m_localVerts[29].m_position = Vec3(0.5f, -0.375f, 0.f);
-
+	
+	
 	for (int vertIndex = 0; vertIndex < NUM_EMBERMOTH_VERTS; vertIndex++)
 	{
-		m_localVerts[vertIndex].m_color = m_color;
+		Vec3 const& pos = m_localVerts[vertIndex].m_position;
+		Rgba8 color;
+
+		// --- Coordinate Helpers ---
+		float absX = fabsf(pos.x);
+		float absY = fabsf(pos.y);
+
+		// --- Region Boundaries ---
+		float coreLimitX = 0.4f;    // body width limit
+		float innerWingMinX = 0.4f;    // start of inner wings
+		float innerWingMaxX = 1.25f;   // end of inner wings
+		float outerWingMinX = 1.25f;   // start of outer wings
+		float outerWingMaxX = 2.5f;    // end of outer wings
+		float tailMinX = -1.9f;   // tail tip
+		float tailMaxX = -0.4f;   // where tail meets body
+		float antennaMinY = 0.4f;    // where antenna starts
+		float antennaMaxY = 1.9f;    // antenna tip height
+
+		// --- CORE (central molten body) ---
+		if (absX <= coreLimitX)
+		{
+			float interpolationFactor = RangeMapClamped(absY, 0.f, coreLimitX, 0.f, 1.f);
+			Rgba8 innerColor(255, 150, 50, 255);  // bright molten orange
+			Rgba8 outerColor(150, 0, 0, 255);     // deep crimson
+
+			color = Rgba8(
+				(unsigned char)Interpolate(innerColor.r, outerColor.r, interpolationFactor),
+				(unsigned char)Interpolate(innerColor.g, outerColor.g, interpolationFactor),
+				(unsigned char)Interpolate(innerColor.b, outerColor.b, interpolationFactor),
+				255);
+		}
+
+
+		// --- INNER WINGS ---
+		else if (absX > innerWingMinX && absX <= innerWingMaxX)
+		{
+			float interpolationFactor = RangeMapClamped(absX, innerWingMinX, innerWingMaxX, 0.f, 1.f);
+			Rgba8 glowOrange(255, 100, 0, 255);
+			Rgba8 emberRed(120, 0, 0, 255);
+
+			color = Rgba8(
+				(unsigned char)Interpolate(glowOrange.r, emberRed.r, interpolationFactor),
+				(unsigned char)Interpolate(glowOrange.g, emberRed.g, interpolationFactor),
+				(unsigned char)Interpolate(glowOrange.b, emberRed.b, interpolationFactor),
+				255);
+		}
+
+		// --- OUTER WINGS ---
+		else if (absX > outerWingMinX && absX <= outerWingMaxX)
+		{
+			float interpolationFactor = RangeMapClamped(absX, outerWingMinX, outerWingMaxX, 0.f, 1.f);
+			Rgba8 emberRed(120, 0, 0, 255);
+			Rgba8 smokyBlack(10, 10, 10, 255);
+
+			color = Rgba8(
+				(unsigned char)Interpolate(emberRed.r, smokyBlack.r, interpolationFactor),
+				(unsigned char)Interpolate(emberRed.g, smokyBlack.g, interpolationFactor),
+				(unsigned char)Interpolate(emberRed.b, smokyBlack.b, interpolationFactor),
+				255);
+		}
+
+		// --- TAIL ---
+		else if (pos.x < tailMaxX && pos.x >= tailMinX)
+		{
+			float interpolationFactor = RangeMapClamped(pos.x, tailMaxX, tailMinX, 0.f, 1.f);
+			Rgba8 darkRed(100, 0, 0, 255);
+			Rgba8 smokyBlack(10, 10, 10, 255);
+
+			color = Rgba8(
+				(unsigned char)Interpolate(darkRed.r, smokyBlack.r, interpolationFactor),
+				(unsigned char)Interpolate(darkRed.g, smokyBlack.g, interpolationFactor),
+				(unsigned char)Interpolate(darkRed.b, smokyBlack.b, interpolationFactor),
+				255);
+		}
+
+		// --- ANTENNAE ---
+		else if (absY > antennaMinY && absY <= antennaMaxY)
+		{
+			float interpolationFactor = RangeMapClamped(absY, antennaMinY, antennaMaxY, 0.f, 1.f);
+			Rgba8 rootColor(255, 60, 0, 255);   // glowing red-orange base
+			Rgba8 tipColor(255, 140, 40, 255);  // bright orange tip
+
+			color = Rgba8(
+				(unsigned char)Interpolate(rootColor.r, tipColor.r, interpolationFactor),
+				(unsigned char)Interpolate(rootColor.g, tipColor.g, interpolationFactor),
+				(unsigned char)Interpolate(rootColor.b, tipColor.b, interpolationFactor),
+				255);
+		}
+
+		// --- FALLBACK ---
+		else
+		{
+			color = Rgba8(80, 0, 0, 255);
+		}
+
+		m_localVerts[vertIndex].m_color = color;
 	}
 }
 
