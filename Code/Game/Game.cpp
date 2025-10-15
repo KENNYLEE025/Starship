@@ -365,6 +365,7 @@ void Game::CheckForCollisions()
 	CheckBeetlesVsBeetlesCollision();
 	CheckWaspsVsWaspsCollision();
 	CheckEmbermothsVsEmberMothsCollision();
+	CheckAsteroidsVsAsteroidsCollision();
 }
 
 //-------------------------------------------------------------------------
@@ -456,6 +457,34 @@ void Game::CheckBeetlesVsBeetlesCollision()
 	}
 }
 
+//-------------------------------------------------------------------------
+void Game::CheckAsteroidsVsAsteroidsCollision()
+{
+	for (int asteroidIndexOne = 0; asteroidIndexOne < MAX_ASTEROIDS; asteroidIndexOne++)
+	{
+		for (int asteroidIndexTwo = 0; asteroidIndexTwo < MAX_ASTEROIDS; asteroidIndexTwo++)
+		{
+			HandleEntityReflection(m_asteroids[asteroidIndexOne], m_asteroids[asteroidIndexTwo]);
+		}
+	}
+}
+
+//-------------------------------------------------------------------------
+void Game::HandleEntityReflection(Entity* entityA, Entity* entityB)
+{
+	if (!IsAlive(entityA) || !IsAlive(entityB))
+	{
+		return;
+	}
+	if (!DoDiscsOverlap(entityA->m_position, entityA->m_physicsRadius, entityB->m_position, entityB->m_physicsRadius))
+	{
+		return;
+	}
+	PushDiscsOutOfEachOther2D(entityA->m_position, entityA->m_cosmeticRadius, entityB->m_position, entityB->m_cosmeticRadius);
+	entityA->m_velocity.Reflect(entityB->m_velocity.GetNormalized());
+	entityB->m_velocity.Reflect(entityA->m_velocity.GetNormalized());
+
+}
 //-------------------------------------------------------------------------
 void Game::HandleEntityPushBack(Entity* entityA, Entity* entityB)
 {
