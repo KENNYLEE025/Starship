@@ -97,9 +97,9 @@ void Entity::CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts)
 {
 	float cosmeticRadius = 0.f;
 	float currentVertexRadius;
-	for (int debrisIndex = 0; debrisIndex < numVerts; debrisIndex++)
+	for (int localVertIndex = 0; localVertIndex < numVerts; localVertIndex++)
 	{
-		currentVertexRadius = GetDistance2D(Vec2(0.f, 0.f), Vec2(m_localVerts[debrisIndex].m_position.x, m_localVerts[debrisIndex].m_position.y));
+		currentVertexRadius = GetDistance2D(Vec2(0.f, 0.f), Vec2(m_localVerts[localVertIndex].m_position.x, m_localVerts[localVertIndex].m_position.y));
 		if (currentVertexRadius > cosmeticRadius)
 		{
 			cosmeticRadius = currentVertexRadius;
@@ -107,7 +107,7 @@ void Entity::CalculateCosmeticPhysicsRadii(int numVerts, Vertex* m_localVerts)
 	}
 	m_cosmeticRadius = cosmeticRadius;
 	m_physicsRadius = cosmeticRadius * 0.7f;
-}//-------------------------------------------------------------------------
+}
 
 //-------------------------------------------------------------------------
 bool Entity::IsOffscreen() const
