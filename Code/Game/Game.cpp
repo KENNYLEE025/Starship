@@ -540,8 +540,6 @@ void Game::CheckShipVsLasersCollision()
 		if (DoesLaserHitPlayer(moth->m_laserStartPos, moth->m_laserEndPos, stepDistance, thickness, m_playerShip->m_position, m_playerShip->m_physicsRadius))
 		{
 			m_playerShip->TakeDamage(moth->m_damage);
-			/*moth->m_isLaserFired = false;
-			moth->m_mothState = Embermoth::MOVING;*/
 		}	
 	}
 }

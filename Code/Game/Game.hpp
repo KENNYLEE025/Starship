@@ -54,69 +54,69 @@ public:
 	bool			IsAlive(Entity* entity) const;
 
 public:
-	Camera*			m_playerViewCamera = nullptr;
-	Camera*			m_screenCamera = nullptr;
+	Camera*			m_playerViewCamera									= nullptr;
+	Camera*			m_screenCamera										= nullptr;
 
-	Game*			m_game = nullptr;
-	StarshipStates	m_starshipState = ATTRACTION_STATE;
+	Game*			m_game												= nullptr;
+	StarshipStates	m_starshipState										= ATTRACTION_STATE;
 
-	Asteroid*		m_asteroids[MAX_ASTEROIDS] = {};
-	Beetle*			m_beetles[MAX_BEETLES] = {};
-	Bullet*			m_bullets[MAX_BULLETS] = {};
-	Debris*			m_debris[MAX_DEBRIS] = {};
-	Embermoth*		m_embermoths[MAX_EMBERMOTHS] = {};
-	Wasp*			m_wasps[MAX_WASPS] = {};
+	Asteroid*		m_asteroids[MAX_ASTEROIDS]							= {};
+	Beetle*			m_beetles[MAX_BEETLES]								= {};
+	Bullet*			m_bullets[MAX_BULLETS]								= {};
+	Debris*			m_debris[MAX_DEBRIS]								= {};
+	Embermoth*		m_embermoths[MAX_EMBERMOTHS]						= {};
+	Wasp*			m_wasps[MAX_WASPS]									= {};
 
-	PlayerShip*		m_playerShip = nullptr;
-	PulsingIcon*	m_pulsingIcon = nullptr;
-	ShipIcon*		m_leftShipIcon = nullptr;
-	ShipIcon*		m_rightShipIcon = nullptr;
+	PlayerShip*		m_playerShip										= nullptr;
+	PulsingIcon*	m_pulsingIcon										= nullptr;
+	ShipIcon*		m_leftShipIcon										= nullptr;
+	ShipIcon*		m_rightShipIcon										= nullptr;
 
-	bool			m_isFirstFrameAttractionScreen = true;
+	bool			m_isFirstFrameAttractionScreen						= true;
 
-	bool			m_tempPauseInput = false;
-	bool			m_disableRespawn = false;
-	bool			m_isLastFrameWave = false;
+	bool			m_tempPauseInput									= false;
+	bool			m_disableRespawn									= false;
+	bool			m_isLastFrameWave									= false;
 
-	bool			m_isPlayerDeathScreenShaking = false;
-	bool			m_isEnemyDeathScreenShaking = false;
-	bool			m_isEmbermothLaserFiringScreenShaking = false;
-	float			m_screenShakeScaleOverTime = 0.f;
+	bool			m_isPlayerDeathScreenShaking						= false;
+	bool			m_isEnemyDeathScreenShaking							= false;
+	bool			m_isEmbermothLaserFiringScreenShaking				= false;
+	float			m_screenShakeScaleOverTime							= 0.f;
 
-	int				m_waveNumber = -1;
-	int				m_livesIcons = 1;
+	int				m_waveNumber										= -1;
+	int				m_livesIcons										= 1;
 
-	float			m_shakeTimer = 0.f;
-	float			m_screenShakeAmount = PLAYER_DEATH_SCREEN_SHAKE_AMOUNT;
-	float			m_screenShakeDuration = PLAYER_DEATH_SCREEN_SHAKE_DURATION;
+	float			m_shakeTimer										= 0.f;
+	float			m_screenShakeAmount									= PLAYER_DEATH_SCREEN_SHAKE_AMOUNT;
+	float			m_screenShakeDuration								= PLAYER_DEATH_SCREEN_SHAKE_DURATION;
 
-	bool			m_canPlayVictorySound = false;
-	bool			m_canPlayDefeatSound = false;
+	bool			m_canPlayVictorySound								= false;
+	bool			m_canPlayDefeatSound								= false;
 
 	Vertex			m_inGameStarVertsLayerOne[NUM_INGAME_STAR_VERTS];
 	Vertex			m_inGameStarVertsLayerTwo[NUM_INGAME_STAR_VERTS];
 
 	Vertex			m_attractStarVerts[NUM_ATTRACT_STAR_VERTS];
-	bool			m_isStarFadingAnimation = true;
+	bool			m_isStarFadingAnimation								= true;
 
-	int				m_inGameEnemiesLeft = 0;
+	int				m_inGameEnemiesLeft									= 0;
 
-	SoundID			m_menuMusicLoop = MISSING_SOUND_ID;
-	SoundID			m_gameMusicLoop = MISSING_SOUND_ID;
-	SoundID			m_victorySound = MISSING_SOUND_ID;
-	SoundID			m_defeatSound = MISSING_SOUND_ID;
-	SoundID			m_newWaveSound = MISSING_SOUND_ID;
-	SoundID			m_playerFireSound = MISSING_SOUND_ID;
-	SoundID			m_bulletEnemyDamageSound = MISSING_SOUND_ID;
-	SoundID			m_enemyDeathSound = MISSING_SOUND_ID;
-	SoundID			m_playerDeathSound = MISSING_SOUND_ID;
-	SoundID			m_playerRespawnSound = MISSING_SOUND_ID;
-	SoundID			m_embermothsAimSound = MISSING_SOUND_ID;
-	SoundID			m_embermothsFireSound = MISSING_SOUND_ID;
+	SoundID			m_menuMusicLoop										= MISSING_SOUND_ID;
+	SoundID			m_gameMusicLoop										= MISSING_SOUND_ID;
+	SoundID			m_victorySound										= MISSING_SOUND_ID;
+	SoundID			m_defeatSound										= MISSING_SOUND_ID;
+	SoundID			m_newWaveSound										= MISSING_SOUND_ID;
+	SoundID			m_playerFireSound									= MISSING_SOUND_ID;
+	SoundID			m_bulletEnemyDamageSound							= MISSING_SOUND_ID;
+	SoundID			m_enemyDeathSound									= MISSING_SOUND_ID;
+	SoundID			m_playerDeathSound									= MISSING_SOUND_ID;
+	SoundID			m_playerRespawnSound								= MISSING_SOUND_ID;
+	SoundID			m_embermothsAimSound								= MISSING_SOUND_ID;
+	SoundID			m_embermothsFireSound								= MISSING_SOUND_ID;
 
-	SoundPlaybackID m_musicChannel = MISSING_SOUND_ID;
-	SoundPlaybackID m_playerShipFireChannel = MISSING_SOUND_ID;
-	SoundPlaybackID m_victorySoundChannel = MISSING_SOUND_ID;
+	SoundPlaybackID m_musicChannel										= MISSING_SOUND_ID;
+	SoundPlaybackID m_playerShipFireChannel								= MISSING_SOUND_ID;
+	SoundPlaybackID m_victorySoundChannel								= MISSING_SOUND_ID;
 
 protected:
 	void			CheckForCollisions();
@@ -132,8 +132,9 @@ protected:
 	void			CheckShipVsEmbermothsCollision();
 	void			CheckShipVsLasersCollision();
 
-	void			CheckWaspsVsWaspsCollision();
+	void			CheckEmbermothsVsEmberMothsCollision();
 	void			CheckBeetlesVsBeetlesCollision();
+	void			CheckWaspsVsWaspsCollision();
 
 	void			HandleEntityPushBack(Entity* entityA, Entity* entityB);
 	bool			DoesLaserHitPlayer(Vec2 const& laserStart, Vec2 const& laserEnd, float stepDistance, float laserThickness, Vec2 const& playerPos, float playerRadius);
