@@ -14,7 +14,9 @@ bool					g_debugDraw = false;
 //-------------------------------------------------------------------------
 App::App()
 {
-	g_engine = new Engine();
+	EngineConfig config;
+	g_engine = new Engine(config);
+
 	m_game = new Game();
 }
 
