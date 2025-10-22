@@ -19,31 +19,16 @@
 
 
 //-----------------------------------------------------------------------------------------------
-// #SD1ToDo: This will eventually go away once we add a Window engine class later on.
-// 
-constexpr float CLIENT_ASPECT = 2.0f; // We are requesting a 2:1 aspect (square) window area
-
-
-//-----------------------------------------------------------------------------------------------
-// #SD1ToDo: We will move each of these items to its proper place, once that place is established later on
-//	
-HDC g_displayDeviceContext = nullptr;				// ...becomes void* Window::m_displayContext
-
-//-----------------------------------------------------------------------------------------------
 int WINAPI WinMain( HINSTANCE applicationInstanceHandle, HINSTANCE, LPSTR commandLineString, int )
 {
 	UNUSED(applicationInstanceHandle);
 	UNUSED( commandLineString );
 
-	// CreateOSWindow(applicationInstanceHandle, CLIENT_ASPECT);
 	g_app = new App();
 
-	//g_app->Run();
 	while (!g_app->IsQuitting())
 	{
 		g_app->RunFrame();
-
-		
 	}
 
 	delete g_app;
@@ -51,5 +36,3 @@ int WINAPI WinMain( HINSTANCE applicationInstanceHandle, HINSTANCE, LPSTR comman
 
 	return 0;
 }
-
-
