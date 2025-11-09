@@ -85,7 +85,6 @@ void App::Update(float deltaSeconds)
 //-------------------------------------------------------------------------
 void App::Render() const
 {
-	//TODO
 	Rgba8 clearColor{ 0 , 0 , 0, 255 };				// Black background
 	g_engine->m_renderer->ClearScreen(clearColor);
 	

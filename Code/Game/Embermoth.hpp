@@ -3,7 +3,7 @@
 #include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 #include "Engine/Math/AABB2.hpp"
-//TODO Add verts and tris customization for Embermoth
+
 constexpr int NUM_EMBERMOTH_TRIS = 10;
 constexpr int NUM_EMBERMOTH_VERTS = NUM_EMBERMOTH_TRIS * 3;
 constexpr int NUM_LASER_TRIS = 2;
