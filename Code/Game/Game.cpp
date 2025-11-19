@@ -133,9 +133,9 @@ void Game::GenerateStarFields()
 		vertexTwoL2.m_position = Vec3(starPosXL2 + 0.2f, starPosYL2 + 0.f, 0.f);
 		vertexThreeL2.m_position = Vec3(starPosXL2 + 0.1f, starPosYL2 + 0.1f, 0.f);
 
-		vertexOneL2.m_color = Rgba8(127, 127, 127, 255);
-		vertexTwoL2.m_color = Rgba8(127, 127, 127, 255);
-		vertexThreeL2.m_color = Rgba8(127, 127, 127, 255);
+		vertexOneL2.m_color = Rgba8::GRAY;
+		vertexTwoL2.m_color = Rgba8::GRAY;
+		vertexThreeL2.m_color = Rgba8::GRAY;
 	}
 }
 
@@ -989,13 +989,14 @@ void Game::Render() const
 	// Debug rendering (if enabled)
 	if (g_debugDraw)
 	{
+		Rgba8 darkGrayLine = Rgba8(50, 50, 50, 255);
 		// Render world border
-		DebugDrawLine(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
-		DebugDrawLine(Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), Vec2(0.f, 0.f), 4.f, Rgba8(255, 0, 255, 255));
-		DebugDrawLine(Vec2(0.f, 0.f), Vec2(0.f, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
-		DebugDrawLine(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, 0.f), 4.f, Rgba8(255, 0, 255, 255));
-		DebugDrawLine(Vec2(0.f, WORLD_SIZE_Y), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
-		DebugDrawLine(Vec2(WORLD_SIZE_X, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), 4.f, Rgba8(255, 0, 255, 255));
+		DebugDrawLine(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), BORDER_THICKNESS, Rgba8::MAGENTA);
+		DebugDrawLine(Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), Vec2(0.f, 0.f), BORDER_THICKNESS, Rgba8::MAGENTA);
+		DebugDrawLine(Vec2(0.f, 0.f), Vec2(0.f, WORLD_SIZE_Y), BORDER_THICKNESS, Rgba8::MAGENTA);
+		DebugDrawLine(Vec2(0.f, 0.f), Vec2(WORLD_SIZE_X, 0.f), BORDER_THICKNESS, Rgba8::MAGENTA);
+		DebugDrawLine(Vec2(0.f, WORLD_SIZE_Y), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), BORDER_THICKNESS, Rgba8::MAGENTA);
+		DebugDrawLine(Vec2(WORLD_SIZE_X, 0.f), Vec2(WORLD_SIZE_X, WORLD_SIZE_Y), BORDER_THICKNESS, Rgba8::MAGENTA);
 		
 		// Render playership lines to entity, entity's forward and perpendicular line based on orientation, and yellow velocity lines
 		for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
@@ -1003,9 +1004,9 @@ void Game::Render() const
 			Asteroid const* asteroid = m_asteroids[asteroidIndex];
 			if (asteroid)
 			{
-				DebugDrawLine(m_playerShip->m_position, asteroid->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+				DebugDrawLine(m_playerShip->m_position, asteroid->m_position, DEBUG_LINE_THICKNESS, darkGrayLine);
 				asteroid->DebugRender();
-				DebugDrawLine(asteroid->m_position, asteroid->m_position + asteroid->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+				DebugDrawLine(asteroid->m_position, asteroid->m_position + asteroid->m_velocity, DEBUG_LINE_THICKNESS, Rgba8::YELLOW);
 			}
 		}
 
@@ -1014,9 +1015,9 @@ void Game::Render() const
 			Bullet const* bullet = m_bullets[bulletIndex];
 			if (bullet)
 			{
-				DebugDrawLine(m_playerShip->m_position, bullet->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+				DebugDrawLine(m_playerShip->m_position, bullet->m_position, DEBUG_LINE_THICKNESS, darkGrayLine);
 				bullet->DebugRender();
-				DebugDrawLine(bullet->m_position, bullet->m_position + bullet->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+				DebugDrawLine(bullet->m_position, bullet->m_position + bullet->m_velocity, DEBUG_LINE_THICKNESS, Rgba8::YELLOW);
 			}
 		}
 
@@ -1025,9 +1026,9 @@ void Game::Render() const
 			Beetle const* beetle = m_beetles[beetleIndex];
 			if (beetle)
 			{
-				DebugDrawLine(m_playerShip->m_position, beetle->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+				DebugDrawLine(m_playerShip->m_position, beetle->m_position, DEBUG_LINE_THICKNESS, darkGrayLine);
 				beetle->DebugRender();
-				DebugDrawLine(beetle->m_position, beetle->m_position + beetle->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+				DebugDrawLine(beetle->m_position, beetle->m_position + beetle->m_velocity, DEBUG_LINE_THICKNESS, Rgba8::YELLOW);
 			}
 		}
 
@@ -1036,9 +1037,9 @@ void Game::Render() const
 			Embermoth const* embermoth = m_embermoths[embermothIndex];
 			if (embermoth)
 			{
-				DebugDrawLine(m_playerShip->m_position, embermoth->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+				DebugDrawLine(m_playerShip->m_position, embermoth->m_position, DEBUG_LINE_THICKNESS, darkGrayLine);
 				embermoth->DebugRender();
-				DebugDrawLine(m_playerShip->m_position, embermoth->m_velocity, 0.1f, Rgba8(50, 50, 50, 255));
+				DebugDrawLine(m_playerShip->m_position, embermoth->m_velocity, DEBUG_LINE_THICKNESS, darkGrayLine);
 			}
 		}
 
@@ -1047,9 +1048,9 @@ void Game::Render() const
 			Wasp const* wasp = m_wasps[waspIndex];
 			if (wasp)
 			{
-				DebugDrawLine(m_playerShip->m_position, wasp->m_position, 0.1f, Rgba8(50, 50, 50, 255));
+				DebugDrawLine(m_playerShip->m_position, wasp->m_position, DEBUG_LINE_THICKNESS, darkGrayLine);
 				wasp->DebugRender();
-				DebugDrawLine(wasp->m_position, wasp->m_position + wasp->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+				DebugDrawLine(wasp->m_position, wasp->m_position + wasp->m_velocity, DEBUG_LINE_THICKNESS, Rgba8::YELLOW);
 			}
 		}
 		
@@ -1059,12 +1060,12 @@ void Game::Render() const
 			if (debris)
 			{
 				debris->DebugRender();
-				DebugDrawLine(debris->m_position, debris->m_position + debris->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+				DebugDrawLine(debris->m_position, debris->m_position + debris->m_velocity, DEBUG_LINE_THICKNESS, Rgba8::YELLOW);
 			}
 		}
 
 		m_playerShip->DebugRender();
-		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, 0.1f, Rgba8(255, 255, 0, 255));
+		DebugDrawLine(m_playerShip->m_position, m_playerShip->m_position + m_playerShip->m_velocity, DEBUG_LINE_THICKNESS, Rgba8::YELLOW);
 	}
 
 	g_engine->m_renderer->EndCamera(*m_playerViewCamera);

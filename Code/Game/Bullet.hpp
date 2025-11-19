@@ -2,6 +2,7 @@
 #include "Game/Entity.hpp"
 #include "Game/GameCommon.hpp"
 #include "Engine/Core/Vertex.hpp"
+#include "Engine/Core/Rgba8.hpp"
 
 constexpr int NUM_BULLET_TRIS = 2;
 constexpr int NUM_BULLET_VERTS = NUM_BULLET_TRIS * 3;
@@ -25,6 +26,6 @@ private:
 
 private:
 	Vertex		m_localVerts[NUM_BULLET_VERTS];
-	Rgba8		m_bulletColor = Rgba8(0, 255, 255, 255);
-	Rgba8		m_bulletTrailColor = Rgba8(0, 0, 255, 255);
+	Rgba8		m_bulletColor = Rgba8::CYAN;
+	Rgba8		m_bulletTrailColor = Rgba8::BLUE;
 };

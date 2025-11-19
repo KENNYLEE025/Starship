@@ -61,8 +61,8 @@ void Entity::IncreaseMaxHealthPerRound()
 void Entity::DebugRender() const
 {
 	// Draw physics radius in cyan, cosmetic radius in magenta
-	DebugDrawRing(m_position, m_physicsRadius, 0.2f, Rgba8(0, 255, 255, 255));
-	DebugDrawRing(m_position, m_cosmeticRadius, 0.2f, Rgba8(255, 0, 255, 255));
+	DebugDrawRing(m_position, m_physicsRadius, 0.2f, Rgba8::CYAN);
+	DebugDrawRing(m_position, m_cosmeticRadius, 0.2f, Rgba8::MAGENTA);
 	
 	// Draw orientation lines (red = forward, green = right)
 	Vec2 horizontal = Vec2::MakeFromPolarDegrees(m_orientationDegrees, m_cosmeticRadius);
@@ -71,8 +71,8 @@ void Entity::DebugRender() const
 	Vec2 vertical = Vec2::MakeFromPolarDegrees(m_orientationDegrees + 90.f, + m_cosmeticRadius);
 	Vec2 green_end = m_position + vertical;
 
-	DebugDrawLine(m_position, red_end, 0.2f, Rgba8(0, 255, 0, 255));
-	DebugDrawLine(m_position, green_end, 0.2f, Rgba8(255, 0, 0, 255));
+	DebugDrawLine(m_position, red_end, 0.2f, Rgba8::GREEN);
+	DebugDrawLine(m_position, green_end, 0.2f, Rgba8::RED);
 }
 
 //-------------------------------------------------------------------------
@@ -86,8 +86,8 @@ void Entity::RenderHealthBars() const
 	Vec2 barEnd = barStart + Vec2(barWidth, 0.f);
 	Vec2 barMid = barStart + Vec2(barWidth * healthFraction, 0.f);
 
-	Rgba8 currentHealthColor(0, 255, 0, 255);
-	Rgba8 damagedHealthColor(200, 0, 0, 255);
+	Rgba8 currentHealthColor = Rgba8::GREEN;
+	Rgba8 damagedHealthColor = Rgba8::RED;
 	DebugDrawLine(barStart, barMid, barHeight, currentHealthColor);
 	DebugDrawLine(barMid, barEnd, barHeight, damagedHealthColor);
 }
