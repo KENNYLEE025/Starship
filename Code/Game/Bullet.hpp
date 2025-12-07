@@ -1,12 +1,15 @@
 #pragma once
+
 #include "Game/Entity.hpp"
 #include "Game/GameCommon.hpp"
-#include "Engine/Core/Vertex.hpp"
 #include "Engine/Core/Rgba8.hpp"
+#include "Engine/Core/Vertex.hpp"
 
+//-------------------------------------------------------------------------
 constexpr int NUM_BULLET_TRIS = 2;
 constexpr int NUM_BULLET_VERTS = NUM_BULLET_TRIS * 3;
 
+//-------------------------------------------------------------------------
 class Bullet : public Entity
 {
 public:

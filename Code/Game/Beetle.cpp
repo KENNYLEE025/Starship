@@ -57,7 +57,6 @@ void Beetle::Render() const
 	g_engine->m_renderer->DrawVertexArray(NUM_BEETLE_VERTS, tempWorldVerts);
 }
 
-
 //-------------------------------------------------------------------------
 void Beetle::InitializeLocalVerts()
 {

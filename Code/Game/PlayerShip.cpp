@@ -1,17 +1,15 @@
 #include "Game/Playership.hpp"
 
+#include "Game/App.hpp"
+#include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Core/Engine.hpp"
-#include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Core/VertexUtils.cpp"
 #include "Engine/Input/InputSystem.hpp"
-#include "Engine/Input/XBoxController.hpp"
 #include "Engine/Input/XBoxButtonID.hpp"
-#include "Engine/Math/RandomNumberGenerator.hpp"
+#include "Engine/Input/XBoxController.hpp"
 #include "Engine/Math/MathUtils.hpp"
+#include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Renderer/Renderer.hpp"
-#include "Game/App.hpp"
-#include "Game/Debris.hpp"
-#include "Engine/Audio/AudioSystem.hpp"
 
 //-------------------------------------------------------------------------
 PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
@@ -32,7 +30,6 @@ PlayerShip::PlayerShip(Game* owner, Vec2 const& startPos)
 //-------------------------------------------------------------------------
 PlayerShip::~PlayerShip()
 {
-
 }
 
 //-------------------------------------------------------------------------
@@ -300,10 +297,12 @@ void PlayerShip::ThrustAndTurn(float deltaSeconds)
 	{
 		TurnLeft(deltaSeconds);
 	}
+
 	if (m_isTurningRight)
 	{
 		TurnRight(deltaSeconds);
 	}
+
 	if (m_isThrusting)
 	{
 		Thrust(deltaSeconds, PLAYER_SHIP_ACCELERATION);

@@ -1,8 +1,8 @@
 #include "Game/GameCommon.hpp"
 
+#include "Game/App.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Core/VertexUtils.hpp"
-#include "Game/App.hpp"
 
 //-------------------------------------------------------------------------
 void DebugDrawRing(Vec2 const& center, float radius, float thickness, Rgba8 const& color)

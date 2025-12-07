@@ -1,11 +1,11 @@
 #include "Game/Wasp.hpp"
 
-#include "Engine/Core/Engine.hpp"
-#include "Engine/Math/MathUtils.hpp"
-#include "Engine/Renderer/Renderer.hpp"
 #include "Game/App.hpp"
 #include "Game/GameCommon.hpp"
 #include "Game/PlayerShip.hpp"
+#include "Engine/Core/Engine.hpp"
+#include "Engine/Math/MathUtils.hpp"
+#include "Engine/Renderer/Renderer.hpp"
 
 //-------------------------------------------------------------------------
 Wasp::Wasp(Game* owner, Vec2 const& startPos)
@@ -93,7 +93,6 @@ void Wasp::InitializeLocalVerts()
 	m_localVerts[9].m_position = Vec3(0.0f, -1.0f, 0.0f);
 	m_localVerts[10].m_position = Vec3(0.0f, 1.0f, 0.0f);
 	m_localVerts[11].m_position = Vec3(-2.0f, 0.0f, 0.0f);
-
 
 	// Right Wing
 	m_localVerts[12].m_position = Vec3(0.0f, -1.0f, 0.0f);

@@ -4,11 +4,7 @@
 // Include basic OpenGL constants and function declarations
 #include "Game/App.hpp"
 #include "Engine/Core/Engine.hpp"
-
-//-----------------------------------------------------------------------------------------------
-// #SD1ToDo: Later we will move this useful macro to a more central place, e.g. Engine/Core/EngineCommon.hpp
-//
-#define UNUSED(x) (void)(x);
+#include "Engine/Core/EngineCommon.hpp"
 
 //-----------------------------------------------------------------------------------------------
 int WINAPI WinMain( HINSTANCE applicationInstanceHandle, HINSTANCE, LPSTR commandLineString, int )

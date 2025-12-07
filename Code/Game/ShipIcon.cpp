@@ -1,5 +1,4 @@
 #include "Game/ShipIcon.hpp"
-#include "Engine/Math/MathUtils.hpp"
 
 //-------------------------------------------------------------------------
 ShipIcon::ShipIcon()
@@ -12,7 +11,6 @@ ShipIcon::~ShipIcon()
 {
 
 }
-
 
 //-------------------------------------------------------------------------
 void ShipIcon::InitializeLocalIconVerts(Vertex* vertexArray)

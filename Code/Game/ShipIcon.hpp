@@ -1,17 +1,20 @@
 #pragma once
-#include "Engine/Core/Rgba8.hpp"
+
 #include "Engine/Core/Vertex.hpp"
 
+//-------------------------------------------------------------------------
 enum ShipFacingDirection
 {
 	WEST,
 	EAST,
-	DIRECTION_SIZE
+	NUM_DIRECTIONS
 };
 
+//-------------------------------------------------------------------------
 constexpr int NUM_SHIP_ICON_TRIS = 5;
 constexpr int NUM_SHIP_ICON_VERTS = NUM_SHIP_ICON_TRIS * 3;
 
+//-------------------------------------------------------------------------
 class ShipIcon
 {
 public:

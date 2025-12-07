@@ -2,13 +2,14 @@
 
 #include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
-#include "Engine/Math/AABB2.hpp"
 
+//-------------------------------------------------------------------------
 constexpr int NUM_EMBERMOTH_TRIS = 10;
 constexpr int NUM_EMBERMOTH_VERTS = NUM_EMBERMOTH_TRIS * 3;
 constexpr int NUM_LASER_TRIS = 2;
 constexpr int NUM_LASER_VERTS = NUM_LASER_TRIS * 3;
 
+//-------------------------------------------------------------------------
 class Embermoth : public Entity
 {
 public:

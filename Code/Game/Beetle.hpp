@@ -2,9 +2,11 @@
 #include "Game/Entity.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 
+//-------------------------------------------------------------------------
 constexpr int NUM_BEETLE_TRIS = 14;
 constexpr int NUM_BEETLE_VERTS = NUM_BEETLE_TRIS * 3;	
 
+//-------------------------------------------------------------------------
 class Beetle : public Entity
 {
 public:

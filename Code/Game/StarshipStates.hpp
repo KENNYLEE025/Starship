@@ -1,5 +1,6 @@
 #pragma once
 
+//-------------------------------------------------------------------------
 enum StarshipStates
 {
 	ATTRACTION_STATE,

@@ -5,12 +5,15 @@
 #include "Game/Entity.hpp"
 #include "Game/GameCommon.hpp"
 
+//-------------------------------------------------------------------------
 constexpr int NUM_SHIP_TRIS = 5;
 constexpr int NUM_SHIP_VERTS = NUM_SHIP_TRIS * 3;
 
+//-------------------------------------------------------------------------
 constexpr int NUM_FLAME_TRIS = 1;
 constexpr int NUM_FLAME_VERTS = NUM_FLAME_TRIS * 3;
 
+//-------------------------------------------------------------------------
 class PlayerShip : public Entity
 {
 public:
@@ -45,9 +48,10 @@ public:
 	void			ThrustAndTurn(float deltaSeconds);
 	void			FireBullet();
 
-	static void		InitializeLocalPlayerVerts(Vertex* vertexArray);
 	void			InitializeLocalFlameVerts(Vertex* vertexArray);
 
+public:
+	static void		InitializeLocalPlayerVerts(Vertex* vertexArray);
 protected:
 	Vertex			m_localVerts[NUM_SHIP_VERTS];
 	Vertex			m_flameLocalVerts[NUM_FLAME_VERTS];

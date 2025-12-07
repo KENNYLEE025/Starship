@@ -1,18 +1,21 @@
 #pragma once
 #include "Engine/Core/Engine.hpp"
-#include "Engine/Math/RandomNumberGenerator.hpp"
-#include "Engine/Renderer/Renderer.hpp"
-#include "Engine/Renderer/Camera.hpp"
 
+#include "Engine/Math/RandomNumberGenerator.hpp"
+
+//-------------------------------------------------------------------------
 class Game;
 class App;
 class Camera;
 
+//-------------------------------------------------------------------------
 extern App*						g_app;
 extern RandomNumberGenerator*	g_rng;
 
+//-------------------------------------------------------------------------
 extern bool						g_debugDraw;
 
+//-------------------------------------------------------------------------
 class App
 {
 public:

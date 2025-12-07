@@ -14,16 +14,15 @@
 #include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Core/Rgba8.hpp"
+#include "Engine/Core/StringUtils.hpp"
 #include "Engine/Core/VertexUtils.hpp"
 #include "Engine/Input/InputSystem.hpp"
-#include "Engine/Math/AABB2.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Math/Vec2.hpp"
 #include "Engine/Renderer/Camera.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Renderer/SimpleTriangleFont.hpp"
-#include "Engine/Core/StringUtils.hpp"
 
 //-------------------------------------------------------------------------
 Game::Game()
@@ -276,7 +275,6 @@ void Game::SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterV
 			Vec2 localVelocity = Vec2::MakeFromPolarDegrees(heading, speed);
 			Vec2 worldVelocity = clusterVelocity + localVelocity;
 
-			//float lifetimeSeconds = g_rng->RollRandomFloatInRange(minLifetimeSeconds, maxLifetimeSeconds);
 			m_debris[debrisIndex] = SpawnNewDebris(debrisIndex, pos, worldVelocity, radius, color, lifetimeSeconds);
 			debrisCount++;
 		}
@@ -485,6 +483,7 @@ void Game::HandleEntityReflection(Entity* entityA, Entity* entityB)
 	entityB->m_velocity.Reflect(entityA->m_velocity.GetNormalized());
 
 }
+
 //-------------------------------------------------------------------------
 void Game::HandleEntityPushBack(Entity* entityA, Entity* entityB)
 {
@@ -902,21 +901,25 @@ void Game::UpdateAttractMode(float deltaSeconds)
 		&& m_starshipState == ATTRACTION_STATE)))
 	{
 		m_tempPauseInput = true;
+
 		if (m_pulsingIcon) 
 		{
 			delete m_pulsingIcon;
 			m_pulsingIcon = nullptr;
 		}
+
 		if (m_leftShipIcon)
 		{
 			delete m_leftShipIcon;
 			m_leftShipIcon = nullptr;
 		}
+
 		if (m_rightShipIcon)
 		{
 			delete m_rightShipIcon;
 			m_rightShipIcon = nullptr;
 		}
+
 		StartGame();
 		m_starshipState = INGAME_STATE;
 		return;
@@ -1231,10 +1234,12 @@ void Game::RenderUI() const
 	{
 		g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, PlayerLifeOne);
 	}
+
 	if (m_livesIcons >= 2)
 	{
 		g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, PlayerLifeTwo);
 	}
+
 	if (m_livesIcons >= 3)
 	{
 		g_engine->m_renderer->DrawVertexArray(NUM_SHIP_VERTS, PlayerLifeThree);

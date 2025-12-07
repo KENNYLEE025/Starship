@@ -1,8 +1,8 @@
 #include "Game/Embermoth.hpp"
 
 #include "Game/App.hpp"
-#include "Game/PlayerShip.hpp"
 #include "Game/Game.hpp"
+#include "Game/PlayerShip.hpp"
 #include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Math/AABB2.hpp"
@@ -231,7 +231,6 @@ void Embermoth::InitializeLocalVerts()
 	m_localVerts[28].m_position = Vec3(0.75f, -1.875f, 0.f);
 	m_localVerts[29].m_position = Vec3(0.5f, -0.375f, 0.f);
 	
-	
 	for (int vertIndex = 0; vertIndex < NUM_EMBERMOTH_VERTS; vertIndex++)
 	{
 		Vec3 const& pos = m_localVerts[vertIndex].m_position;
@@ -265,7 +264,6 @@ void Embermoth::InitializeLocalVerts()
 				(unsigned char)Interpolate(innerColor.b, outerColor.b, interpolationFactor),
 				255);
 		}
-
 
 		// Inner wings
 		else if (absX > innerWingMinX && absX <= innerWingMaxX)

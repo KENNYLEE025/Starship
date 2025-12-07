@@ -1,57 +1,105 @@
 #pragma once
-#include "Engine/Math/Vec2.hpp"
+
 #include "Game/GameCommon.hpp"
-#include "Engine/Audio/AudioSystem.hpp"
-#include "Engine/Core/Engine.hpp"
-#include "Engine/Renderer/Camera.hpp"
 #include "Game/ShipIcon.hpp"
 #include "Game/StarshipStates.hpp"
+#include "Engine/Audio/AudioSystem.hpp"
+#include "Engine/Math/Vec2.hpp"
+#include "Engine/Renderer/Camera.hpp"
 
+//-------------------------------------------------------------------------
 class App;
-class PlayerShip;
 class Asteroid;
+class Beetle;
 class Bullet;
+class Debris;
 class Embermoth;
 class Entity;
-class Beetle;
-class Wasp;
+class PlayerShip;
 class PulsingIcon;
-class Debris;
+class Wasp;
 
+//-------------------------------------------------------------------------
 class Game
 {
 public:
 	Game();
 	~Game();
 
+	// Startup + Shutdown
 	void			StartGame();
+	void			InitializeSounds();
+	void			InitializeCameras();
+	void			GenerateStarFields();
 
-	Bullet*			SpawnBullet(Vec2 const& pos, float forwardDegrees);
+	void			ShutdownAudio();
+	void			ShutdownCameras();
+
+	// Entity Spawn Handling
 	Asteroid*		SpawnRandomAsteroid();
 	Beetle*			SpawnNewBeetle();
-	Embermoth*		SpawnNewEmbermoth();
-	Wasp*			SpawnNewWasp();
-
+	Bullet*			SpawnBullet(Vec2 const& pos, float forwardDegrees);
 	Debris*			SpawnNewDebris(int index, Vec2 const& pos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds);
 	void			SpawnNewDebrisCluter(int count, Vec2 const& pos, Vec2 const& clusterVelocity, float radius, Rgba8 const& color, float lifetimeSeconds);
-
+	Embermoth*		SpawnNewEmbermoth();
+	Wasp*			SpawnNewWasp();
 	Vec2			EntityRandomSpawnOffScreen(float radius);
 
-	void			CheckLastLifeLost();
-
+	// Update
 	void			Update(float deltaSeconds);
+	void			UpdateAttractMode(float deltaSeconds);
 	void			UpdateCameras(float deltaSeconds);
-	void			UpdateWaves();
-	void			UpdateInputFromKeyboard(float deltaSeconds);
+	void			UpdateEntities(float deltaSeconds);
 	void			UpdateInputFromController(float deltaSeconds);
-	void			DeleteEntities();
+	void			UpdateInputFromKeyboard(float deltaSeconds);
+	void			UpdateWaves();
+
+	// Entity Collision Management
+	void			CheckForCollisions();
+	void			CheckForEntityCollision(Entity* entityA, Entity* entityB);
+
+	void			CheckBulletsVsAsteroidsCollision();
+	void			CheckBulletsVsBeetlesCollision();
+	void			CheckBulletsVsWaspsCollision();
+	void			CheckBulletsVsEmbermothsCollision();
+
+	void			CheckShipVsAsteroidsCollision();
+	void			CheckShipVsBeetlesCollision();
+	void			CheckShipVsWaspsCollision();
+	void			CheckShipVsEmbermothsCollision();
+	void			CheckShipVsLasersCollision();
+
+	void			CheckEmbermothsVsEmberMothsCollision();
+	void			CheckBeetlesVsBeetlesCollision();
+	void			CheckWaspsVsWaspsCollision();
+	void			CheckAsteroidsVsAsteroidsCollision();
+
+	void			HandleEntityPushBack(Entity* entityA, Entity* entityB);
+	void			HandleEntityReflection(Entity* entityA, Entity* entityB);
+
+	// Player Update Management
+	void			CheckLastLifeLost();
+	bool			DoesLaserHitPlayer(Vec2 const& laserStart, Vec2 const& laserEnd, float stepDistance, float laserThickness, Vec2 const& playerPos, float playerRadius);
 	
-	void			ScreenShake(float timer, float const& screenShakeDuration, float const& screenShakeScale);
-
+	
+	// Rendering
 	void			Render() const;
+	void			RenderAttractMode() const;
+	void			RenderEntities() const;
+	void			RenderHealthBars() const;
 	void			RenderInGameStars() const;
+	void			RenderUI() const;
 
+	// Helper Functions
 	bool			IsAlive(Entity* entity) const;
+	int				GetNumLivingEntities() const;
+	void			KillAllEnemies();
+	void			DeleteEntities();
+
+	// Event Handling
+	bool			isReadyToStartNextWave();
+	void			StartNextWave();
+	void			ScreenShake(float timer, float const& screenShakeDuration, float const& screenShakeScale);
 
 public:
 	Camera*			m_playerViewCamera									= nullptr;
@@ -118,49 +166,5 @@ public:
 	SoundPlaybackID m_playerShipFireChannel								= MISSING_SOUND_ID;
 	SoundPlaybackID m_victorySoundChannel								= MISSING_SOUND_ID;
 
-protected:
-	void			CheckForCollisions();
-	void			CheckForEntityCollision(Entity* entityA, Entity* entityB);
-	void			CheckBulletsVsAsteroidsCollision();
-	void			CheckBulletsVsBeetlesCollision();
-	void			CheckBulletsVsWaspsCollision();
-	void			CheckBulletsVsEmbermothsCollision();
 
-	void			CheckShipVsAsteroidsCollision();
-	void			CheckShipVsBeetlesCollision();
-	void			CheckShipVsWaspsCollision();
-	void			CheckShipVsEmbermothsCollision();
-	void			CheckShipVsLasersCollision();
-
-	void			CheckEmbermothsVsEmberMothsCollision();
-	void			CheckBeetlesVsBeetlesCollision();
-	void			CheckWaspsVsWaspsCollision();
-	void			CheckAsteroidsVsAsteroidsCollision(); 
-
-	void			HandleEntityPushBack(Entity* entityA, Entity* entityB);
-	void			HandleEntityReflection(Entity* entityA, Entity* entityB);
-
-	bool			DoesLaserHitPlayer(Vec2 const& laserStart, Vec2 const& laserEnd, float stepDistance, float laserThickness, Vec2 const& playerPos, float playerRadius);
-
-	void			UpdateEntities(float deltaSeconds);
-	void			UpdateAttractMode(float deltaSeconds);
-
-	void			RenderEntities() const;
-	void			RenderAttractMode() const;
-	void			RenderUI() const;
-	void			RenderHealthBars() const;
-
-	int				GetNumLivingEntities() const;
-	bool			isReadyToStartNextWave();
-	void			StartNextWave();
-
-private:
-	void			KillAllEnemies();
-
-	void			InitializeSounds();
-	void			InitializeCameras();
-	void			GenerateStarFields();
-
-	void			ShutdownAudio();
-	void			ShutdownCameras();
 };

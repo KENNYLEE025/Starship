@@ -1,10 +1,13 @@
 #pragma once
-#include "Engine/Core/VertexUtils.hpp"
-#include "Game/Entity.hpp"
 
+#include "Game/Entity.hpp"
+#include "Engine/Core/VertexUtils.hpp"
+
+//-------------------------------------------------------------------------
 constexpr int NUM_WASP_TRIS = 10;
 constexpr int NUM_WASP_VERTS = NUM_WASP_TRIS * 3;
 
+//-------------------------------------------------------------------------
 class Wasp : public Entity
 {
 public:

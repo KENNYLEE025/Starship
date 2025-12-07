@@ -2,7 +2,6 @@
 
 #include "Game/App.hpp"
 #include "Engine/Core/Engine.hpp"
-#include "Engine/Math/MathUtils.hpp"
 #include "Engine/Renderer/Renderer.hpp"
 
 //-------------------------------------------------------------------------
