@@ -2,6 +2,7 @@
 
 #include "Game/Game.hpp"
 #include "Engine/Audio/AudioSystem.hpp"
+#include "Engine/Core/EngineCommon.hpp"
 #include "Engine/Core/Time.hpp"
 #include "Engine/Input/InputSystem.hpp"
 #include "Engine/Math/MathUtils.hpp"
@@ -19,6 +20,8 @@ App::App()
 	config.m_windowConfig.m_windowTitle = "SD1: Starship";
 	g_engine = new Engine(config);
 
+	SubscribeEventCallbackFunction("Quit", App::OnEventQuit);
+
 	m_game = new Game();
 }
 
@@ -30,6 +33,18 @@ App::~App()
 
 	delete g_engine;
 	g_engine = nullptr;
+}
+
+//-------------------------------------------------------------------------
+bool App::OnEventQuit(EventArgs& args)
+{
+	UNUSED(args);
+
+	if (g_app != nullptr)
+	{
+		g_app->SetIsQuitting();
+	}
+	return true;
 }
 
 //-------------------------------------------------------------------------

@@ -22,6 +22,7 @@ public:
 	App();
 	~App();
 
+
 	void	RunFrame();
 
 	void	Update(float deltaSeconds);
@@ -33,6 +34,9 @@ public:
 
 	void	UpdateInputFromKeyboard(float deltaSeconds);
 	void	UpdateInputFromController(float deltaSeconds);
+
+public:
+	static bool	OnEventQuit(EventArgs& args);
 
 public:
 	Game*	m_game = nullptr;
