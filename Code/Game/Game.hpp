@@ -86,6 +86,7 @@ public:
 	// Rendering
 	void			Render() const;
 	void			RenderAttractMode() const;
+	void			RenderConsole() const;
 	void			RenderEntities() const;
 	void			RenderHealthBars() const;
 	void			RenderInGameStars() const;

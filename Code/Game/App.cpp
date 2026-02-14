@@ -3,10 +3,8 @@
 #include "Game/Game.hpp"
 #include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Core/EngineCommon.hpp"
-#include "Engine/Core/Time.hpp"
 #include "Engine/Input/InputSystem.hpp"
-#include "Engine/Math/MathUtils.hpp"
-#include <Engine/Core/ErrorWarningAssert.hpp>
+#include "Engine/Core/ErrorWarningAssert.hpp"
 
 //-------------------------------------------------------------------------
 App*					g_app = nullptr;
@@ -21,9 +19,8 @@ App::App()
 	config.m_windowConfig.m_windowTitle = "SD1: Starship";
 	g_engine = new Engine(config);
 
-	SubscribeEventCallbackFunction("Quit", App::OnEventQuit);
-
 	m_game = new Game();
+	SubscribeEventCallbackFunction("quit", OnEventQuit);
 }
 
 //-------------------------------------------------------------------------
@@ -57,8 +54,8 @@ void App::SetIsQuitting()
 //-------------------------------------------------------------------------
 void App::RunFrame()
 {
-	double dt = Clock::GetSystemClock().GetDeltaSeconds();
-	double maxDt = Clock::GetSystemClock().m_maxDeltaSeconds;
+	// double dt = Clock::GetSystemClock().GetDeltaSeconds();
+	// double maxDt = Clock::GetSystemClock().m_maxDeltaSeconds;
 
 	g_engine->BeginFrame();
 	Update();
@@ -87,6 +84,13 @@ void App::Render() const
 	g_engine->m_renderer->ClearScreen(clearColor);
 	
 	m_game->Render();
+
+	if (g_engine->m_console)
+	{
+		AABB2 screenBounds(Vec2(0.f, 0.f), Vec2(SCREEN_SIZE_X, SCREEN_SIZE_Y));
+		g_engine->m_console->Render(screenBounds);
+		g_engine->m_renderer->BindTexture(nullptr);
+	}
 }
 
 //-------------------------------------------------------------------------
@@ -106,11 +110,6 @@ void App::UpdateInputFromKeyboard()
 	{
 		m_game->m_gameClock.SetTimeScale(1.0);
 	}
-
-	double sysDt = Clock::GetSystemClock().GetDeltaSeconds();
-	double gameDt = m_game->m_gameClock.GetDeltaSeconds();
-	DebuggerPrintf("sysDt=%g  gameDt=%g  sysFrames=%d\n",
-		sysDt, gameDt, Clock::GetSystemClock().GetFrameCount());
 
 	if (g_engine->m_input->wasKeyJustPressed('P'))			 // P key - Pause/un-pause
 	{

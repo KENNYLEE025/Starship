@@ -1312,6 +1312,14 @@ void Game::RenderAttractMode() const
 	g_engine->m_renderer->EndCamera(*m_screenCamera);
 }
 
+void Game::RenderConsole() const
+{
+	if (g_engine->m_console->IsOpen())
+	{
+		g_engine->m_console->Render(AABB2(m_screenCamera->GetOrthoBottomLeft(), m_screenCamera->GetOrthoTopRight()));
+	}
+}
+
 //-------------------------------------------------------------------------
 int Game::GetNumLivingEntities() const
 {
