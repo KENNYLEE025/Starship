@@ -22,6 +22,7 @@ App::App()
 
 	m_game = new Game();
 	SubscribeEventCallbackFunction("quit", OnEventQuit);
+	SubscribeEventCallbackFunction("gamespeed", DevConsole::Command_GameSpeed);
 	AddTextToDevConsole();
 }
 
@@ -74,9 +75,15 @@ bool App::IsQuitting() const
 //-------------------------------------------------------------------------
 void App::Update()
 {
+	if (g_engine->m_console->GetMode() == OPEN_FULL)
+	{
+		return;
+	}
+
 	UpdateInputFromKeyboard();
 	UpdateInputFromController();
 	m_game->Update();
+	
 }
 
 //-------------------------------------------------------------------------
