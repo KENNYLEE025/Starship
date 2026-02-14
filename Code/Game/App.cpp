@@ -98,14 +98,14 @@ void App::UpdateInputFromController()
 //-------------------------------------------------------------------------
 void App::UpdateInputFromKeyboard()
 {
-	/*if (g_engine->m_input->isKeyDown('T'))
+	if (g_engine->m_input->isKeyDown('T'))
 	{
 		m_game->m_gameClock.SetTimeScale(0.1);
 	}
 	else
 	{
 		m_game->m_gameClock.SetTimeScale(1.0);
-	}*/
+	}
 
 	double sysDt = Clock::GetSystemClock().GetDeltaSeconds();
 	double gameDt = m_game->m_gameClock.GetDeltaSeconds();
