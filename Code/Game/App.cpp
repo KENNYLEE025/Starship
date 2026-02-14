@@ -148,7 +148,7 @@ void App::UpdateInputFromKeyboard()
 	{ 
 		m_game->m_gameClock.SingleStepFrame();
 	}
-	if (g_engine->m_input->wasKeyJustPressed(119))			// F8 key - Restart the game 
+	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_F8))			// F8 key - Restart the game 
 	{
 		delete m_game;
 		m_game = nullptr;
