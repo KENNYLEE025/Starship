@@ -35,6 +35,8 @@ public:
 	void	UpdateInputFromKeyboard();
 	void	UpdateInputFromController();
 
+	void	AddTextToDevConsole();
+
 public:
 	static bool	OnEventQuit(EventArgs& args);
 

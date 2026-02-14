@@ -5,6 +5,7 @@
 #include "Engine/Core/EngineCommon.hpp"
 #include "Engine/Input/InputSystem.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
+#include "Engine/Core/EventSystem.hpp"
 
 //-------------------------------------------------------------------------
 App*					g_app = nullptr;
@@ -21,6 +22,7 @@ App::App()
 
 	m_game = new Game();
 	SubscribeEventCallbackFunction("quit", OnEventQuit);
+	AddTextToDevConsole();
 }
 
 //-------------------------------------------------------------------------
@@ -97,6 +99,33 @@ void App::Render() const
 void App::UpdateInputFromController()
 {
 	m_game->UpdateInputFromController();
+}
+
+//-------------------------------------------------------------------------
+void App::AddTextToDevConsole()
+{
+	if (!g_engine->m_console)
+	{
+		return;
+	}
+
+	g_engine->m_console->AddLine("Player Controls", Rgba8::CYAN);
+	g_engine->m_console->AddLine("W - Thrust", Rgba8::TEAL);
+	g_engine->m_console->AddLine("A/D - Steer Left/Right", Rgba8::TEAL);
+	g_engine->m_console->AddLine("SPACE - Start New Game / Fire Bullet", Rgba8::TEAL);
+	g_engine->m_console->AddLine("", Rgba8::WHITE);
+	g_engine->m_console->AddLine("Developer Tools", Rgba8::CYAN);
+	g_engine->m_console->AddLine("F1 - Toggle Debug Mode", Rgba8::TEAL);
+	g_engine->m_console->AddLine("F8 - Restart Game", Rgba8::TEAL);
+	g_engine->m_console->AddLine("T - Slows game down to 0.1x speed", Rgba8::TEAL);
+	g_engine->m_console->AddLine("P - Pause Game", Rgba8::TEAL);
+	g_engine->m_console->AddLine("O - Single-Step Frame", Rgba8::TEAL);
+	g_engine->m_console->AddLine("K - Kill All Enemies", Rgba8::TEAL);
+	g_engine->m_console->AddLine("", Rgba8::WHITE);
+	
+	EventArgs args;
+	g_engine->m_events->FireEvent("help", args);
+
 }
 
 //-------------------------------------------------------------------------
