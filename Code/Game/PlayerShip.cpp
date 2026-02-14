@@ -43,9 +43,16 @@ void PlayerShip::CheckInvincibilityTimer(float deltaSeconds)
 }
 
 //-------------------------------------------------------------------------
-void PlayerShip::Update(float deltaSeconds)
+void PlayerShip::Update()
 {
-	Entity::Update(deltaSeconds);
+	if (m_game->IsPaused())
+	{
+		return;
+	}
+
+	Entity::Update();
+
+	float deltaSeconds = (float)m_game->GetDeltaSeconds();
 	CheckInvincibilityTimer(deltaSeconds);
 	m_fireTimer += deltaSeconds;
 
@@ -57,10 +64,10 @@ void PlayerShip::Update(float deltaSeconds)
 	if (!m_game->m_tempPauseInput)
 	{
 		UpdateFromKeyboard();
-		UpdateFromController(deltaSeconds);
+		UpdateFromController();
 	}
 
-	ThrustAndTurn(deltaSeconds);
+	ThrustAndTurn();
 	BounceOffWalls();
 }
 
@@ -176,13 +183,13 @@ void PlayerShip::UpdateFromKeyboard()
 	m_isTurningLeft = g_engine->m_input->isKeyDown('A');
 	m_isThrusting = g_engine->m_input->isKeyDown('W');
 
-	if (g_engine->m_input->wasKeyJustPressed('N') && m_isDead && !m_game->m_starshipState == ATTRACTION_STATE && !m_game->m_disableRespawn && !g_app->m_isPaused && m_lives > 0)
+	if (g_engine->m_input->wasKeyJustPressed('N') && m_isDead && m_game->m_starshipState != ATTRACTION_STATE && !m_game->m_disableRespawn && !m_game->IsPaused() && m_lives > 0)
 	{
 		Respawn();
 		m_game->m_livesIcons--;
 	}
 
-	if (g_engine->m_input->isKeyDown(' ') && !m_isDead && !g_app->m_isPaused && m_fireTimer > m_fireCoolDown)
+	if (g_engine->m_input->isKeyDown(' ') && !m_isDead && !m_game->IsPaused() && m_fireTimer > m_fireCoolDown)
 	{
 		FireBullet();
 		m_fireTimer = 0.0f;
@@ -190,14 +197,14 @@ void PlayerShip::UpdateFromKeyboard()
 }
 
 //-------------------------------------------------------------------------
-void PlayerShip::UpdateFromController(float deltaSeconds)
+void PlayerShip::UpdateFromController()
 {
 	XBoxController const& controller = g_engine->m_input->GetController(0);
-	
-	if (!m_game->m_starshipState == ATTRACTION_STATE)
+
+	if (m_game->m_starshipState != ATTRACTION_STATE)
 	{
 		if (m_isDead && controller.WasButtonJustPressed(XBoxButtonID::XBOX_BUTTON_START)
-			&& m_isDead && !m_game->m_starshipState == ATTRACTION_STATE && !m_game->m_disableRespawn && !g_app->m_isPaused && m_lives > 0)
+			&& m_isDead && m_game->m_starshipState != ATTRACTION_STATE && !m_game->m_disableRespawn && !m_game->IsPaused() && m_lives > 0)
 		{
 			Respawn();
 			m_game->m_livesIcons--;
@@ -210,14 +217,14 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 			m_isThrusting = true;
 			
 			float thrustFraction = RangeMap(leftStickMagnitude, 0.f, 1.f, 0.f, PLAYER_SHIP_ACCELERATION);
-			Thrust(deltaSeconds, thrustFraction);
+			Thrust(thrustFraction);
 		}
 		else if (!g_engine->m_input->isKeyDown('W'))
 		{
 			m_isThrusting = false;
 		}
 
-		if (controller.IsButtonDown(XBoxButtonID::XBOX_BUTTON_A) && !m_isDead && !g_app->m_isPaused && m_fireTimer > m_fireCoolDown)
+		if (controller.IsButtonDown(XBoxButtonID::XBOX_BUTTON_A) && !m_isDead && !m_game->IsPaused() && m_fireTimer > m_fireCoolDown)
 		{
 			FireBullet();
 			m_fireTimer = 0.0f;
@@ -230,22 +237,25 @@ void PlayerShip::UpdateFromController(float deltaSeconds)
 }
 
 //-------------------------------------------------------------------------
-void PlayerShip::Thrust(float deltaSeconds, float acceleration)
+void PlayerShip::Thrust(float acceleration)
 {
+	float deltaSeconds = m_game->GetDeltaSeconds();
 	Vec2 forwardNormal = GetForwardNormal();
 	float clampedAcceleration = GetClamped(acceleration, 0.f, PLAYER_SHIP_ACCELERATION);
 	m_velocity += forwardNormal * clampedAcceleration * deltaSeconds;
 }
 
 //-------------------------------------------------------------------------
-void PlayerShip::TurnLeft(float deltaSeconds)
+void PlayerShip::TurnLeft()
 {
+	float deltaSeconds = m_game->GetDeltaSeconds();
 	m_orientationDegrees += PLAYER_SHIP_TURN_SPEED * deltaSeconds;
 }
 
 //-------------------------------------------------------------------------
-void PlayerShip::TurnRight(float deltaSeconds)
+void PlayerShip::TurnRight()
 {
+	float deltaSeconds = m_game->GetDeltaSeconds();
 	m_orientationDegrees -= PLAYER_SHIP_TURN_SPEED * deltaSeconds;
 }
 
@@ -291,21 +301,21 @@ void PlayerShip::Respawn()
 }
 
 //-------------------------------------------------------------------------
-void PlayerShip::ThrustAndTurn(float deltaSeconds)
+void PlayerShip::ThrustAndTurn()
 {
 	if (m_isTurningLeft)
 	{
-		TurnLeft(deltaSeconds);
+		TurnLeft();
 	}
 
 	if (m_isTurningRight)
 	{
-		TurnRight(deltaSeconds);
+		TurnRight();
 	}
 
 	if (m_isThrusting)
 	{
-		Thrust(deltaSeconds, PLAYER_SHIP_ACCELERATION);
+		Thrust(PLAYER_SHIP_ACCELERATION);
 	}
 }
 

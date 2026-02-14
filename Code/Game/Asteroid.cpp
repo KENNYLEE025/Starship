@@ -26,9 +26,9 @@ Asteroid::~Asteroid()
 }
 
 //-------------------------------------------------------------------------
-void Asteroid::Update(float deltaSeconds)
+void Asteroid::Update()
 {
-    Entity::Update(deltaSeconds);
+    Entity::Update();
     Entity::WrapPositionWithinScreen(m_position, ASTEROID_COSMETIC_RADIUS);
 }
 

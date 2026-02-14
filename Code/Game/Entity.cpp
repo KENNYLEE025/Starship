@@ -18,8 +18,16 @@ Entity::~Entity()
 }
 
 //-------------------------------------------------------------------------
-void Entity::Update(float deltaSeconds)
+void Entity::Update()
 {
+	if (!m_game)
+	{
+		return;
+	}
+
+	
+	float deltaSeconds = (float)m_game->GetDeltaSeconds();
+
 	m_ageSeconds += deltaSeconds;
 	m_position += m_velocity * deltaSeconds;
 	m_orientationDegrees += m_angularVelocityDegrees * deltaSeconds;

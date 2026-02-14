@@ -26,6 +26,7 @@
 
 //-------------------------------------------------------------------------
 Game::Game()
+	: m_gameClock(Clock::GetSystemClock())
 {
 	InitializeSounds();
 	InitializeCameras();
@@ -663,12 +664,13 @@ void Game::DeleteEntities()
 }
 
 //-------------------------------------------------------------------------
-void Game::Update(float deltaSeconds)
+void Game::Update()
 {
+	// float deltaSeconds = (float)m_gameClock.GetDeltaSeconds();
 	m_isLastFrameWave = false;
 	if (m_starshipState == ATTRACTION_STATE)
 	{
-		UpdateAttractMode(deltaSeconds);
+		UpdateAttractMode();
 	}
 
 	// Check if we are still in attract mode (i.e have not switched to playing)
@@ -688,8 +690,8 @@ void Game::Update(float deltaSeconds)
 	}
 	
 	UpdateWaves();
-	UpdateEntities(deltaSeconds);
-	UpdateCameras(deltaSeconds);
+	UpdateEntities();
+	UpdateCameras();
 
 	CheckForCollisions();
  
@@ -697,8 +699,10 @@ void Game::Update(float deltaSeconds)
 }
 
 //-------------------------------------------------------------------------
-void Game::UpdateCameras(float deltaSeconds)
+void Game::UpdateCameras()
 {
+	float deltaSeconds = (float)m_gameClock.GetDeltaSeconds();
+
 	Vec2 viewMins(m_playerShip->m_position.x - PLAYER_VIEW_SIZE_X * 0.5f, m_playerShip->m_position.y - PLAYER_VIEW_SIZE_Y * 0.5f);
 	Vec2 viewMaxs(m_playerShip->m_position.x + PLAYER_VIEW_SIZE_X * 0.5f, m_playerShip->m_position.y + PLAYER_VIEW_SIZE_Y * 0.5f);
 
@@ -773,15 +777,15 @@ void Game::ScreenShake(float timer, float const& screenShakeDuration, float cons
 }
 
 //-------------------------------------------------------------------------
-void Game::UpdateEntities(float deltaSeconds)
+void Game::UpdateEntities()
 {
-	m_playerShip->Update(deltaSeconds);
+	m_playerShip->Update();
 
 	for (int asteroidIndex = 0; asteroidIndex < MAX_ASTEROIDS; asteroidIndex++)
 	{
 		if (m_asteroids[asteroidIndex] != nullptr)
 		{
-			m_asteroids[asteroidIndex]->Update(deltaSeconds);
+			m_asteroids[asteroidIndex]->Update();
 			if (m_asteroids[asteroidIndex] && m_asteroids[asteroidIndex]->m_isDead)
 			{
 				delete m_asteroids[asteroidIndex];
@@ -794,7 +798,7 @@ void Game::UpdateEntities(float deltaSeconds)
 	{
 		if (m_bullets[bulletIndex] != nullptr)
 		{
-			m_bullets[bulletIndex]->Update(deltaSeconds);
+			m_bullets[bulletIndex]->Update();
 			if (m_bullets[bulletIndex] && m_bullets[bulletIndex]->m_isDead)
 			{
 				delete m_bullets[bulletIndex];
@@ -807,7 +811,7 @@ void Game::UpdateEntities(float deltaSeconds)
 	{
 		if (m_beetles[beetleIndex] != nullptr)
 		{
-			m_beetles[beetleIndex]->Update(deltaSeconds);
+			m_beetles[beetleIndex]->Update();
 			if (m_beetles[beetleIndex] && m_beetles[beetleIndex]->m_isDead)
 			{
 				delete m_beetles[beetleIndex];
@@ -820,7 +824,7 @@ void Game::UpdateEntities(float deltaSeconds)
 	{
 		if (m_debris[debrisIndex] != nullptr)
 		{
-			m_debris[debrisIndex]->Update(deltaSeconds);
+			m_debris[debrisIndex]->Update();
 			if (m_debris[debrisIndex]->m_isDead)
 			{
 				delete m_debris[debrisIndex];
@@ -833,7 +837,7 @@ void Game::UpdateEntities(float deltaSeconds)
 	{
 		if (m_embermoths[embermothIndex] != nullptr)
 		{
-			m_embermoths[embermothIndex]->Update(deltaSeconds);
+			m_embermoths[embermothIndex]->Update();
 			if (m_embermoths[embermothIndex] && m_embermoths[embermothIndex]->m_isDead)
 			{
 				delete m_embermoths[embermothIndex];
@@ -846,7 +850,7 @@ void Game::UpdateEntities(float deltaSeconds)
 	{
 		if (m_wasps[waspIndex] != nullptr)
 		{
-			m_wasps[waspIndex]->Update(deltaSeconds);
+			m_wasps[waspIndex]->Update();
 			if (m_wasps[waspIndex] && m_wasps[waspIndex]->m_isDead)
 			{
 				delete m_wasps[waspIndex];
@@ -859,31 +863,45 @@ void Game::UpdateEntities(float deltaSeconds)
 }
 
 //-------------------------------------------------------------------------
-void Game::UpdateInputFromKeyboard([[maybe_unused]] float deltaSeconds)
+float Game::GetDeltaSeconds() const
+{
+	return (float)m_gameClock.GetDeltaSeconds();
+}
+
+//-------------------------------------------------------------------------
+bool Game::IsPaused()
+{
+	return m_gameClock.isPaused();
+}
+
+//-------------------------------------------------------------------------
+void Game::UpdateInputFromKeyboard()
 {
 	if (g_engine->m_input->wasKeyJustPressed(KEYCODE_F1))
 	{
 		g_debugDraw = !g_debugDraw;
 	}
 
-	if (g_engine->m_input->wasKeyJustPressed('K') && !g_app->m_isPaused)
+	if (g_engine->m_input->wasKeyJustPressed('K') && !IsPaused())
 	{
 		KillAllEnemies();
 	}
 }
 
 //-------------------------------------------------------------------------
-void Game::UpdateInputFromController(float deltaSeconds)
+void Game::UpdateInputFromController()
 {
 	if (m_playerShip)
 	{
-		m_playerShip->UpdateFromController(deltaSeconds);
+		m_playerShip->UpdateFromController();
 	}
 }
 
 //-------------------------------------------------------------------------
-void Game::UpdateAttractMode(float deltaSeconds)
+void Game::UpdateAttractMode()
 {
+	float deltaSeconds = GetDeltaSeconds();
+
 	// First frame render for attraction screen
 	if (m_isFirstFrameAttractionScreen)
 	{

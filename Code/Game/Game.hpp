@@ -6,6 +6,7 @@
 #include "Engine/Audio/AudioSystem.hpp"
 #include "Engine/Math/Vec2.hpp"
 #include "Engine/Renderer/Camera.hpp"
+#include "Engine/Core/Clock.hpp"
 
 //-------------------------------------------------------------------------
 class App;
@@ -46,12 +47,12 @@ public:
 	Vec2			EntityRandomSpawnOffScreen(float radius);
 
 	// Update
-	void			Update(float deltaSeconds);
-	void			UpdateAttractMode(float deltaSeconds);
-	void			UpdateCameras(float deltaSeconds);
-	void			UpdateEntities(float deltaSeconds);
-	void			UpdateInputFromController(float deltaSeconds);
-	void			UpdateInputFromKeyboard(float deltaSeconds);
+	void			Update();
+	void			UpdateAttractMode();
+	void			UpdateCameras();
+	void			UpdateEntities();
+	void			UpdateInputFromController();
+	void			UpdateInputFromKeyboard();
 	void			UpdateWaves();
 
 	// Entity Collision Management
@@ -101,11 +102,15 @@ public:
 	void			StartNextWave();
 	void			ScreenShake(float timer, float const& screenShakeDuration, float const& screenShakeScale);
 
+	// Clock management 
+	float			GetDeltaSeconds() const;
+	bool			IsPaused();
+
 public:
 	Camera*			m_playerViewCamera									= nullptr;
 	Camera*			m_screenCamera										= nullptr;
 
-	Game*			m_game												= nullptr;
+	//Game*			m_game												= nullptr;
 	StarshipStates	m_starshipState										= ATTRACTION_STATE;
 
 	Asteroid*		m_asteroids[MAX_ASTEROIDS]							= {};
@@ -167,4 +172,5 @@ public:
 	SoundPlaybackID m_victorySoundChannel								= MISSING_SOUND_ID;
 
 
+	Clock m_gameClock;
 };

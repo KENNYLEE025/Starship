@@ -34,8 +34,10 @@ Embermoth::~Embermoth()
 }
 
 //-------------------------------------------------------------------------
-void Embermoth::Update(float deltaSeconds)
+void Embermoth::Update()
 {
+	float deltaSeconds = (float)m_game->GetDeltaSeconds();
+
 	AABB2 visibleScreen(m_game->m_playerViewCamera->GetOrthoBottomLeft(), m_game->m_playerViewCamera->GetOrthoTopRight());
 	if (m_mothState == MOTH_STATE::MOVING)
 	{

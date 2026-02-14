@@ -44,9 +44,9 @@ Debris::~Debris()
 }
 
 //-------------------------------------------------------------------------
-void Debris::Update(float deltaSeconds)
+void Debris::Update()
 {
-	Entity::Update(deltaSeconds);
+	Entity::Update();
  	if (m_ageSeconds > DEBRIS_LIFETIME_SECONDS)
 	{
 		Die();

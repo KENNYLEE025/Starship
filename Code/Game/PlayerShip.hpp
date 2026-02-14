@@ -30,22 +30,22 @@ public:
 	~PlayerShip();
 
 
-	virtual void	Update(float deltaSeconds) override;
+	virtual void	Update() override;
 	virtual void	Render() const override;
 	virtual void	Die() override;
 	
 	void			CheckInvincibilityTimer(float deltaSeconds);
 
 	void			UpdateFromKeyboard();
-	void			UpdateFromController(float deltaSeconds);
+	void			UpdateFromController();
 
-	void			TurnLeft(float deltaSeconds);
-	void			TurnRight(float deltaSeconds);
-	void			Thrust(float deltaSeconds, float acceleration);
+	void			TurnLeft();
+	void			TurnRight();
+	void			Thrust(float acceleration);
 	void			BounceOffWalls();
 	void			Respawn();
 
-	void			ThrustAndTurn(float deltaSeconds);
+	void			ThrustAndTurn();
 	void			FireBullet();
 
 	void			InitializeLocalFlameVerts(Vertex* vertexArray);

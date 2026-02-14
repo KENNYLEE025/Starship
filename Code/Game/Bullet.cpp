@@ -37,9 +37,9 @@ void Bullet::Die()
 }
 
 //-------------------------------------------------------------------------
-void Bullet::Update(float deltaSeconds)
+void Bullet::Update()
 {
-	Entity::Update(deltaSeconds);
+	Entity::Update();
 
 	if (IsOffscreen())
 	{

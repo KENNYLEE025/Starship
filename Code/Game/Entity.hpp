@@ -10,7 +10,7 @@ public:
 	Entity(Game* owner, Vec2 const& startPos, Vec2 const& velocity);
 	virtual ~Entity();
 
-	virtual void Update(float deltaSeconds);
+	virtual void Update();
 	virtual void Render() const = 0;
 	virtual void Die() = 0;
 	virtual void TakeDamage(int m_damage);

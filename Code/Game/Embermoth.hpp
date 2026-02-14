@@ -17,7 +17,7 @@ public:
 	~Embermoth();
 
 	virtual void Die() override;
-	virtual void Update(float deltaSeconds) override;
+	virtual void Update() override;
 	virtual void Render() const override;
 
 	void UpdateLaserLineVerts(Vec2 const& embermothPos, Vec2 const& playerShipPos, float thickness);

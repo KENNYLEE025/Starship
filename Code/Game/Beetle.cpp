@@ -29,8 +29,10 @@ Beetle::~Beetle()
 }
 
 //-------------------------------------------------------------------------
-void Beetle::Update(float deltaSeconds)
+void Beetle::Update()
 {
+	float deltaSeconds = m_game->GetDeltaSeconds();
+
 	//Keep locking orienting to player ship
 	if (m_game->m_playerShip && !m_game->m_playerShip->m_isDead)
 	{

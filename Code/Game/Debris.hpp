@@ -15,7 +15,7 @@ public:
 	Debris(Game* owner, Vec2 const& startPos, Vec2 const& velocity, float radius, Rgba8 const& color, float lifetimeSeconds);
 	~Debris();
 	
-	virtual void Update(float deltaSeconds) override;
+	virtual void Update() override;
 	virtual void Render() const override;
 	virtual void Die() override { m_isDead = true; m_isGarbage = true; };
 

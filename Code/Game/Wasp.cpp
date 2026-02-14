@@ -39,8 +39,9 @@ void Wasp::Die()
 }
 
 //-------------------------------------------------------------------------
-void Wasp::Update(float deltaSeconds)
+void Wasp::Update()
 {
+	float deltaSeconds = (float)m_game->GetDeltaSeconds();
 	PlayerShip* player = m_game->m_playerShip;
 	if (player && !player->m_isDead)
 	{

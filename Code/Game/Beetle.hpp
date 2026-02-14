@@ -14,7 +14,7 @@ public:
 	~Beetle();
 
 	virtual void Die() override;
-	virtual void Update(float deltaSeconds) override;
+	virtual void Update() override;
 	virtual void Render() const override;
 
 private:
