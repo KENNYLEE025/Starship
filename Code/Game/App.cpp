@@ -119,6 +119,7 @@ void App::AddTextToDevConsole()
 	}
 
 	g_engine->m_console->AddLine("Type help for a list of commands", infoMinor);
+	g_engine->m_console->AddLine("", Rgba8::WHITE);
 	g_engine->m_console->AddLine("Player Controls", infoMajor);
 	g_engine->m_console->AddLine("W - Thrust", infoMinor);
 	g_engine->m_console->AddLine("A/D - Steer Left/Right", infoMinor);
@@ -135,7 +136,7 @@ void App::AddTextToDevConsole()
 	
 	EventArgs args;
 	g_engine->m_events->FireEvent("help", args);
-
+	g_engine->m_console->AddLine("gamespeed value=<value>", infoMinor);
 }
 
 //-------------------------------------------------------------------------
