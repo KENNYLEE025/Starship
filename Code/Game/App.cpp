@@ -111,23 +111,26 @@ void App::UpdateInputFromController()
 //-------------------------------------------------------------------------
 void App::AddTextToDevConsole()
 {
+	Rgba8 infoMinor = g_engine->m_console->COLOR_INFO_MINOR;
+	Rgba8 infoMajor = g_engine->m_console->COLOR_INFO_MAJOR;
 	if (!g_engine->m_console)
 	{
 		return;
 	}
 
-	g_engine->m_console->AddLine("Player Controls", Rgba8::CYAN);
-	g_engine->m_console->AddLine("W - Thrust", Rgba8::TEAL);
-	g_engine->m_console->AddLine("A/D - Steer Left/Right", Rgba8::TEAL);
-	g_engine->m_console->AddLine("SPACE - Start New Game / Fire Bullet", Rgba8::TEAL);
+	g_engine->m_console->AddLine("Type help for a list of commands", infoMinor);
+	g_engine->m_console->AddLine("Player Controls", infoMajor);
+	g_engine->m_console->AddLine("W - Thrust", infoMinor);
+	g_engine->m_console->AddLine("A/D - Steer Left/Right", infoMinor);
+	g_engine->m_console->AddLine("SPACE - Start New Game / Fire Bullet", infoMinor);
 	g_engine->m_console->AddLine("", Rgba8::WHITE);
-	g_engine->m_console->AddLine("Developer Tools", Rgba8::CYAN);
-	g_engine->m_console->AddLine("F1 - Toggle Debug Mode", Rgba8::TEAL);
-	g_engine->m_console->AddLine("F8 - Restart Game", Rgba8::TEAL);
-	g_engine->m_console->AddLine("T - Slows game down to 0.1x speed", Rgba8::TEAL);
-	g_engine->m_console->AddLine("P - Pause Game", Rgba8::TEAL);
-	g_engine->m_console->AddLine("O - Single-Step Frame", Rgba8::TEAL);
-	g_engine->m_console->AddLine("K - Kill All Enemies", Rgba8::TEAL);
+	g_engine->m_console->AddLine("Developer Tools", infoMajor);
+	g_engine->m_console->AddLine("F1 - Toggle Debug Mode", infoMinor);
+	g_engine->m_console->AddLine("F8 - Restart Game", infoMinor);
+	g_engine->m_console->AddLine("T - Slows game down to 0.1x speed", infoMinor);
+	g_engine->m_console->AddLine("P - Pause Game", infoMinor);
+	g_engine->m_console->AddLine("O - Single-Step Frame", infoMinor);
+	g_engine->m_console->AddLine("K - Kill All Enemies", infoMinor);
 	g_engine->m_console->AddLine("", Rgba8::WHITE);
 	
 	EventArgs args;
