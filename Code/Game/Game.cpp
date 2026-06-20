@@ -93,49 +93,51 @@ void Game::GenerateStarFields()
 {
 	for (int attractStarNumber = 0; attractStarNumber < MAX_ATTRACTION_STARS; attractStarNumber++)
 	{
-		float starPosX = g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_X);
-		float starPosY = g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_Y);
+		float starPosX				= g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_X);
+		float starPosY				= g_rng->RollRandomFloatInRange(0.f, SCREEN_SIZE_Y);
 
-		Vertex& vertexOne   = m_attractStarVerts[3 * attractStarNumber + 0];
-		Vertex& vertexTwo   = m_attractStarVerts[3 * attractStarNumber + 1];
-		Vertex& vertexThree = m_attractStarVerts[3 * attractStarNumber + 2];
+		Vertex& vertexOne			= m_attractStarVerts[3 * attractStarNumber + 0];
+		Vertex& vertexTwo			= m_attractStarVerts[3 * attractStarNumber + 1];
+		Vertex& vertexThree			= m_attractStarVerts[3 * attractStarNumber + 2];
 
-		vertexOne.m_position = Vec3(starPosX + 0.f, starPosY + 0.f, 0.f);
-		vertexTwo.m_position = Vec3(starPosX + 3.f, starPosY + 0.f, 0.f);
-		vertexThree.m_position = Vec3(starPosX + 1.5f, starPosY + 1.5f, 0.f);
+		vertexOne.m_position		= Vec3(starPosX + 0.f, starPosY + 0.f, 0.f);
+		vertexTwo.m_position		= Vec3(starPosX + 3.f, starPosY + 0.f, 0.f);
+		vertexThree.m_position		= Vec3(starPosX + 1.5f, starPosY + 1.5f, 0.f);
 	}
 
 	for (int inGameStarNumber = 0; inGameStarNumber < MAX_INGAME_BACKGROUND_STARS; inGameStarNumber++)
 	{
-		float starsOffsetX = 200.f;
-		float starsOffsetY = 100.f;
+		float starsOffsetXL1		= 200.f;
+		float starsOffsetYL1		= 100.f;
+		float starsOffsetXL2		= 100.f;
+		float starsOffsetYL2		= 100.f;
 
 		// L1 & L2 = Layer one and two for star vertexes (far and near)
-		float starPosXL1 = g_rng->RollRandomFloatInRange(0.f - starsOffsetX, WORLD_SIZE_X + starsOffsetX);
-		float starPosYL1 = g_rng->RollRandomFloatInRange(0.f - starsOffsetY, WORLD_SIZE_Y + starsOffsetY);
+		float starPosXL1			= g_rng->RollRandomFloatInRange(0.f - starsOffsetXL1, WORLD_SIZE_X + starsOffsetXL1);
+		float starPosYL1			= g_rng->RollRandomFloatInRange(0.f - starsOffsetYL1, WORLD_SIZE_Y + starsOffsetYL1);
 
-		float starPosXL2 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X + 100.f);
-		float starPosYL2 = g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y + 100.f);
+		float starPosXL2			= g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_X + starsOffsetXL2);
+		float starPosYL2			= g_rng->RollRandomFloatInRange(0.f, WORLD_SIZE_Y + starsOffsetYL2);
 
-		Vertex& vertexOneL1 = m_inGameStarVertsLayerOne[3 * inGameStarNumber + 0];
-		Vertex& vertexTwoL1 = m_inGameStarVertsLayerOne[3 * inGameStarNumber + 1];
-		Vertex& vertexThreeL1 = m_inGameStarVertsLayerOne[3 * inGameStarNumber + 2];
+		Vertex& vertexOneL1			= m_inGameStarVertsLayerOne[3 * inGameStarNumber + 0];
+		Vertex& vertexTwoL1			= m_inGameStarVertsLayerOne[3 * inGameStarNumber + 1];
+		Vertex& vertexThreeL1		= m_inGameStarVertsLayerOne[3 * inGameStarNumber + 2];
 
-		Vertex& vertexOneL2 = m_inGameStarVertsLayerTwo[3 * inGameStarNumber + 0];
-		Vertex& vertexTwoL2 = m_inGameStarVertsLayerTwo[3 * inGameStarNumber + 1];
-		Vertex& vertexThreeL2 = m_inGameStarVertsLayerTwo[3 * inGameStarNumber + 2];
+		Vertex& vertexOneL2			= m_inGameStarVertsLayerTwo[3 * inGameStarNumber + 0];
+		Vertex& vertexTwoL2			= m_inGameStarVertsLayerTwo[3 * inGameStarNumber + 1];
+		Vertex& vertexThreeL2		= m_inGameStarVertsLayerTwo[3 * inGameStarNumber + 2];
 
-		vertexOneL1.m_position = Vec3(starPosXL1 + 0.f, starPosYL1 + 0.f, 0.f);
-		vertexTwoL1.m_position = Vec3(starPosXL1 + 0.2f, starPosYL1 + 0.f, 0.f);
-		vertexThreeL1.m_position = Vec3(starPosXL1 + 0.1f, starPosYL1 + 0.1f, 0.f);
+		vertexOneL1.m_position		= Vec3(starPosXL1 + 0.f, starPosYL1 + 0.f, 0.f);
+		vertexTwoL1.m_position		= Vec3(starPosXL1 + 0.2f, starPosYL1 + 0.f, 0.f);
+		vertexThreeL1.m_position	= Vec3(starPosXL1 + 0.1f, starPosYL1 + 0.1f, 0.f);
 
-		vertexOneL2.m_position = Vec3(starPosXL2 + 0.f, starPosYL2 + 0.f, 0.f);
-		vertexTwoL2.m_position = Vec3(starPosXL2 + 0.2f, starPosYL2 + 0.f, 0.f);
-		vertexThreeL2.m_position = Vec3(starPosXL2 + 0.1f, starPosYL2 + 0.1f, 0.f);
+		vertexOneL2.m_position		= Vec3(starPosXL2 + 0.f, starPosYL2 + 0.f, 0.f);
+		vertexTwoL2.m_position		= Vec3(starPosXL2 + 0.2f, starPosYL2 + 0.f, 0.f);
+		vertexThreeL2.m_position	= Vec3(starPosXL2 + 0.1f, starPosYL2 + 0.1f, 0.f);
 
-		vertexOneL2.m_color = Rgba8::GRAY;
-		vertexTwoL2.m_color = Rgba8::GRAY;
-		vertexThreeL2.m_color = Rgba8::GRAY;
+		vertexOneL2.m_color			= Rgba8::GRAY;
+		vertexTwoL2.m_color			= Rgba8::GRAY;
+		vertexThreeL2.m_color		= Rgba8::GRAY;
 	}
 }
 

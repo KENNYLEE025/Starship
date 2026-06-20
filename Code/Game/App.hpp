@@ -30,8 +30,9 @@ public:
 
 	void	SetIsQuitting();
 	bool	IsQuitting() const;
-
-
+	
+	void	SubscribeToEvents();
+	
 	void	UpdateInputFromKeyboard();
 	void	UpdateInputFromController();
 
